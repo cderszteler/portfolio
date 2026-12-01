@@ -4,3 +4,5 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - postcss@8.5.10
   - nodemailer@9.0.1
+overrides:
+  minimatch@>=10.0.0 <11.0.8: ^11.0.10
