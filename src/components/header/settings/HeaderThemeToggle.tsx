@@ -1,15 +1,13 @@
-import React, {useEffect, useState} from "react";
+import React, {useSyncExternalStore} from "react";
 import {useTheme} from "@teispace/next-themes";
 import clsx from "clsx";
+
+const subscribeNoop = () => () => {}
 
 export function ThemeToggle() {
   let { resolvedTheme, setTheme } = useTheme()
   let otherTheme = resolvedTheme === 'dark' ? 'light' : 'dark'
-  let [mounted, setMounted] = useState(false)
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
+  let mounted = useSyncExternalStore(subscribeNoop, () => true, () => false)
 
   return (
     <button
