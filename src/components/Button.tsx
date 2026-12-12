@@ -1,48 +1,63 @@
-'use client'
-
-import Link from 'next/link'
 import clsx from 'clsx'
 import React from "react";
+import {LiquidGlass} from "@/components/glass/LiquidGlass";
 
-const variantStyles = {
-  primary: 'bg-zinc-800 font-semibold text-zinc-100 hover:bg-zinc-700 active:bg-zinc-800 enabled:active:text-zinc-100/70 disabled:bg-zinc-800/90 disabled:text-zinc-50 dark:bg-zinc-700 dark:disabled:bg-zinc-600 dark:hover:bg-zinc-600',
-  secondary: 'bg-zinc-50 font-medium text-zinc-900 hover:bg-zinc-100 active:bg-zinc-100 active:text-zinc-900/60 dark:bg-zinc-800/50 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-50 dark:active:bg-zinc-800/50 dark:active:text-zinc-50/70',
+const variants = {
+  primary: { tint: 'coral', text: 'text-white' },
+  secondary: { tint: 'default', text: 'text-ink dark:text-white' },
+} as const
+
+const sizes = {
+  md: 'h-11 px-5 text-[15px]',
+  lg: 'h-14 px-7 text-base',
+  icon: 'h-14 w-14',
 }
 
 type ButtonProps = {
-  variant?: keyof typeof variantStyles
+  variant?: keyof typeof variants
+  size?: keyof typeof sizes
+  className?: string
+  children?: React.ReactNode
+  /** Opens in a new tab or downloads: rendered as a plain anchor instead of a Next.js link. */
+  external?: boolean
+  download?: boolean
 } & (
   | (React.ComponentPropsWithoutRef<'button'> & { href?: undefined })
-  | React.ComponentPropsWithoutRef<typeof Link>
+  | (Omit<React.ComponentPropsWithoutRef<'a'>, 'download'> & { href: string })
 )
 
 export function Button({
-  variant = 'primary',
+  variant = 'secondary',
+  size = 'md',
   className,
+  children,
+  external,
+  download,
   ...props
 }: ButtonProps) {
-  className = clsx(
-    'inline-flex items-center gap-2 justify-center rounded-md py-2 px-3 text-sm outline-offset-2 transition active:transition-none',
-    variantStyles[variant],
-    className,
-  )
+  const style = variants[variant]
+  const as = props.href === undefined ? 'button' : (external || download ? 'a' : 'link')
+  const linkProps = external ? { target: '_blank', rel: 'noreferrer' } : {}
 
-  return typeof props.href === 'undefined' ? (
-    <button className={className} {...props}/>
-  ) : (
-    <Link className={className} {...props}/>
+  return (
+    <LiquidGlass
+      as={as}
+      variant="regular"
+      tint={style.tint}
+      radius={999}
+      aberration={0.08}
+      interactive
+      download={download || undefined}
+      {...linkProps}
+      {...props}
+      className={clsx(
+        'inline-flex select-none items-center justify-center gap-2 font-semibold tracking-[-0.01em] outline-offset-4 transition-transform duration-500 ease-spring hover:scale-[1.03] active:scale-[0.96] active:duration-150 disabled:pointer-events-none disabled:opacity-60',
+        sizes[size],
+        style.text,
+        className,
+      )}
+    >
+      {children}
+    </LiquidGlass>
   )
-}
-
-export function Downloadable({ href, children }: {
-  href: string
-  children: React.ReactElement<React.ComponentPropsWithoutRef<'button'>>
-}) {
-  return React.cloneElement(children, {
-    onClick: () => {
-      if (typeof window !== "undefined") {
-        window.location.href = href
-      }
-    }
-  })
 }

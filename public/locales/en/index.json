@@ -19,5 +19,14 @@
     "title": "Page not found",
     "description": "Sorry, we couldn’t find the page you’re looking for.",
     "button": "Go back home"
+  },
+  "settings": {
+    "title": "Settings",
+    "open": "Open settings",
+    "appearance": "Appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "Auto",
+    "language": "Language"
   }
 }

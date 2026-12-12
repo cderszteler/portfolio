@@ -1,13 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import clsx from 'clsx'
-
-import {Container} from '@/components/Container'
-import {GitHubIcon, LinkedInIcon,} from '@/components/SocialIcons'
-import portraitImage from '@/images/portrait.jpg'
 import React from "react";
-import {EnvelopeIcon} from '@heroicons/react/24/solid'
+import {EnvelopeIcon} from '@heroicons/react/24/outline'
+import {ArrowUpRightIcon} from '@heroicons/react/20/solid'
+import {GitHubIcon, LinkedInIcon} from '@/components/SocialIcons'
+import portraitImage from '@/images/portrait.jpg'
 import initTranslations from "@/app/i18n";
+import {SimpleLayout} from "@/components/SimpleLayout";
+import {LiquidGlass} from "@/components/glass/LiquidGlass";
 
 const i18nNamespaces = ['about', 'index'];
 
@@ -31,76 +31,78 @@ export default async function About({ params }:
   const { locale } = await params;
   const { t } = await initTranslations(locale, i18nNamespaces);
 
+  const socials = [
+    { href: 'https://github.com/cderszteler', label: t('index:socials.github'), icon: GitHubIcon, iconClass: 'fill-current' },
+    { href: 'https://linkedin.com/in/cderszteler', label: t('index:socials.linkedIn'), icon: LinkedInIcon, iconClass: 'fill-current' },
+    { href: 'mailto:contact@derszteler.de', label: 'contact@derszteler.de', icon: EnvelopeIcon, iconClass: 'stroke-2' },
+  ]
+
   return (
-    <Container className="mt-16 sm:mt-32">
-      <div className="grid grid-cols-1 gap-y-16 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-y-12">
-        <div className="lg:pl-20">
-          <div className="max-w-xs px-2.5 lg:max-w-none">
-            <Image
-              src={portraitImage}
-              alt=""
-              sizes="(min-width: 1024px) 32rem, 20rem"
-              className="aspect-square rotate-3 rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-800"
-            />
+    <SimpleLayout>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-5">
+          <div className="flex flex-col gap-5 lg:sticky lg:top-28">
+            <LiquidGlass variant="regular" refract={false} radius={44} className="animate-rise p-2.5">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[34px]">
+                <Image
+                  src={portraitImage}
+                  alt=""
+                  fill
+                  priority
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 28rem, 100vw"
+                  className="object-cover"
+                />
+                <LiquidGlass
+                  aria-hidden="true"
+                  variant="clear"
+                  radius={34}
+                  bezel={36}
+                  strength={64}
+                  className="pointer-events-none absolute inset-0"
+                />
+                <LiquidGlass variant="regular" radius={999} className="absolute bottom-4 left-4 px-4 py-2 text-sm font-semibold">
+                  Christoph Derszteler
+                </LiquidGlass>
+              </div>
+            </LiquidGlass>
+            <LiquidGlass as="ul" variant="frosted" radius={32} className="animate-rise p-2 [animation-delay:120ms]">
+              {socials.map(({ href, label, icon: Icon, iconClass }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="group flex items-center gap-4 rounded-[24px] px-4 py-3.5 text-[15px] font-semibold transition-colors hover:bg-white/35 dark:hover:bg-white/10"
+                  >
+                    <Icon className={`h-5 w-5 flex-none ${iconClass}`}/>
+                    <span className="flex-1">{label}</span>
+                    <ArrowUpRightIcon className="h-4 w-4 opacity-40 transition duration-500 ease-spring group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:opacity-100"/>
+                  </Link>
+                </li>
+              ))}
+            </LiquidGlass>
           </div>
         </div>
-        <div className="lg:order-first lg:row-span-2">
-          <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
+        <LiquidGlass
+          as="article"
+          variant="frosted"
+          radius={44}
+          className="animate-rise p-8 [animation-delay:80ms] sm:p-12 lg:col-span-7"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/50 dark:text-white/50">
+            {t('metadata.title')}
+          </p>
+          <h1 className="mt-5 text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-balance sm:text-[3.4rem]">
             {t('title')}
           </h1>
-          <div
-            className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
-            <p>{t('paragraph.first')}</p>
+          <div className="mt-10 space-y-6 text-lg leading-[1.7] text-ink/75 text-pretty dark:text-white/75">
+            <p className="text-xl leading-[1.6] text-ink first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-[4.2rem] first-letter:font-semibold first-letter:leading-[0.8] first-letter:text-coral dark:text-white">
+              {t('paragraph.first')}
+            </p>
             <p>{t('paragraph.second')}</p>
             <p>{t('paragraph.third')}</p>
           </div>
-        </div>
-        <div className="lg:pl-20">
-          <ul role="list">
-            <SocialLink href="https://github.com/cderszteler" icon={GitHubIcon} className="mt-4">
-              {t('index:socials.github')}
-            </SocialLink>
-            <SocialLink
-              href="https://linkedin.com/in/cderszteler"
-              icon={LinkedInIcon}
-              className="mt-4"
-            >
-              {t('index:socials.linkedIn')}
-            </SocialLink>
-            <SocialLink
-              href="mailto:contact@derszteler.de"
-              icon={EnvelopeIcon}
-              className="mt-8 border-t border-zinc-100 pt-8 dark:border-zinc-700/40"
-            >
-              contact@derszteler.de
-            </SocialLink>
-          </ul>
-        </div>
+        </LiquidGlass>
       </div>
-    </Container>
-  )
-}
-
-function SocialLink({
-  className,
-  href,
-  children,
-  icon: Icon,
-}: {
-  className?: string
-  href: string
-  icon: React.ComponentType<{ className?: string }>
-  children: React.ReactNode
-}) {
-  return (
-    <li className={clsx(className, 'flex')}>
-      <Link
-        href={href}
-        className="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
-      >
-        <Icon className="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500"/>
-        <span className="ml-4">{children}</span>
-      </Link>
-    </li>
+    </SimpleLayout>
   )
 }

@@ -25,5 +25,9 @@
       "excerpt": "Wir benötigten [...] Expertise auf dem Gebiet der Softwareentwicklung mit Fokus auf der Backendentwicklung. [...] Alle übertragenen Aufgaben wurden mit großer Sorgfalt\nund zu unserer vollsten Zufriedenheit erledigt."
     },
     "letter-of-reference": "Referenzschreiben anfragen"
+  },
+  "sections": {
+    "projects": "Öffentliche Projekte",
+    "clients": "Kunden"
   }
 }

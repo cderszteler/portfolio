@@ -1,57 +1,42 @@
-import React, {Fragment} from "react";
-import {Cog6ToothIcon} from "@heroicons/react/24/outline";
-import {
-  Popover,
-  PopoverButton, PopoverPanel,
-  Transition,
-  TransitionChild
-} from "@headlessui/react";
-import clsx from "clsx";
+'use client'
+
+import React from "react";
+import {Popover, PopoverButton, PopoverPanel} from "@headlessui/react";
+import {AdjustmentsHorizontalIcon} from "@heroicons/react/24/outline";
+import {useTranslation} from "react-i18next";
+import {LiquidGlass} from "@/components/glass/LiquidGlass";
 import {ThemeToggle} from "@/components/header/settings/HeaderThemeToggle";
-import {
-  LanguageSwitch
-} from "@/components/header/settings/HeaderLanguageSwitch";
+import {LanguageSwitch} from "@/components/header/settings/HeaderLanguageSwitch";
 
 export default function HeaderSettings() {
-  return (
-    <Menu/>
-  )
-}
+  const { t } = useTranslation()
 
-function Menu(
-  props: React.ComponentPropsWithoutRef<typeof Popover>,
-) {
   return (
-    <Popover {...props}>
-      <PopoverButton className="group flex items-center rounded-full bg-white/90 px-3 py-2 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:ring-white/10 dark:hover:ring-white/20">
-        <Cog6ToothIcon className={clsx(
-          "h-6 w-6 transition",
-          "fill-teal-50 dark:fill-zinc-700",
-          "stroke-teal-500 group-hover:stroke-teal-600",
-          "dark:stroke-zinc-500 dark:group-hover:stroke-zinc-400",
-        )}/>
+    <Popover className="relative">
+      <PopoverButton
+        aria-label={t('settings.open')}
+        className="group grid h-10 w-10 place-items-center rounded-full outline-none transition hover:bg-white/25 dark:hover:bg-white/10"
+      >
+        <AdjustmentsHorizontalIcon className="h-5 w-5 transition duration-500 ease-spring group-hover:rotate-90 group-data-open:rotate-90"/>
       </PopoverButton>
-      <Transition>
-        <TransitionChild
-          as={Fragment}
-          enter="duration-150 ease-out"
-          enterFrom="opacity-0 scale-95"
-          enterTo="opacity-100 scale-100"
-          leave="duration-150 ease-in"
-          leaveFrom="opacity-100 scale-100"
-          leaveTo="opacity-0 scale-95"
-        >
-          <PopoverPanel
-            className="absolute origin-top right-0 w-60 mt-4 z-50 rounded-3xl bg-white px-6 py-5 ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800 sm:px-8"
-            focus
-          >
-            <div className="flex flex-col gap-y-4">
-              <ThemeToggle/>
-              <LanguageSwitch/>
-            </div>
-          </PopoverPanel>
-        </TransitionChild>
-      </Transition>
+      <PopoverPanel
+        transition
+        focus
+        as={LiquidGlass}
+        self
+        variant="frosted"
+        radius={28}
+        className="absolute right-0 top-full mt-3 w-72 origin-top-right p-4 transition duration-300 ease-out-expo data-closed:-translate-y-1 data-closed:scale-90 data-closed:opacity-0"
+      >
+        <p className="px-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink/50 dark:text-white/50">
+          {t('settings.appearance')}
+        </p>
+        <ThemeToggle className="mt-2"/>
+        <p className="mt-5 px-1 text-xs font-semibold uppercase tracking-[0.14em] text-ink/50 dark:text-white/50">
+          {t('settings.language')}
+        </p>
+        <LanguageSwitch className="mt-2"/>
+      </PopoverPanel>
     </Popover>
   )
 }

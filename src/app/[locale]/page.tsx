@@ -2,23 +2,28 @@ import Image, {ImageProps} from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
 import React from "react";
-import image1 from '@/images/photos/image-1.jpg'
-import image2 from '@/images/photos/image-2.jpg'
-import image3 from '@/images/photos/image-3.jpg'
-import image4 from '@/images/photos/image-4.jpg'
-import image5 from '@/images/photos/image-5.jpg'
 import incsLogo from '@/images/clients/incs-logo.png'
 import infinosLogo from '@/images/clients/infinos-logo.png'
+import abiManagement from '@/images/projects/abi-management.svg'
+import birthdayService from '@/images/projects/google-contacts-birthday-notification-service.svg'
 import {Container} from "@/components/Container";
 import {GitHubIcon, LinkedInIcon} from "@/components/SocialIcons";
 import {
+  AcademicCapIcon,
   ArrowDownIcon,
   ArrowRightIcon,
+  ArrowUpRightIcon,
   BriefcaseIcon,
-  UserIcon
+  ChevronDownIcon,
+  CodeBracketIcon,
+  UserIcon,
 } from "@heroicons/react/24/outline";
 import initTranslations, {Translation} from "@/app/i18n";
-import {Button, Downloadable } from '@/components/Button';
+import {Button} from '@/components/Button';
+import {LiquidGlass} from "@/components/glass/LiquidGlass";
+import {WidgetLabel} from "@/components/SimpleLayout";
+import {ClockWidget} from "@/components/home/ClockWidget";
+import {PhotoWidget} from "@/components/home/PhotoWidget";
 
 const i18nNamespaces = ['home', 'index'];
 
@@ -31,201 +36,229 @@ export default async function Home({ params }:
 
   return (
     <>
-      <Container className="mt-9">
-        <div className="max-w-2xl">
-          <h1
-            className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100"
-          >
-            {t('title')}
-          </h1>
-          <p className="mt-6 text-base text-zinc-600 dark:text-zinc-400">
-            {t('about')}
-          </p>
-          <div className="mt-6 flex gap-6">
-            <SocialLink
-              href="https://github.com/cderszteler"
-              aria-label={t('index:socials.github')}
-              icon={GitHubIcon}
-            />
-            <SocialLink
-              href="https://linkedin.com/in/cderszteler"
-              aria-label={t('index:socials.linkedIn')}
-              icon={LinkedInIcon}
-            />
-          </div>
-        </div>
-      </Container>
-      <Photos/>
-      <Container className="mt-24 md:mt-28">
-        <div className="mx-auto grid max-w-xl grid-cols-1 gap-y-20 lg:max-w-(--breakpoint-sm)">
-          <Resume t={t}/>
+      <Hero t={t} locale={locale}/>
+      <Container>
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-6">
+          <AboutWidget t={t} locale={locale} className="md:col-span-4"/>
+          <ClockWidget
+            label={t('widgets.time')}
+            city={t('widgets.city')}
+            locale={locale}
+            className="md:col-span-2"
+          />
+          <PhotoWidget label={t('widgets.photos')} className="md:col-span-3"/>
+          <ExperienceWidget t={t} locale={locale} className="md:col-span-3"/>
+          <StudyWidget t={t} className="md:col-span-2"/>
+          <ProjectsWidget t={t} locale={locale} className="md:col-span-2"/>
+          <ContactWidget t={t} locale={locale} className="md:col-span-2"/>
         </div>
       </Container>
     </>
   )
 }
 
-function SocialLink({
-  icon: Icon,
-  ...props
-}: React.ComponentPropsWithoutRef<typeof Link> & {
-  icon: React.ComponentType<{ className?: string }>
-}) {
+function Hero({ t, locale }: { t: Translation, locale: string }) {
   return (
-    <Link className="group -m-1 p-1" {...props}>
-      <Icon className="h-6 w-6 fill-zinc-500 transition group-hover:fill-zinc-600 dark:fill-zinc-400 dark:group-hover:fill-zinc-300"/>
-    </Link>
-  )
-}
-
-function Photos() {
-  let rotations = ['rotate-2', '-rotate-2', 'rotate-2', 'rotate-2', '-rotate-2']
-
-  return (
-    <div className="mt-16 sm:mt-20">
-      <div className="-my-4 flex justify-center gap-5 overflow-hidden py-4 sm:gap-8">
-        {[image1, image2, image3, image4, image5].map((image, imageIndex) => (
-          <div
-            key={image.src}
-            className={clsx(
-              'relative aspect-9/10 w-44 flex-none overflow-hidden rounded-xl bg-zinc-100 sm:w-72 sm:rounded-2xl dark:bg-zinc-800',
-              // Alternating rotation
-              rotations[imageIndex % rotations.length],
-            )}
-          >
-            <Image
-              src={image}
-              alt=""
-              sizes="(min-width: 640px) 18rem, 11rem"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-const resume: Array<Role> = [
-  {
-    company: (t) => t('cv.freelancing'),
-    title: {
-      label: (t) => (
-        <span className="flex items-end justify-center gap-x-1">
-          {t('cv.learn-more')}
-          <ArrowRightIcon className="w-3 h-3 "/>
-        </span>
-      ),
-      href: '/projects'
-    },
-    icon: UserIcon,
-    start: '2022',
-    end: '2024',
-  },
-  {
-    company: 'incs GmbH',
-    title: (t) => t('cv.software-engineer'),
-    logo: incsLogo,
-    start: {
-      label: (t) => `${t('cv.months.november')} 2024`,
-      dateTime: 'November 2024',
-    },
-    end: {
-      label: (t) => `${t('cv.months.december')} 2025`,
-      dateTime: 'December 2025',
-    },
-  },
-  {
-    company: 'infinos GmbH',
-    title: (t) => t('cv.software-engineer'),
-    logo: infinosLogo,
-    start: {
-      label: (t) => `${t('cv.months.december')} 2025`,
-      dateTime: 'december 2025',
-    },
-    end: {
-      label: (t) => t('cv.present'),
-      dateTime: '2025',
-    },
-  }
-]
-
-function Resume({ t }: { t: Translation }) {
-  return (
-    <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
-      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <BriefcaseIcon className="h-6 w-6 flex-none text-zinc-400 dark:text-zinc-500"/>
-        <span className="ml-3">{t('cv.work')}</span>
-      </h2>
-      <ol className="mt-6 space-y-4">
-        {resume.map((role, index) => (
-          <Role key={index} role={role} t={t}/>
-        ))}
-      </ol>
-      <Downloadable href={t('cv.href')}>
-        <Button
-          variant="secondary"
-          className="group mt-6 w-full"
+    <section className="relative flex min-h-[92svh] flex-col pb-20 pt-32 sm:pt-44">
+      <Container>
+        <LiquidGlass
+          variant="regular"
+          radius={999}
+          className="inline-flex animate-rise items-center gap-2.5 px-4 py-2 text-sm font-semibold"
         >
-          {t('cv.download')}
-          <ArrowDownIcon className="h-3 w-3 stroke-zinc-400 transition group-active:stroke-zinc-600 dark:group-hover:stroke-zinc-50 dark:group-active:stroke-zinc-50"/>
-        </Button>
-      </Downloadable>
-    </div>
+          <span className="relative flex h-2 w-2">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-coral opacity-60"/>
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-coral"/>
+          </span>
+          {t('hero.location')}
+        </LiquidGlass>
+        <h1 className="mt-7 text-[clamp(3.1rem,9vw,8.4rem)] font-semibold leading-[0.9] tracking-[-0.05em] [text-shadow:0_1px_30px_rgb(255_255_255/0.25)] dark:[text-shadow:0_2px_40px_rgb(0_0_0/0.4)]">
+          <span className="block animate-rise [animation-delay:80ms]">{t('hero.line1')}</span>
+          <span className="block animate-rise text-white [animation-delay:160ms] [text-shadow:0_2px_24px_rgb(6_28_54/0.25)] dark:text-white/55">
+            {t('hero.line2')}
+          </span>
+        </h1>
+        <div className="mt-12 flex animate-rise flex-wrap items-center gap-3 [animation-delay:260ms]">
+          <Button href={`/${locale}/contact`} variant="primary" size="lg" className="group">
+            {t('index:navigation.contact')}
+            <ArrowRightIcon className="h-4 w-4 stroke-2 transition-transform duration-500 ease-spring group-hover:translate-x-1"/>
+          </Button>
+          <Button href={t('cv.href')} download size="lg" className="group">
+            {t('cv.download')}
+            <ArrowDownIcon className="h-4 w-4 stroke-2 transition-transform duration-500 ease-spring group-hover:translate-y-0.5"/>
+          </Button>
+          <Button href="https://github.com/cderszteler" external size="icon" aria-label={t('index:socials.github')}>
+            <GitHubIcon className="h-6 w-6 fill-current"/>
+          </Button>
+          <Button href="https://linkedin.com/in/cderszteler" external size="icon" aria-label={t('index:socials.linkedIn')}>
+            <LinkedInIcon className="h-6 w-6 fill-current"/>
+          </Button>
+        </div>
+      </Container>
+      <div className="absolute inset-x-0 bottom-6 flex justify-center">
+        <LiquidGlass variant="regular" radius={999} className="grid h-11 w-11 animate-float place-items-center">
+          <ChevronDownIcon className="h-5 w-5 stroke-2"/>
+        </LiquidGlass>
+      </div>
+    </section>
+  )
+}
+
+function AboutWidget({ t, locale, className }: { t: Translation, locale: string, className?: string }) {
+  return (
+    <LiquidGlass
+      as="article"
+      variant="frosted"
+      radius={32}
+      interactive
+      className={clsx('flex flex-col justify-between gap-8 p-7 sm:p-9', className)}
+    >
+      <WidgetLabel icon={UserIcon}>{t('widgets.about')}</WidgetLabel>
+      <p className="text-xl leading-[1.45] tracking-[-0.01em] text-pretty sm:text-[1.6rem]">
+        {t('about')}
+      </p>
+      <Link
+        href={`/${locale}/about`}
+        className="group inline-flex items-center gap-1.5 self-start text-[15px] font-semibold"
+      >
+        {t('widgets.more')}
+        <ArrowRightIcon className="h-4 w-4 stroke-2 transition-transform duration-500 ease-spring group-hover:translate-x-1"/>
+      </Link>
+    </LiquidGlass>
   )
 }
 
 type Role = {
-  company: string | ((t: Translation) => string)
-  title: string | ((t: Translation) => string)
-    | { label: (t: Translation) => React.ReactNode, href: string }
-  start: string | { label: ((t: Translation) => string); dateTime: string }
-  end: string | { label: ((t: Translation) => string); dateTime: string }
-} & ({ logo: ImageProps['src'], icon?: never } | { icon: typeof UserIcon, logo?: never })
+  company: string
+  title: string
+  href?: string
+  logo?: ImageProps['src']
+  period: string
+  current?: boolean
+}
 
-function Role({ role, t }: { role: Role, t: Translation }) {
-  const startLabel = typeof role.start === 'string' ? role.start : role.start.label(t)
-  const startDate = typeof role.start === 'string' ? role.start : role.start.dateTime
-
-  const endLabel = typeof role.end === 'string' ? role.end : role.end.label(t)
-  const endDate = typeof role.end === 'string' ? role.end : role.end.dateTime
+function ExperienceWidget({ t, locale, className }: { t: Translation, locale: string, className?: string }) {
+  const roles: Role[] = [
+    {
+      company: 'infinos GmbH',
+      title: t('cv.software-engineer'),
+      logo: infinosLogo,
+      period: `${t('cv.months.december').slice(0, 3)} 2025 – ${t('cv.present')}`,
+      current: true,
+    },
+    {
+      company: 'incs GmbH',
+      title: t('cv.software-engineer'),
+      logo: incsLogo,
+      period: `${t('cv.months.november').slice(0, 3)} 2024 – ${t('cv.months.december').slice(0, 3)} 2025`,
+    },
+    {
+      company: t('cv.freelancing'),
+      title: t('cv.learn-more'),
+      href: `/${locale}/projects`,
+      period: '2022 – 2024',
+    },
+  ]
 
   return (
-    <li className="flex gap-4">
-      <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
-        {role?.logo
-          ? <Image src={role.logo} alt="" className="text-zinc-500 dark:text-zinc-400 h-7 w-7 rounded-full" unoptimized/>
-          // @ts-ignore always defined if 'logo' is undefined
-          : <role.icon className="text-zinc-500 dark:text-zinc-400 h-7 w-7 rounded-full"/>
-        }
+    <LiquidGlass variant="frosted" radius={32} className={clsx('flex flex-col p-7 sm:p-8', className)}>
+      <WidgetLabel icon={BriefcaseIcon}>{t('cv.work')}</WidgetLabel>
+      <ol className="mt-6 flex-1 space-y-1">
+        {roles.map((role) => (
+          <li key={role.company} className="flex items-center gap-4 py-2.5">
+            <LiquidGlass variant="regular" radius={999} className="grid h-12 w-12 flex-none place-items-center">
+              {role.logo
+                ? <Image src={role.logo} alt="" className="h-8 w-8 rounded-full" unoptimized/>
+                : <UserIcon className="h-6 w-6"/>}
+            </LiquidGlass>
+            <div className="min-w-0 flex-1">
+              <p className="flex flex-wrap items-center gap-x-2 font-semibold tracking-tight">
+                {role.company}
+                {role.current && (
+                  <span className="rounded-full bg-coral px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                    {t('widgets.now')}
+                  </span>
+                )}
+              </p>
+              {role.href
+                ? <Link href={role.href} className="group inline-flex items-center gap-1 text-sm text-ink/60 transition hover:text-ink dark:text-white/60 dark:hover:text-white">
+                    {role.title}<ArrowRightIcon className="h-3 w-3 stroke-2 transition-transform group-hover:translate-x-0.5"/>
+                  </Link>
+                : <p className="text-sm text-ink/60 dark:text-white/60">{role.title}</p>}
+              <p className="mt-0.5 text-[13px] tabular-nums text-ink/50 lg:hidden dark:text-white/50">{role.period}</p>
+            </div>
+            <p className="hidden whitespace-nowrap text-right text-sm tabular-nums text-ink/55 lg:block dark:text-white/55">{role.period}</p>
+          </li>
+        ))}
+      </ol>
+      <Button href={t('cv.href')} download className="group mt-6 w-full">
+        {t('cv.download')}
+        <ArrowDownIcon className="h-4 w-4 stroke-2 transition-transform duration-500 ease-spring group-hover:translate-y-0.5"/>
+      </Button>
+    </LiquidGlass>
+  )
+}
+
+function StudyWidget({ t, className }: { t: Translation, className?: string }) {
+  return (
+    <LiquidGlass variant="frosted" radius={32} interactive className={clsx('flex flex-col justify-between gap-10 p-7', className)}>
+      <WidgetLabel icon={AcademicCapIcon}>{t('widgets.study.label')}</WidgetLabel>
+      <div>
+        <p className="text-3xl font-semibold tracking-[-0.03em]">{t('widgets.study.title')}</p>
+        <p className="mt-1.5 text-ink/60 dark:text-white/60">
+          {t('widgets.study.place')} · {t('widgets.study.since')}
+        </p>
       </div>
-      <dl className="flex flex-auto flex-wrap gap-x-2">
-        <dt className="sr-only">{t('cv.company')}</dt>
-        <dd className="w-full flex-none text-sm font-medium text-zinc-900 dark:text-zinc-100">
-          {typeof role.company === "string" ? role.company : role.company(t)}
-        </dd>
-        <dt className="sr-only">Role</dt>
-        <dd className="text-xs text-zinc-500 dark:text-zinc-400">
-          {typeof role.title === "object"
-            ? <Link
-                href={role.title.href}
-                className="hover:text-zinc-600 dark:hover:text-zinc-300 transition"
-              >
-                {role.title.label(t)}
-              </Link>
-            : (typeof role.title === "string" ? role.title : role.title(t))
-          }
-        </dd>
-        <dt className="sr-only">Date</dt>
-        <dd
-          className="ml-auto text-xs text-zinc-400 dark:text-zinc-500"
-          aria-label={`${startLabel} until ${endLabel}`}
-        >
-          <time dateTime={startDate}>{startLabel}</time>{' '}
-          <span aria-hidden="true">—</span>{' '}
-          <time dateTime={endDate}>{endLabel}</time>
-        </dd>
-      </dl>
-    </li>
+    </LiquidGlass>
+  )
+}
+
+function ProjectsWidget({ t, locale, className }: { t: Translation, locale: string, className?: string }) {
+  return (
+    <LiquidGlass
+      as="link"
+      href={`/${locale}/projects`}
+      variant="frosted"
+      radius={32}
+      interactive
+      className={clsx('group flex flex-col justify-between gap-10 p-7 transition-transform duration-500 ease-spring hover:-translate-y-1', className)}
+    >
+      <div className="flex items-start justify-between">
+        <WidgetLabel icon={CodeBracketIcon}>{t('widgets.projects.label')}</WidgetLabel>
+        <div className="flex -space-x-2.5">
+          {[abiManagement, birthdayService].map((logo) => (
+            <span key={logo.src} className="grid h-10 w-10 place-items-center rounded-full bg-ink ring-2 ring-white/60 dark:ring-white/20">
+              <Image src={logo} alt="" className="h-6 w-6" unoptimized/>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="flex items-end justify-between gap-4">
+        <p className="text-2xl font-semibold leading-tight tracking-[-0.025em] text-balance">{t('widgets.projects.title')}</p>
+        <ArrowUpRightIcon className="h-6 w-6 flex-none stroke-2 transition-transform duration-500 ease-spring group-hover:-translate-y-1 group-hover:translate-x-1"/>
+      </div>
+    </LiquidGlass>
+  )
+}
+
+function ContactWidget({ t, locale, className }: { t: Translation, locale: string, className?: string }) {
+  return (
+    <LiquidGlass
+      as="link"
+      href={`/${locale}/contact`}
+      variant="regular"
+      tint="coral"
+      radius={32}
+      interactive
+      className={clsx('group flex flex-col justify-between gap-10 p-7 text-white transition-transform duration-500 ease-spring hover:-translate-y-1', className)}
+    >
+      <p className="text-[13px] font-semibold text-white/80">{t('widgets.cta.label')}</p>
+      <div className="flex items-end justify-between gap-4">
+        <p className="text-2xl font-semibold leading-tight tracking-[-0.025em] text-balance">{t('widgets.cta.title')}</p>
+        <span className="grid h-11 w-11 flex-none place-items-center rounded-full bg-white text-coral transition-transform duration-500 ease-spring group-hover:scale-110">
+          <ArrowRightIcon className="h-5 w-5 stroke-2"/>
+        </span>
+      </div>
+    </LiquidGlass>
   )
 }

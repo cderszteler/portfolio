@@ -1,48 +1,45 @@
 import Link from 'next/link'
-
-import {ContainerInner, ContainerOuter} from '@/components/Container'
 import React from "react";
+import {Container} from '@/components/Container'
+import {LiquidGlass} from "@/components/glass/LiquidGlass";
+import {GitHubIcon, LinkedInIcon} from "@/components/SocialIcons";
 import {Translation} from "@/app/i18n";
 
-function NavLink({
-  href,
-  children,
-}: {
-  href: string
-  children: React.ReactNode
-}) {
+export async function Footer({ t, locale }: { t: Translation, locale: string }) {
   return (
-    <Link
-      href={href}
-      className="transition hover:text-teal-500 dark:hover:text-teal-400"
-    >
-      {children}
-    </Link>
-  )
-}
-
-export async function Footer({ t }: { t: Translation }) {
-  return (
-    <footer className="mt-32 flex-none">
-      <ContainerOuter>
-        <div className="border-t border-zinc-100 pb-16 pt-10 dark:border-zinc-700/40">
-          <ContainerInner>
-            <div className="flex flex-col items-center justify-between gap-6 sm:flex-row sm:items-end">
-              <div className="flex flex-col gap-y-1 sm:gap-y-4">
-                <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium text-zinc-800 dark:text-zinc-200">
-                  <NavLink href="/about">{t('navigation.about')}</NavLink>
-                  <NavLink href="/projects">{t('navigation.projects')}</NavLink>
-                  <NavLink href="/contact">{t('navigation.contact')}</NavLink>
-                </div>
-              </div>
-              <p className="text-sm text-zinc-400 dark:text-zinc-500">
-                &copy; {new Date().getFullYear()} Christoph Derszteler.&nbsp;
-                {t('footer')}
-              </p>
+    <footer className="mt-24 pb-4 sm:mt-32 sm:pb-6">
+      <Container>
+        <LiquidGlass
+          variant="frosted"
+          radius={28}
+          className="flex flex-col items-center justify-between gap-5 px-6 py-5 sm:flex-row sm:px-7"
+        >
+          <nav className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm font-medium">
+            {(['about', 'projects', 'contact'] as const).map((key) => (
+              <Link
+                key={key}
+                href={`/${locale}/${key}`}
+                className="text-ink/70 transition hover:text-ink dark:text-white/70 dark:hover:text-white"
+              >
+                {t(`navigation.${key}`)}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex items-center gap-5">
+            <p className="text-sm text-ink/65 dark:text-white/60">
+              &copy; {new Date().getFullYear()} Christoph Derszteler. {t('footer')}
+            </p>
+            <div className="flex gap-3">
+              <Link href="https://github.com/cderszteler" aria-label={t('socials.github')} className="text-ink/60 transition hover:text-ink dark:text-white/60 dark:hover:text-white">
+                <GitHubIcon className="h-5 w-5 fill-current"/>
+              </Link>
+              <Link href="https://linkedin.com/in/cderszteler" aria-label={t('socials.linkedIn')} className="text-ink/60 transition hover:text-ink dark:text-white/60 dark:hover:text-white">
+                <LinkedInIcon className="h-5 w-5 fill-current"/>
+              </Link>
             </div>
-          </ContainerInner>
-        </div>
-      </ContainerOuter>
+          </div>
+        </LiquidGlass>
+      </Container>
     </footer>
   )
 }

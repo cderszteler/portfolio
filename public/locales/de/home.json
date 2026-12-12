@@ -14,5 +14,33 @@
     },
     "download": "Lebenslauf herunterladen",
     "href": "/assets/CV%20-%20Christoph%20Derszteler%20(Deutsch).pdf"
+  },
+  "hero": {
+    "line1": "Softwareentwickler",
+    "line2": "und Student.",
+    "location": "Bonn, Deutschland"
+  },
+  "widgets": {
+    "about": "Über mich",
+    "more": "Mehr über mich",
+    "time": "Ortszeit",
+    "city": "Bonn",
+    "photos": "Momente",
+    "now": "Aktuell",
+    "study": {
+      "label": "Studium",
+      "title": "Informatik",
+      "place": "Universität Bonn",
+      "since": "seit 2024"
+    },
+    "projects": {
+      "label": "Projekte",
+      "title": "Open Source und Kundenprojekte",
+      "link": "Entdecken"
+    },
+    "cta": {
+      "label": "Kontakt",
+      "title": "Eine Idee? Lass uns reden."
+    }
   }
 }

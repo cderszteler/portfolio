@@ -1,4 +1,6 @@
 import React from "react";
+import clsx from "clsx";
+import {Instrument_Sans} from "next/font/google";
 
 import '@/styles/tailwind.css'
 import {Layout} from "@/components/Layout";
@@ -6,6 +8,12 @@ import {Providers} from "./providers";
 import initTranslations from "@/app/i18n";
 
 const i18nNamespaces = ['index'];
+
+const sans = Instrument_Sans({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-instrument',
+  display: 'swap',
+})
 
 export async function generateMetadata({ params }:
 {
@@ -31,12 +39,10 @@ export default async function RootLayout({params, children}: {
   const { i18n } = await initTranslations(locale, i18nNamespaces);
 
   return (
-    <html lang={i18n.language} className="h-full antialiased" suppressHydrationWarning>
-      <body className="flex h-full bg-zinc-50 dark:bg-black">
+    <html lang={i18n.language} className={clsx(sans.variable, "h-full antialiased")} suppressHydrationWarning>
+      <body className="min-h-full font-sans text-ink dark:text-white">
         <Providers>
-          <div className="flex w-full">
-            <Layout locale={locale}>{children}</Layout>
-          </div>
+          <Layout locale={locale}>{children}</Layout>
         </Providers>
       </body>
     </html>

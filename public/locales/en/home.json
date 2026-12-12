@@ -14,5 +14,33 @@
     },
     "download": "Download CV",
     "href": "/assets/CV%20-%20Christoph%20Derszteler%20(English).pdf"
+  },
+  "hero": {
+    "line1": "Software engineer",
+    "line2": "and student.",
+    "location": "Bonn, Germany"
+  },
+  "widgets": {
+    "about": "About me",
+    "more": "More about me",
+    "time": "Local time",
+    "city": "Bonn",
+    "photos": "Snapshots",
+    "now": "Now",
+    "study": {
+      "label": "Studies",
+      "title": "Computer Science",
+      "place": "University of Bonn",
+      "since": "since 2024"
+    },
+    "projects": {
+      "label": "Projects",
+      "title": "Open source and client work",
+      "link": "Explore"
+    },
+    "cta": {
+      "label": "Get in touch",
+      "title": "Have an idea? Let’s talk."
+    }
   }
 }

@@ -11,14 +11,10 @@ type PatternCheckedInput = {
 
 type PatternCheckedEnhanced<T> = Omit<T, 'pattern'> & PatternCheckedInput
 
-const inputStyle = 'block px-3.5 py-2 text-zinc-800 bg-white/90 rounded-md shadow-lg shadow-zinc-800/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 placeholder:text-zinc-400 sm:text-sm sm:leading-6'
-const defaultStyle = 'ring-1 ring-zinc-900/5 dark:ring-white/10'
-const errorStyle = 'ring-2 ring-red-300 dark:ring-red-500'
-const errorTextStyle = "mt-1.5 text-sm text-red-600 dark:text-red-500"
+const errorTextStyle = "mt-2 px-1 text-sm font-medium text-red-700 dark:text-red-300"
 
 export function Input({
   className,
-  children,
   error,
   displayInvalid,
   pattern,
@@ -34,17 +30,15 @@ export function Input({
   return (
     <>
       <input
-        className={clsx(inputStyle, displayError ? errorStyle : defaultStyle, className)}
+        className={clsx('glass-field text-[15px]', className)}
+        data-invalid={displayError || undefined}
+        aria-invalid={displayError || undefined}
         {...props}
         onChange={(event) => {
           setInput(event.target.value)
-          if (props.onChange) {
-            props.onChange(event)
-          }
+          props.onChange?.(event)
         }}
-      >
-        {children}
-      </input>
+      />
       {displayError && (<p className={errorTextStyle}>{error}</p>)}
     </>
   )
@@ -52,7 +46,6 @@ export function Input({
 
 export function Textarea({
   className,
-  children,
   error,
   displayInvalid,
   pattern,
@@ -68,13 +61,13 @@ export function Textarea({
   return (
     <>
       <textarea
-        className={clsx(inputStyle, displayError ? errorStyle : defaultStyle, className)}
+        className={clsx('glass-field text-[15px]', className)}
+        data-invalid={displayError || undefined}
+        aria-invalid={displayError || undefined}
         {...props}
         onChange={(event) => {
           setInput(event.target.value)
-          if (props.onChange) {
-            props.onChange(event)
-          }
+          props.onChange?.(event)
         }}
       />
       {displayError && (<p className={errorTextStyle}>{error}</p>)}
@@ -87,13 +80,11 @@ export function Label({
   children,
   ...props
 }: React.ComponentPropsWithoutRef<'label'>) {
-  className = clsx(
-    'block text-sm font-semibold leading-6 text-zinc-800 dark:text-zinc-100',
-    className,
-  )
-
   return (
-    <label className={className} {...props}>
+    <label
+      className={clsx('block px-1 text-sm font-semibold text-ink/75 dark:text-white/75', className)}
+      {...props}
+    >
       {children}
     </label>
   )

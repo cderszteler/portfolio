@@ -19,5 +19,14 @@
     "title": "Seite nicht gefunden",
     "description": "Entschuldigung, wir konnten die Seite, die Sie gesucht haben, nicht finden.",
     "button": "Zur Startseite"
+  },
+  "settings": {
+    "title": "Einstellungen",
+    "open": "Einstellungen öffnen",
+    "appearance": "Darstellung",
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "Auto",
+    "language": "Sprache"
   }
 }

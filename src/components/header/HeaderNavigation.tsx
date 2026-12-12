@@ -1,131 +1,136 @@
+'use client'
+
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import React, {Fragment} from "react";
+import React, {useCallback, useLayoutEffect, useRef, useState} from "react";
 import clsx from "clsx";
-import {
-  Popover,
-  PopoverBackdrop,
-  PopoverButton,
-  PopoverPanel,
-  Transition,
-  TransitionChild
-} from "@headlessui/react";
-import {ChevronDownIcon, XMarkIcon} from '@heroicons/react/24/outline'
+import {Popover, PopoverButton, PopoverPanel} from "@headlessui/react";
+import {ArrowUpRightIcon, Bars2Icon, XMarkIcon} from '@heroicons/react/24/outline'
 import {useTranslation} from "react-i18next";
+import {LiquidGlass} from "@/components/glass/LiquidGlass";
+
+export const links = [
+  { key: 'about', href: '/about' },
+  { key: 'projects', href: '/projects' },
+  { key: 'contact', href: '/contact' },
+] as const
+
+/** Pathname without the locale prefix, plus a helper to build localized hrefs. */
+export function useLocalizedPath() {
+  const { i18n } = useTranslation()
+  const pathname = usePathname() ?? '/'
+  const locale = i18n.language
+  const path = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), '') || '/'
+  const href = useCallback((to: string) => `/${locale}${to === '/' ? '' : to}`, [locale])
+  return { locale, path, href }
+}
 
 export function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
-  const { t }  = useTranslation()
+  const { t } = useTranslation()
+  const { path, href } = useLocalizedPath()
+  const items = useRef<(HTMLAnchorElement | null)[]>([])
+  const activeIndex = links.findIndex((link) => path.startsWith(link.href))
+  const [hovered, setHovered] = useState<number | null>(null)
+  const [lens, setLens] = useState({ left: 0, width: 0, visible: false })
+  const target = hovered ?? activeIndex
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const element = target >= 0 ? items.current[target] : null
+      setLens((current) => element
+        ? { left: element.offsetLeft, width: element.offsetWidth, visible: true }
+        : { ...current, visible: false })
+    }
+    place()
+    document.fonts?.ready.then(place)
+  }, [target])
 
   return (
     <nav {...props}>
-      <ul className="flex rounded-full bg-white/90 px-3 whitespace-nowrap text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10">
-        <NavItem href="/about">{t('navigation.about')}</NavItem>
-        <NavItem href="/projects">{t('navigation.projects')}</NavItem>
-        <NavItem href="/contact">{t('navigation.contact')}</NavItem>
+      <ul className="relative flex items-center text-[15px] font-medium" onMouseLeave={() => setHovered(null)}>
+        {links.map((link, index) => (
+          <li key={link.key}>
+            <Link
+              ref={(element) => { items.current[index] = element }}
+              href={href(link.href)}
+              aria-current={index === activeIndex ? 'page' : undefined}
+              onMouseEnter={() => setHovered(index)}
+              onFocus={() => setHovered(index)}
+              onBlur={() => setHovered(null)}
+              className={clsx(
+                'relative block rounded-full px-4 py-2.5 outline-none transition-colors duration-300',
+                index === target
+                  ? 'text-ink dark:text-white'
+                  : 'text-ink/65 dark:text-white/65',
+              )}
+            >
+              {t(`navigation.${link.key}`)}
+            </Link>
+          </li>
+        ))}
+        {/* The liquid lens: a clear drop of glass that slides over the labels and bends them at its rim */}
+        <LiquidGlass
+          aria-hidden="true"
+          variant="clear"
+          radius={999}
+          bezel={14}
+          strength={26}
+          aberration={0.14}
+          className={clsx(
+            'pointer-events-none absolute inset-y-0 z-10 transition-[left,width,opacity,scale] duration-[650ms] ease-spring',
+            lens.visible ? 'opacity-100 scale-100' : 'opacity-0 scale-75',
+          )}
+          style={{ left: lens.left, width: lens.width }}
+        />
       </ul>
     </nav>
   )
 }
 
-function NavItem({
-  href,
-  children,
-}: {
-  href: string
-  children: React.ReactNode
-}) {
-  let isActive = usePathname() === href
-
-  return (
-    <li>
-      <Link
-        href={href}
-        className={clsx(
-          'relative block px-3 py-2 transition',
-          isActive
-            ? 'text-teal-500 dark:text-teal-400'
-            : 'hover:text-teal-500 dark:hover:text-teal-400',
-        )}
-      >
-        {children}
-        {isActive && (
-          <span className="absolute inset-x-1 -bottom-px h-px bg-linear-to-r from-teal-500/0 via-teal-500/40 to-teal-500/0 dark:from-teal-400/0 dark:via-teal-400/40 dark:to-teal-400/0"/>
-        )}
-      </Link>
-    </li>
-  )
-}
-
-export function MobileNavigation(
-  props: React.ComponentPropsWithoutRef<typeof Popover>,
-) {
-  const { t }  = useTranslation()
+export function MobileNavigation(props: React.ComponentPropsWithoutRef<typeof Popover>) {
+  const { t } = useTranslation()
+  const { path, href } = useLocalizedPath()
 
   return (
     <Popover {...props}>
-      <PopoverButton className="group flex items-center rounded-full bg-white/90 px-4 py-2 text-sm font-medium text-zinc-800 shadow-lg shadow-zinc-800/5 ring-1 ring-zinc-900/5 backdrop-blur-sm dark:bg-zinc-800/90 dark:text-zinc-200 dark:ring-white/10 dark:hover:ring-white/20">
-        {t('navigation.menu')}
-        <ChevronDownIcon className="ml-3 h-auto w-2.5 stroke-zinc-500 group-hover:stroke-zinc-700 dark:group-hover:stroke-zinc-400"/>
-      </PopoverButton>
-      <Transition>
-        <TransitionChild
-          as={Fragment}
-          enter="duration-150 ease-out"
-          enterFrom="opacity-0"
-          enterTo="opacity-100"
-          leave="duration-150 ease-in"
-          leaveFrom="opacity-100"
-          leaveTo="opacity-0"
-        >
-          <PopoverBackdrop className="fixed inset-0 z-50 bg-zinc-800/40 backdrop-blur-xs dark:bg-black/80"/>
-        </TransitionChild>
-        <TransitionChild
-          as={Fragment}
-          enter="duration-150 ease-out"
-          enterFrom="opacity-0 scale-95"
-          enterTo="opacity-100 scale-100"
-          leave="duration-150 ease-in"
-          leaveFrom="opacity-100 scale-100"
-          leaveTo="opacity-0 scale-95"
-        >
+      {({ open }) => (
+        <>
+          <PopoverButton className="flex items-center gap-2 rounded-full px-3.5 py-2.5 text-[15px] font-medium outline-none">
+            {open ? <XMarkIcon className="h-4 w-4"/> : <Bars2Icon className="h-4 w-4"/>}
+            {t('navigation.menu')}
+          </PopoverButton>
           <PopoverPanel
+            transition
             focus
-            className="fixed inset-x-4 top-8 z-50 origin-top rounded-3xl bg-white p-8 ring-1 ring-zinc-900/5 dark:bg-zinc-900 dark:ring-zinc-800"
+            as={LiquidGlass}
+            self
+            variant="frosted"
+            radius={32}
+            className="fixed inset-x-3 top-[4.75rem] origin-top p-3 transition duration-300 ease-out-expo data-closed:-translate-y-2 data-closed:scale-95 data-closed:opacity-0"
           >
-            <div className="flex flex-row-reverse items-center justify-between">
-              <PopoverButton aria-label="Close menu" className="-m-1 p-1">
-                <XMarkIcon className="h-5 w-5 text-zinc-500 dark:text-zinc-400"/>
-              </PopoverButton>
-              <h2 className="text-sm font-medium text-zinc-600 dark:text-zinc-400">
-                {t('navigation.title')}
-              </h2>
-            </div>
-            <nav className="mt-6">
-              <ul className="-my-2 divide-y divide-zinc-100 text-base text-zinc-800 dark:divide-zinc-100/5 dark:text-zinc-300">
-                <MobileNavItem href="/about">{t('navigation.about')}</MobileNavItem>
-                <MobileNavItem href="/projects">{t('navigation.projects')}</MobileNavItem>
-                <MobileNavItem href="/contact">{t('navigation.contact')}</MobileNavItem>
-              </ul>
-            </nav>
+            <p className="px-4 pb-2 pt-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink/50 dark:text-white/50">
+              {t('navigation.title')}
+            </p>
+            <ul>
+              {links.map((link) => (
+                <li key={link.key}>
+                  <PopoverButton
+                    as={Link}
+                    href={href(link.href)}
+                    className={clsx(
+                      'flex items-center justify-between rounded-2xl px-4 py-3.5 text-2xl font-semibold tracking-tight outline-none transition-colors hover:bg-white/30 focus-visible:bg-white/30 dark:hover:bg-white/10 dark:focus-visible:bg-white/10',
+                      path.startsWith(link.href) ? 'text-ink dark:text-white' : 'text-ink/70 dark:text-white/70',
+                    )}
+                  >
+                    {t(`navigation.${link.key}`)}
+                    <ArrowUpRightIcon className="h-5 w-5 opacity-50"/>
+                  </PopoverButton>
+                </li>
+              ))}
+            </ul>
           </PopoverPanel>
-        </TransitionChild>
-      </Transition>
+        </>
+      )}
     </Popover>
-  )
-}
-
-function MobileNavItem({
-  href,
-  children,
-}: {
-  href: string
-  children: React.ReactNode
-}) {
-  return (
-    <li>
-      <PopoverButton as={Link} href={href} className="block py-2">
-        {children}
-      </PopoverButton>
-    </li>
   )
 }

@@ -28,5 +28,7 @@
       "description": "Ihre Nachricht konnte nicht gesendet werden. Bitte probieren Sie es in wenigen Minuten erneut oder kontaktieren Sie mich via E-Mail.",
       "button": "Alles klar"
     }
-  }
+  },
+  "direct": "Lieber per E-Mail?",
+  "socials": "Anderswo"
 }

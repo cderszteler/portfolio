@@ -28,5 +28,7 @@
       "description": "Your message could not be sent. Please try again in a few minutes or contact me via email.",
       "button": "Okay"
     }
-  }
+  },
+  "direct": "Prefer email?",
+  "socials": "Elsewhere"
 }
