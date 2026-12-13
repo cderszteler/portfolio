@@ -70,7 +70,7 @@ export function ProjectsSection({ t }: { t: Translation }) {
           href="https://github.com/cderszteler?tab=repositories"
           target="_blank"
           rel="noreferrer"
-          className="group mx-auto mt-6 flex w-fit items-center gap-2 rounded-full px-4 py-2 font-semibold hover:bg-leaf-soft"
+          className="projects-more group mx-auto mt-6 flex w-fit items-center gap-2 rounded-full px-4 py-2 font-semibold hover:bg-leaf-soft"
         >
           <GitHubIcon className="size-5"/>
           {t('projects.more')}

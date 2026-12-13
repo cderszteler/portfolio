@@ -1447,7 +1447,7 @@
 
 /* Small gestures for the three interests and a paper plane for copied mail. */
 @media (prefers-reduced-motion: no-preference) {
-  .interest-music:hover svg { animation: shake .48s ease-in-out; }
+  .interest-music:hover svg { animation: drum-beat .9s ease-in-out; }
   .interest-music span:first-child::before,
   .interest-music span:first-child::after {
     content: '♪';
@@ -1467,6 +1467,13 @@
   .interest-books:hover svg path:nth-child(2) { rotate: 18deg; }
   .mail-plane { animation: mail-flight 1.5s ease-in-out forwards; }
 }
+@keyframes drum-beat {
+  0%, 100% { transform: none; }
+  22% { transform: translateY(1px) scale(.95, .93); }
+  44% { transform: translateY(-2px) rotate(-3deg); }
+  66% { transform: translateY(.5px) scale(.98, .97); }
+  84% { transform: translateY(-1px) rotate(1.5deg); }
+}
 @keyframes music-note {
   0% { opacity: 0; translate: -4px 0; rotate: -20deg; }
   30% { opacity: 1; }
@@ -1484,27 +1491,6 @@
 }
 
 @layer components {
-  .brook {
-    display: none;
-    overflow: visible;
-    position: absolute;
-    pointer-events: none;
-    right: 0;
-    top: 17rem;
-    width: min(15rem, calc(50% - 34rem));
-  }
-  [data-theme=dark] .brook-paint { filter: brightness(.57) saturate(1.2) hue-rotate(28deg); }
-  .brook-shine { fill: #fff8bd; }
-  [data-theme=dark] .brook-shine { filter: drop-shadow(0 0 4px #fdcc51); }
-  .boat-hull { transform-box: view-box; transform-origin: 0 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .brook-shine { animation: river-light 2.2s ease-in-out infinite alternate; }
-    .brook-current { animation: stream-flow 8s linear infinite; }
-    .boat-hull { animation: boat-sway 2.6s ease-in-out infinite alternate; }
-  }
-  @keyframes stream-flow { to { stroke-dashoffset: -130; } }
-  @keyframes boat-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
-
   .wildflowers {
     display: none;
     position: absolute;
@@ -1516,7 +1502,7 @@
     z-index: 1;
   }
   @media (width >= 78rem) {
-    .wildflowers, .brook { display: block; }
+    .wildflowers { display: block; }
   }
   [data-theme=dark] .wildflowers { color: #faecd7; }
   [data-theme=dark] .wildflowers svg { filter: saturate(.74) brightness(.95); }
@@ -1626,4 +1612,94 @@
     75% { transform: translate(2px,0); }
     81% { transform: scale(1.025,.94); animation-timing-function: ease-out; }
   }
+}
+
+/* ------------------------------------------------------------------------ */
+/* Downstream: a brook from a spring below the hero to a pond before the riverside */
+/* ------------------------------------------------------------------------ */
+
+@layer components {
+  .downstream { position: relative; }
+
+  /* Behind the content, above the page colour. Painted by River.tsx with WebGL. */
+  .brook {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    overflow: clip;
+  }
+  .brook canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
+    transition: opacity 1s ease;
+    will-change: transform;
+  }
+  .brook canvas[data-ready] { opacity: 1; }
+
+  /* Room for the brook to cross between Projects and About. */
+  @media (width >= 78rem) {
+    .downstream #about { padding-top: 13rem; }
+  }
+}
+
+/* The air and light above the river: petals or fireflies, leaf shadows or moonlight. */
+@layer components {
+  .breeze, .dapple, .evening {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    mask-image: linear-gradient(transparent var(--zone-top, 0px), #000 calc(var(--zone-top, 0px) + 9rem),
+      #000 calc(100% - var(--zone-bottom, 0px) - 9rem), transparent calc(100% - var(--zone-bottom, 0px)));
+  }
+  .breeze { width: 100%; height: 100%; }
+
+  .dapple { overflow: hidden; mix-blend-mode: multiply; opacity: .1; color: #29401f; transition: opacity 1.2s; }
+  .dapple svg {
+    position: absolute;
+    inset: -4%;
+    width: 108%;
+    height: 108%;
+    fill: currentColor;
+    transform-origin: 50% 0;
+    will-change: transform;
+  }
+  .dapple svg:first-child { opacity: .55; }
+  [data-theme=dark] .dapple { mix-blend-mode: screen; opacity: .09; color: #c9dcff; }
+
+  .evening {
+    opacity: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 88% 105%, rgb(255 176 104 / .32), transparent 70%),
+      linear-gradient(rgb(255 214 160 / 0) 30%, rgb(255 205 150 / .22));
+    mix-blend-mode: multiply;
+  }
+  [data-theme=dark] .evening {
+    background:
+      radial-gradient(ellipse 60% 45% at 82% -5%, rgb(160 186 255 / .1), transparent 70%),
+      linear-gradient(rgb(4 8 26 / 0) 35%, rgb(4 8 26 / .45));
+    mix-blend-mode: normal;
+  }
+  @supports (animation-timeline: scroll()) {
+    .evening { animation: evening linear both; animation-timeline: scroll(root); }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dapple svg:first-child { animation: canopy 11s ease-in-out infinite alternate; }
+    .dapple svg:last-child { animation: canopy 7.5s ease-in-out -2s infinite alternate-reverse; }
+  }
+  @media (width < 48rem) {
+    .dapple { opacity: .07; }
+  }
+}
+@keyframes evening {
+  0%, 18% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes canopy {
+  from { transform: rotate(-.8deg) translate(-6px, 0); }
+  to { transform: rotate(.9deg) translate(8px, 5px); }
 }

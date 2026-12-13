@@ -55,7 +55,7 @@ export default async function RootLayout({params, children}: {
 
   return (
     <html lang={i18n.language} className={clsx(display.variable, sans.variable, hand.variable, "h-full antialiased")} suppressHydrationWarning>
-      <body className="min-h-full bg-bg font-sans text-ink">
+      <body className="min-h-full font-sans text-ink">
         <ThemeRestorer/>
         <Providers>
           <Layout locale={locale}>{children}</Layout>
