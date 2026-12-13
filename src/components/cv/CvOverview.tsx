@@ -27,11 +27,12 @@ export function CvOverview({ locale, groups, present, honoursTitle, tour }: {
   }))
 
   return (
-    <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-10">
-      <div className="order-last lg:order-first">
-        <div className="card reveal grid grid-cols-1 gap-x-12 gap-y-10 p-6 sm:p-10 md:grid-cols-2">
+    <>
+      <TourTrigger locale={locale} labels={tour}/>
+      <div className="mt-8 sm:mt-12">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
           {sections.map(({ category, items }) => (
-            <section key={category}>
+            <section key={category} className="card reveal p-6 sm:p-9">
               <h3 className="display flex items-center gap-2.5 text-2xl font-semibold">
                 <MiniBloom category={category} className="h-7 w-7"/>
                 {groups[category]}
@@ -40,10 +41,10 @@ export function CvOverview({ locale, groups, present, honoursTitle, tour }: {
                 {items.map((entry) => (
                   <li key={entry.id} className="relative">
                     <span aria-hidden="true" className="absolute -left-[1.6rem] top-1.5 h-2.5 w-2.5 rounded-full border-2 border-card bg-[var(--line)] ring-1 ring-[var(--line)]"/>
-                    <p className="text-[13px] font-medium tabular-nums text-ink/50">{years(entry, present)}</p>
+                    <p className="text-[13px] font-medium tabular-nums text-ink/65">{years(entry, present)}</p>
                     <p className="mt-0.5 font-semibold leading-snug">{loc(entry.title, locale)}</p>
                     <p className="text-[15px] text-ink/65">{loc(entry.org, locale)}</p>
-                    <p className="mt-1 text-[15px] leading-relaxed text-ink/55">
+                    <p className="mt-1 text-[15px] leading-relaxed text-ink/70">
                       {loc(entry.summary ?? entry.highlights[0], locale)}
                     </p>
                   </li>
@@ -51,7 +52,7 @@ export function CvOverview({ locale, groups, present, honoursTitle, tour }: {
               </ol>
             </section>
           ))}
-          <section>
+          <section className="card reveal p-6 sm:p-9">
             <h3 className="display flex items-center gap-2.5 text-2xl font-semibold">
               <Seal kind="certificate" className="h-7 w-7 text-ink"/>
               {honoursTitle}
@@ -76,9 +77,6 @@ export function CvOverview({ locale, groups, present, honoursTitle, tour }: {
           </section>
         </div>
       </div>
-      <div className="reveal lg:sticky lg:top-28">
-        <TourTrigger locale={locale} labels={tour}/>
-      </div>
-    </div>
+    </>
   )
 }

@@ -8,7 +8,7 @@ import {currentMonth, languages, months} from "@/data/cv";
 import {Translation} from "@/app/i18n";
 
 const tourKeys = [
-  'sign', 'sign2', 'title', 'lead', 'open', 'heading', 'close', 'go', 'startTitle', 'startLead',
+  'previous', 'next', 'title', 'lead', 'open', 'heading', 'close', 'go', 'startTitle', 'startLead',
   'packed', 'graduated', 'badges', 'finishTitle', 'finishLead', 'contact', 'jump',
 ] as const
 
@@ -37,7 +37,7 @@ export function JourneySection({ t, locale }: { t: Translation, locale: string }
           kicker={t('journey.kicker')}
           title={t('journey.title')}
           lead={t('journey.lead')}
-          className="max-w-3xl pt-24 sm:pt-32"
+          className="max-w-3xl pt-16 sm:pt-20"
         />
         <div className="mt-10 sm:mt-12">
           <CvOverview locale={locale} present={t('journey.present')} groups={groups} honoursTitle={t('journey.groups.honours')} tour={tour}/>
@@ -68,9 +68,9 @@ function Trail() {
       aria-hidden="true"
       viewBox="0 0 200 140"
       preserveAspectRatio="none"
-      className="pointer-events-none absolute left-[calc(50%-100px+clamp(30px,2.8vw,60px))] top-0 h-24 w-[200px] overflow-visible sm:h-32"
+      className="pointer-events-none absolute left-[calc(50%-100px)] -top-20 h-36 w-[200px] overflow-visible sm:left-[29%] sm:h-40 sm:w-[42%]"
     >
-      <path className="trail" d="M100 -4C104 30 60 50 70 80S118 112 100 136" fill="none" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>
+      <path className="trail" d="M163 4C163 48 75 45 90 87S113 110 100 128" fill="none" strokeWidth="5" strokeLinecap="round" vectorEffect="non-scaling-stroke"/>
     </svg>
   )
 }

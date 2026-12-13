@@ -8,7 +8,12 @@ import {useTheme} from '@teispace/next-themes'
  * parallax, pauses the scene's animations while it is off screen, and lets
  * a click on the sun or moon switch between day and night.
  */
-export function SceneStage({ children }: { children: React.ReactNode }) {
+export function SceneStage({ children, signpost, toDay, toNight }: {
+  children: React.ReactNode
+  signpost: React.ReactNode
+  toDay: string
+  toNight: string
+}) {
   const ref = useRef<HTMLDivElement>(null)
   const { resolvedTheme, setTheme } = useTheme()
 
@@ -53,15 +58,25 @@ export function SceneStage({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  const onClick = (event: React.MouseEvent) => {
-    if ((event.target as Element).closest('[data-scene-toggle]')) {
-      setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')
-    }
-  }
-
   return (
-    // The sun and moon are a playful extra; the real theme switch lives in the header.
-    <div ref={ref} className="scene" onClick={onClick}>
+    <div ref={ref} className="scene">
+      <div className="scene-landscape">
+        <div className="scene-day" aria-hidden="true"/>
+        <div className="scene-night" aria-hidden="true"/>
+        <div className="scene-sky">
+          <button
+            type="button"
+            className="scene-toggle"
+            onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+          >
+            <span className="sr-only dark:hidden">{toNight}</span>
+            <span className="sr-only hidden dark:inline">{toDay}</span>
+            <span aria-hidden="true" className="scene-orb scene-sun"/>
+            <span aria-hidden="true" className="scene-orb scene-moon"/>
+          </button>
+        </div>
+        {signpost}
+      </div>
       {children}
     </div>
   )

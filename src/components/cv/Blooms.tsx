@@ -71,37 +71,3 @@ export function MiniBloom({ category, className }: { category: Category, classNa
     </svg>
   )
 }
-
-export function ButterflyShape() {
-  return (
-    <>
-      <g className="cv-wing">
-        <path d="M0-2C-6-14-20-16-19-6-18 2-8 2 0 0Z" className="fill-[var(--g-fly)]"/>
-        <path d="M0 0C-8 2-15 8-11 13-7 17-2 9 0 2Z" className="fill-[var(--g-fly-2)]"/>
-        <circle cx="-12" cy="-7" r="2.2" className="fill-[var(--g-fly-dot)]"/>
-      </g>
-      <g className="cv-wing cv-wing-right">
-        <path d="M0-2C6-14 20-16 19-6 18 2 8 2 0 0Z" className="fill-[var(--g-fly)]"/>
-        <path d="M0 0C8 2 15 8 11 13 7 17 2 9 0 2Z" className="fill-[var(--g-fly-2)]"/>
-        <circle cx="12" cy="-7" r="2.2" className="fill-[var(--g-fly-dot)]"/>
-      </g>
-      <path d="M0-7V9" className="stroke-[var(--g-ink)]" strokeWidth="2.6" strokeLinecap="round"/>
-      <path d="M0-7C-2-11-4-13-6-13M0-7C2-11 4-13 6-13" className="fill-none stroke-[var(--g-ink)]" strokeWidth="1" strokeLinecap="round"/>
-    </>
-  )
-}
-
-export function BeeShape() {
-  return (
-    <>
-      <g className="cv-bee-wings">
-        <ellipse cx="-4" cy="-9" rx="5.5" ry="8" transform="rotate(-24 -4 -9)" className="fill-white/80 stroke-[var(--g-ink)]/30" strokeWidth="0.8"/>
-        <ellipse cx="4" cy="-9" rx="5.5" ry="8" transform="rotate(24 4 -9)" className="fill-white/80 stroke-[var(--g-ink)]/30" strokeWidth="0.8"/>
-      </g>
-      <ellipse rx="10" ry="7.5" className="fill-[var(--g-bee)]"/>
-      <path d="M-3.5-7.2v14.4M2.5-7v14" className="stroke-[var(--g-ink)]" strokeWidth="2.6"/>
-      <path d="M9.5 0h4" className="stroke-[var(--g-ink)]" strokeWidth="1.6" strokeLinecap="round"/>
-      <circle cx="-7" cy="-1.5" r="1.3" className="fill-[var(--g-ink)]"/>
-    </>
-  )
-}

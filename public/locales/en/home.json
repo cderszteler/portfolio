@@ -11,13 +11,13 @@
       "journey": "My journey",
       "hello": "Say hello"
     },
-    "toNight": "Night",
-    "toDay": "Day"
+    "toNight": "Switch to night",
+    "toDay": "Switch to day"
   },
   "journey": {
     "kicker": "Journey",
     "title": "My path so far",
-    "lead": "The short version, sorted like a CV. Got a few minutes? Take the scenic route instead.",
+    "lead": "From my first freelance projects to a semester on the Scottish coast.",
     "today": "Today",
     "present": "today",
     "ongoing": "Ongoing",
@@ -28,23 +28,23 @@
       "honours": "Certificates & awards"
     },
     "tour": {
-      "sign": "Scenic route",
-      "sign2": "My CV",
       "title": "Prefer the scenic route?",
-      "lead": "Stroll through my CV across a little meadow, stop by stop, from 2022 until today.",
-      "open": "Explore my CV interactively",
+      "lead": "Walk with me from Bonn to St Andrews. Each stop tells a little more of my story.",
+      "open": "Explore my interactive CV",
       "heading": "The scenic route",
       "close": "Close",
-      "go": "Let’s go!",
-      "startTitle": "Welcome to the scenic route!",
-      "startLead": "Scroll to walk along the path. Every stop is a chapter of my CV, from 2022 until today.",
+      "go": "Take the first step",
+      "startTitle": "The trail starts here.",
+      "startLead": "Scroll to walk through my CV, or pick a stop on the trail below.",
       "packed": "In my backpack",
       "graduated": "Graduated",
       "badges": "Earned along the way",
       "finishTitle": "You made it!",
       "finishLead": "That’s where I am today. Thanks for walking with me!",
       "contact": "Say hello",
-      "jump": "Jump to"
+      "jump": "Jump to",
+      "next": "Next stop",
+      "previous": "Previous stop"
     }
   },
   "stats": {

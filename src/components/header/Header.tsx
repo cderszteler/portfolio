@@ -2,7 +2,6 @@
 
 import React, {useEffect, useState} from 'react'
 import clsx from 'clsx'
-import Link from 'next/link'
 import {useTranslation} from 'react-i18next'
 import {LiquidGlass} from '@/components/glass/LiquidGlass'
 import {DesktopNavigation, MobileNavigation} from '@/components/header/HeaderNavigation'
@@ -23,8 +22,8 @@ export function Header() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-3 sm:px-6 sm:pt-5 lg:px-8">
-        <Link
-          href={`/${i18n.language}`}
+        <a
+          href={`/${i18n.language}#top`}
           aria-label="Christoph Derszteler"
           className="group pointer-events-auto relative isolate flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 outline-offset-4"
         >
@@ -36,8 +35,8 @@ export function Header() {
             )}
           />
           <Blossom className="h-9 w-9 transition-transform duration-700 ease-spring group-hover:rotate-[72deg] group-hover:scale-110"/>
-          <span className="display text-[1.55rem] font-semibold leading-none">Christoph</span>
-        </Link>
+          <span className="display max-[355px]:hidden text-[1.55rem] font-semibold leading-none">Christoph</span>
+        </a>
         <LiquidGlass
           variant="regular"
           radius={999}

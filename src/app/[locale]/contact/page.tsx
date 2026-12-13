@@ -95,12 +95,7 @@ export default function Contact() {
             </a>
           </div>
         </div>
-        <svg aria-hidden="true" viewBox="0 0 400 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 w-full">
-          <path d="M0 70C70 40 140 38 210 60S330 90 400 56V140H0Z" className="fill-leaf/15"/>
-          <path d="M0 100C80 80 160 84 240 96S350 110 400 98V140H0Z" className="fill-leaf/25"/>
-          <path className="fill-bloom/70" d="M60 104a4 4 0 1 0 0 .1ZM300 112a4 4 0 1 0 0 .1ZM330 120a3 3 0 1 0 0 .1Z"/>
-          <path className="fill-sun/80" d="M120 118a3.5 3.5 0 1 0 0 .1ZM250 124a3 3 0 1 0 0 .1Z"/>
-        </svg>
+        <div className="river-art absolute inset-x-0 bottom-0 -z-10" aria-hidden="true"/>
       </aside>
       <form className="card animate-rise p-8 [animation-delay:100ms] sm:p-10 lg:col-span-3">
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">

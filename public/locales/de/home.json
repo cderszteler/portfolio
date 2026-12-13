@@ -11,13 +11,13 @@
       "journey": "Mein Weg",
       "hello": "Sag Hallo"
     },
-    "toNight": "Nacht",
-    "toDay": "Tag"
+    "toNight": "Zur Nacht wechseln",
+    "toDay": "Zum Tag wechseln"
   },
   "journey": {
     "kicker": "Werdegang",
     "title": "Mein bisheriger Weg",
-    "lead": "Die Kurzfassung, sortiert wie ein Lebenslauf. Du hast ein paar Minuten? Dann nimm den Wanderweg.",
+    "lead": "Von meinen ersten Aufträgen als Freelancer bis zum Auslandssemester in Schottland.",
     "today": "Heute",
     "present": "heute",
     "ongoing": "Laufend",
@@ -28,23 +28,23 @@
       "honours": "Zertifikate & Auszeichnungen"
     },
     "tour": {
-      "sign": "Wanderweg",
-      "sign2": "Lebenslauf",
       "title": "Lieber den Wanderweg?",
-      "lead": "Spazier über eine kleine Wiese durch meinen Lebenslauf, Station für Station, von 2022 bis heute.",
-      "open": "Lebenslauf interaktiv erkunden",
+      "lead": "Begleite mich von Bonn bis nach St Andrews. An jeder Station erzähle ich dir ein Stück meines Werdegangs.",
+      "open": "Wanderung starten",
       "heading": "Der Wanderweg",
       "close": "Schließen",
-      "go": "Los geht’s!",
-      "startTitle": "Willkommen auf dem Wanderweg!",
-      "startLead": "Scroll, um den Weg entlangzulaufen. Jede Station ist ein Kapitel meines Lebenslaufs, von 2022 bis heute.",
+      "go": "Zur ersten Station",
+      "startTitle": "Auf geht’s!",
+      "startLead": "Scrolle durch meinen Lebenslauf oder wähle eine Station auf dem Weg.",
       "packed": "In meinem Rucksack",
       "graduated": "Abgeschlossen",
       "badges": "Unterwegs verdient",
       "finishTitle": "Geschafft!",
       "finishLead": "Hier stehe ich heute. Danke, dass du mitgelaufen bist!",
       "contact": "Sag Hallo",
-      "jump": "Springe zu"
+      "jump": "Springe zu",
+      "next": "Nächste Station",
+      "previous": "Vorige Station"
     }
   },
   "stats": {

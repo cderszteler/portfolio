@@ -200,293 +200,366 @@
 /* The landscape                                                            */
 /* ------------------------------------------------------------------------ */
 
+@property --hero-ink {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #17352a;
+}
+
+@property --orbit-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @layer components {
+  .hero {
+    height: calc(max(100svh, 43rem, 48vw) + 4rem);
+  }
+
   .scene {
+    container-type: size;
     position: relative;
     height: 100%;
     overflow: hidden;
     isolation: isolate;
-
-    --sky-1: #7fb9e6; --sky-2: #c3e0f0; --sky-3: #fde6c4; --horizon: #ffd8a6;
-    --sun-disk: #fff4d0; --sun-glow: #ffe1a0; --moon: #f4efd8; --moon-2: #c9c2a6; --moon-glow: #c8d6ff; --star: #ffffff;
-    --cloud-1: #fffaf3; --cloud-2: #f6cfc2; --cloud-hl: #ffffff; --bird: #3b4656;
-    --haze: #d6e2ee; --far-1: #b2c5e0; --far-2: #c6d5e8; --far-dot: #93abcf;
-    --mtn-1: #91abc9; --mtn-2: #bccbdc; --mtn-dot: #7894b6; --mtn-rim: #e6edf6; --ruin: #6b7690; --mist: #ffffff;
-    --valley-1: #cfe0b4; --valley-2: #9cc777; --river-1: #6db0dc; --river-2: #c8e7f5; --river-hl: #ffffff;
-    --field-1: #a9d07c; --field-2: #c3dc86; --field-3: #ecd669; --field-line: #86b25c;
-    --wall: #f6ecd9; --wall-2: #e8d6b8; --roof: #cf6a4c; --roof-2: #a8513d; --win: #6f7486; --door: #7a4b33;
-    --glass-1: #c3e2f3; --glass-2: #6ea4cc; --beacon: #e04b3c; --minster: #d9c7a8; --spire: #8b8f9e;
-    --palace: #f2c862; --palace-2: #e5b54a; --boat: #ffffff; --boat-2: #3b5a7a; --bridge: #8a8f9c;
-    --tree-1: #4f9150; --tree-2: #3a7543; --tree-hl: #93c96a; --fir-1: #3f7a4c; --fir-2: #2b5a3a;
-    --trunk: #6e4a35; --trunk-2: #4b3122; --shade: #1f3a2a; --smoke: #ffffff;
-    --bloom-1: #f6b9ca; --bloom-2: #ec97b0; --bloom-3: #fde6ec;
-    --hill-1: #8abf6e; --hill-2: #5f9d55; --hill-dot: #3f7e45; --rim: #dcf2ac; --vine: #6e9f45;
-    --near-1: #6aa956; --near-2: #4a8a44;
-    --meadow-1: #a9d466; --meadow-2: #6cab43; --sunlit: #e6f69c;
-    --path-1: #ebd2a3; --path-2: #d3a871; --path-3: #fff4da;
-    --grass-1: #bbe27a; --grass-2: #5c9c3b; --stalk: #d6c07a; --stalk-head: #e8d590; --stem: #4f8a36;
-    --daisy: #fffdf6; --daisy-c: #f3b83a; --poppy: #ea4d3c; --poppy-2: #c9372b; --poppy-c: #2c1a18;
-    --cornflower: #6b8fe6; --cornflower-c: #2f3f8a; --buttercup: #f7d03e; --buttercup-c: #e2a21f;
-    --post: #8a5a3b; --post-2: #6c432b; --board: #cf9a66; --board-2: #9a6a40; --sign-ink: #4a2c18;
-    --firefly: #f9f1a5; --page: var(--bg);
+    mask-image: linear-gradient(black calc(100% - 8rem), transparent),
+      radial-gradient(ellipse 68% 10rem at 55% 100%, transparent, black);
+    mask-composite: intersect;
+    --dusk: 1.8s ease-in-out;
+    --disk: clamp(3.25rem, 5.5vw, 6rem);
   }
 
-  [data-theme=dark] .scene {
-    --sky-1: #060d22; --sky-2: #16245a; --sky-3: #3c4886; --horizon: #6a5ea8;
-    --moon: #f6f0d6; --moon-2: #c6c0a6; --moon-glow: #d4dfff; --star: #fff8e0;
-    --cloud-1: #2c3a6a; --cloud-2: #1d2950; --cloud-hl: #46578c; --bird: #c6cfe6;
-    --haze: #283563; --far-1: #233160; --far-2: #2a3967; --far-dot: #1b284f;
-    --mtn-1: #212e5b; --mtn-2: #293867; --mtn-dot: #172347; --mtn-rim: #5a6ea8; --ruin: #3a4370; --mist: #6d7db6;
-    --valley-1: #263759; --valley-2: #1d3640; --river-1: #2b4d85; --river-2: #5b77b6; --river-hl: #cbd8ff;
-    --field-1: #203d3d; --field-2: #274642; --field-3: #38483a; --field-line: #183232;
-    --wall: #3c4365; --wall-2: #333959; --roof: #573949; --roof-2: #452f3d; --win: #ffd37a; --door: #2b2030;
-    --glass-1: #3a5a8e; --glass-2: #21355d; --beacon: #ff5a4a; --minster: #464c6f; --spire: #33395b;
-    --palace: #6b6040; --palace-2: #5d5337; --boat: #c8cfe4; --boat-2: #24365a; --bridge: #4a5378;
-    --tree-1: #1c3c33; --tree-2: #132c26; --tree-hl: #2b5345; --fir-1: #17332b; --fir-2: #0f251e;
-    --trunk: #2d2430; --trunk-2: #1c1620; --shade: #000000; --smoke: #7f8fbf;
-    --bloom-1: #9e7ca7; --bloom-2: #7b608f; --bloom-3: #c4a5cb;
-    --hill-1: #1c3c39; --hill-2: #152f2d; --hill-dot: #0e2321; --rim: #4b6e89; --vine: #29493a;
-    --near-1: #173430; --near-2: #102925;
-    --meadow-1: #1c3c30; --meadow-2: #142e25; --sunlit: #3a5e69;
-    --path-1: #4d4f67; --path-2: #3c3d51; --path-3: #6d6f8f;
-    --grass-1: #2c5940; --grass-2: #1b3e2b; --stalk: #5a596a; --stalk-head: #6d6b7b; --stem: #1e3f2f;
-    --daisy: #c8cadf; --daisy-c: #9f894f; --poppy: #793a4a; --poppy-2: #5d2d39; --poppy-c: #1a1218;
-    --cornflower: #4f67af; --cornflower-c: #212f5d; --buttercup: #8e895a; --buttercup-c: #6d653f;
-    --post: #3a2d33; --post-2: #2a2127; --board: #59494a; --board-2: #44373a; --sign-ink: #efe3c9;
-    --firefly: #fff4a8;
-  }
-
-  .scene-paint,
-  .scene-copy {
+  .scene-landscape, .scene-day, .scene-night, .scene-sky, .scene-toggle,
+  .scene-copy, .scene-drifters {
     position: absolute;
     inset: 0;
-  }
-
-  .scene-paint {
     pointer-events: none;
   }
 
-  .scene-layer {
+  .scene-landscape {
+    inset: -5px -7px;
+    transform: translate(calc(var(--mx, 0) * -5px), calc(var(--my, 0) * -3px));
+  }
+
+  /* Fade the top edge of each painting into a little more sky above it. */
+  .scene-day { background: #92c6f0; transition: filter var(--dusk); }
+  .scene-night {
+    background: #050f30;
+    opacity: 0;
+    transition: opacity var(--dusk);
+  }
+
+  .scene-day::before, .scene-night::before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 86%;
+    background: center bottom / max(100%, 120cqh) 100% no-repeat;
+    mask-image: linear-gradient(transparent, black 16%);
+  }
+
+  .scene-night::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 28%;
+    background: url('/scene/night.webp') right top / 135% 86cqh no-repeat;
+    mask-image: linear-gradient(black, transparent 84%);
+  }
+
+  .scene-day::before { background-image: url('/scene/day.webp'); }
+  .scene-night::before { background-image: url('/scene/night.webp'); }
+  .scene-day::after {
+    content: '';
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-    transform-origin: 50% 100%;
-    transform:
-      translate3d(calc(var(--mx, 0) * var(--depth) * -16px), calc(var(--my, 0) * var(--depth) * -7px), 0)
-      scale(1.035);
-    will-change: transform;
+    background: linear-gradient(#d9e9e964, #ffefd968 47%, transparent 68%);
   }
 
-  .scene-layer * {
-    transition: fill 1.6s ease, stop-color 1.6s ease, stroke 1.6s ease;
+  /* Warm the last sunlight before the night painting covers it. */
+  [data-theme=dark] .scene-day { filter: sepia(.75) saturate(1.7) hue-rotate(-27deg); }
+  [data-theme=dark] .scene-night { opacity: 1; }
+
+  /* Clip the orbit at the ridgeline. Both halves share a single apex. */
+  .scene-sky {
+    clip-path: polygon(0 0, 100% 0, 100% 48%, 92% 53%, 84% 59%, 76% 57%, 71% 60%, 66% 57%, 57% 60%, 0 60%);
   }
 
-  .scene-hit {
-    pointer-events: auto;
+  .scene-orb {
+    position: absolute;
+    width: var(--disk);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    /* Measure the angle from noon. Using the scene's dimensions keeps
+       the path elliptical through viewport and orientation changes. */
+    --orbit-angle: 0deg;
+    --radius-x: 13cqw;
+    --radius-y: 41cqh;
+    left: 85%;
+    top: 66%;
+    translate: calc(-50% + var(--radius-x) * sin(var(--orbit-angle)))
+               calc(-50% - var(--radius-y) * cos(var(--orbit-angle)));
     cursor: pointer;
+    pointer-events: auto;
+    transition: --orbit-angle 1.25s ease-out .75s, scale .35s ease, opacity .25s ease .75s;
   }
 
-  @supports (animation-timeline: scroll()) {
-    .scene-layer {
-      animation: scene-lag linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100svh;
-    }
+  .scene-orb:hover { scale: 1.08; }
+  .scene-toggle { outline: none; }
+  .scene-toggle:focus-visible .scene-orb { outline: 2px solid currentColor; outline-offset: 6px; }
 
-    .scene-copy {
-      animation: scene-copy linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 75svh;
-    }
-  }
-
-  @keyframes scene-lag {
-    to { translate: 0 calc(var(--lag) * 100svh); }
-  }
-
-  @keyframes scene-copy {
-    to { translate: 0 40svh; opacity: 0; }
-  }
-
-  /* Day and night */
   .scene-sun {
-    transition: transform 1.8s cubic-bezier(0.6, 0, 0.3, 1), opacity 1.2s ease;
+    background: radial-gradient(circle at 46% 42%, #fffff8 33%, #fff9cf 70%, #ffd38c);
+    box-shadow: 0 0 14px #fff8c7, 0 0 44px 20px #ffe29dcc, 0 0 100px 50px #ffdd9059;
   }
 
-  [data-theme=dark] .scene-sun {
-    transform: translateY(420px);
+  .scene-moon, .tour-moon {
+    --radius-x: 16cqw;
+    background:
+      radial-gradient(circle at 33% 29%, #c4cee250 0 8%, transparent 10%),
+      radial-gradient(circle at 24% 44%, #c4cee23b 0 5%, transparent 7%),
+      radial-gradient(circle at 66% 69%, #b6c2d935 0 11%, transparent 13%),
+      radial-gradient(circle at 73% 48%, #bcc4dc50 0 4%, transparent 6%),
+      radial-gradient(circle at 40% 40%, #fffdf3 34%, #e4edff 65%, #abc3e1);
+    box-shadow: inset 0 0 5px white, 0 0 16px #e3eaff85, 0 0 70px 16px #92c4ff63;
+  }
+
+  :root:not([data-theme=dark]) .scene-moon, [data-theme=dark] .scene-sun {
+    pointer-events: none;
     opacity: 0;
+    transition: --orbit-angle 1.25s ease-in, opacity .3s ease .95s;
+    --orbit-angle: -90deg;
+  }
+  [data-theme=dark] .scene-sun { --orbit-angle: 90deg; }
+
+  .hero-intro {
+    position: absolute;
+    inset: 9% 0 auto;
+    height: 47%;
+    padding-inline: 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(1rem, 2.4cqh, 2.25rem);
+    --hero-ink: var(--ink);
+    color: var(--hero-ink);
+    transition: --hero-ink .18s ease-in-out .8s;
   }
 
-  .scene-moon {
-    transform: translateY(420px);
-    opacity: 0;
-    transition: transform 2s cubic-bezier(0.6, 0, 0.3, 1) 0.35s, opacity 1.2s ease 0.35s;
+  .hero-intro h1 {
+    font-size: min(8.55vw, 14cqh);
+    line-height: .98;
+    font-variation-settings: 'SOFT' 30, 'WONK' 0, 'opsz' 120;
+    letter-spacing: -.024em;
+    word-spacing: .035em;
+  }
+  .hero-intro:lang(de) h1 { font-size: min(6.55vw, 12cqh); }
+
+  .hero-intro p {
+    max-width: 34em;
+    font-size: clamp(1.075rem, 1.5vw, 1.5rem);
+    line-height: 1.5;
   }
 
-  [data-theme=dark] .scene-moon {
-    transform: none;
-    opacity: 1;
+  .hero-actions, .hero-now {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .85rem;
   }
 
-  .scene-stars,
-  .scene-flies {
-    opacity: 0;
-    transition: opacity 1.6s ease;
+  .hero-actions > a { pointer-events: auto; }
+  .hero-actions .glass { --g-a: .47; }
+
+  .hero-now {
+    padding: .45rem 1rem;
+    border: 1px solid rgb(255 255 255 / .32);
+    border-radius: 2rem;
+    gap: .5rem;
+    font-size: .875rem;
+    background: color-mix(in srgb, var(--bg) 46%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-soft);
+    transition: background-color var(--dusk);
   }
 
-  [data-theme=dark] .scene-stars,
-  [data-theme=dark] .scene-flies {
-    opacity: 1;
+  .scene-signpost {
+    position: absolute;
+    left: 71%;
+    bottom: max(12%, 7.75rem);
+    pointer-events: auto;
+    font: 650 clamp(.95rem, 1.22vw, 1.45rem)/1.2 var(--font-display);
+    rotate: 2deg;
+    width: .8em;
+    height: 7.3em;
+    background: linear-gradient(90deg, #764322, #b47644 26%, #95542f 66%, #512916 72%);
+    border-radius: 15% 12% 0 0;
+    box-shadow: 3px 3px 5px #33200559;
+    transition: filter var(--dusk);
   }
 
-  [data-theme=dark] .scene-star {
-    animation: scene-twinkle 3.6s ease-in-out infinite;
+  .scene-signpost::after {
+    content: '';
+    position: absolute;
+    inset: auto -1.5em -.4em;
+    height: .7em;
+    background: radial-gradient(ellipse, #32240cd9, transparent 70%);
   }
 
-  [data-theme=dark] .scene-fly {
-    animation: scene-fly ease-in-out infinite alternate;
+  .scene-signpost a {
+    position: absolute;
+    top: .55em;
+    right: -.5em;
+    padding: .33em 1.6em .5em 1.25em;
+    white-space: nowrap;
+    background:
+      radial-gradient(circle at calc(100% - .9em) 49%, #50371d 0 .12em, transparent .15em),
+      repeating-linear-gradient(-2deg, #85471317 0 1px, transparent 1px 4px),
+      linear-gradient(#ffdf9c, #e3a962 87%, #854820 88%);
+    color: #42200f;
+    clip-path: polygon(0 50%, .8em 0, 100% 3%, 99% 100%, .8em 95%);
+    transform-origin: calc(100% - .9em) center;
+    rotate: -6deg;
+    transition: filter .3s ease;
   }
 
-  .scene-beacon {
-    opacity: 0;
+  .scene-signpost a + a {
+    top: 2.75em;
+    left: -.5em;
+    right: auto;
+    padding-inline: 1.6em 1.25em;
+    background-position: 1.8em 0, 0 0, 0 0;
+    clip-path: polygon(0 2%, calc(100% - .8em) 0, 100% 50%, calc(100% - .8em) 100%, 0 97%);
+    transform-origin: .9em center;
+    rotate: 2deg;
   }
 
-  [data-theme=dark] .scene-beacon {
-    animation: scene-beacon 2.4s steps(1) infinite;
-  }
+  .scene-signpost a:is(:hover, :focus-visible) { filter: brightness(1.16); }
+  [data-theme=dark] .scene-signpost { filter: brightness(.84) saturate(.72); }
 
-  .scene-bird {
-    animation: scene-fly-by linear infinite;
-    transition: opacity 1.2s ease;
+  .scene-swallows {
+    position: absolute;
+    pointer-events: none;
+    width: clamp(5rem, 8vw, 10rem);
+    left: 17%;
+    top: 38%;
+    animation: scene-glide 11s ease-in-out infinite alternate;
+    transition: opacity var(--dusk);
   }
-
-  [data-theme=dark] .scene-bird {
-    opacity: 0;
-  }
-
-  .scene-wing {
-    stroke: var(--bird);
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: scene-flap 0.5s ease-in-out infinite alternate;
-  }
-
-  .scene-drift {
-    animation: scene-drift ease-in-out infinite alternate;
-  }
-
-  .scene-shimmer path {
-    animation: scene-shimmer 3.2s ease-in-out infinite;
-  }
-
-  .scene-boat {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: scene-boat 44s ease-in-out infinite alternate;
-  }
-
-  .scene-smoke {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: scene-smoke 4.5s ease-out infinite;
-  }
-
-  .scene-sway {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: scene-sway 5s ease-in-out infinite alternate;
-  }
-
-  .scene-sway-slow {
-    animation-duration: 6.5s;
-  }
-
+  [data-theme=dark] .scene-swallows { opacity: 0; }
+  .scene-drifters { transform: translateX(calc(var(--mx, 0) * -16px)); }
+  .scene-drifters i { position: absolute; }
   .scene-petal {
-    transform-box: fill-box;
-    transform-origin: center;
+    width: .55rem;
+    height: .33rem;
+    border-radius: 90% 10%;
+    background: #ffd2de;
     animation: scene-petal linear infinite;
   }
-
-  /* On tall, narrow screens the post would stand outside the crop: move it
-     onto the left verge of the path, in the middle of the view. */
-  .scene-signpost {
-    transform-box: view-box;
-    transform-origin: 988px 944px;
+  .scene-fly {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fffec3;
+    box-shadow: 0 0 5px 2px #ffd26e, 0 0 14px 4px #fcad40a6;
+    opacity: 0;
   }
 
-  @media (max-aspect-ratio: 13/20) {
-    .scene-signpost {
-      transform: translateX(-172px) scale(1.18);
-    }
-  }
+  [data-theme=dark] .scene-fly { animation: scene-fly ease-in-out infinite alternate; }
+  [data-theme=dark] .scene-petal { background: #c5a6e2; }
+  .scene-paused .scene-swallows, .scene-paused .scene-drifters i { animation-play-state: paused; }
 
-  .scene-sign {
-    transform-box: view-box;
-    transition: transform 0.6s var(--ease-spring);
-  }
-
-  .scene-sign:hover {
-    transform: rotate(-4deg);
-  }
-
-  .scene-sign + .scene-sign:hover {
-    transform: rotate(4deg);
-  }
-
-  .scene-sign-text {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 650;
-    fill: var(--sign-ink);
-  }
-
-  .scene-paused,
-  .scene-paused * {
-    animation-play-state: paused !important;
-  }
-
-  .scene-paused .scene-layer,
-  .scene-paused .scene-copy {
-    animation-play-state: running !important;
-  }
-
-  @keyframes scene-twinkle { 50% { opacity: 0.25; } }
-  @keyframes scene-beacon { 50% { opacity: 1; } }
-  @keyframes scene-fly-by {
-    from { transform: translate(-620px, 30px); }
-    to { transform: translate(1560px, -50px); }
-  }
-  @keyframes scene-flap { to { transform: scaleY(-0.5); } }
-  @keyframes scene-drift {
-    from { transform: translateX(-34px); }
-    to { transform: translateX(44px); }
-  }
-  @keyframes scene-shimmer { 50% { opacity: 0.15; } }
-  @keyframes scene-boat {
-    from { transform: none; }
-    to { transform: translate(-70px, 27px) scale(1.14); }
-  }
-  @keyframes scene-smoke {
-    from { transform: translateY(0) scaleX(1); opacity: 0.55; }
-    to { transform: translateY(-16px) scaleX(1.6); opacity: 0; }
-  }
-  @keyframes scene-sway {
-    from { transform: skewX(2.6deg); }
-    to { transform: skewX(-3.2deg); }
+  @keyframes scene-glide {
+    from { transform: translate(-35%, -20%) rotate(6deg); }
+    to { transform: translate(16%, 14%) rotate(-6deg); }
   }
   @keyframes scene-petal {
-    0% { transform: translate(0, 0) rotate(0); opacity: 0; }
-    8%, 82% { opacity: 1; }
-    100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)); opacity: 0; }
+    0% { opacity: 0; }
+    10%, 80% { opacity: .9; }
+    100% { transform: translate(-23vw, 37cqh) rotate(390deg); opacity: 0; }
   }
   @keyframes scene-fly {
-    0% { transform: translate(0, 0); opacity: 0.15; }
-    45% { opacity: 1; }
-    100% { transform: translate(var(--dx), var(--dy)); opacity: 0.25; }
+    0% { opacity: 0; }
+    50% { opacity: .95; }
+    100% { transform: translate(-24px, -33px); opacity: .12; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .hero-intro {
+        animation: scene-copy linear both;
+        animation-timeline: scroll(root);
+        animation-range: 0 55svh;
+      }
+    }
+  }
+  @keyframes scene-copy { to { translate: 0 13svh; opacity: 0; } }
+
+  @container (width < 1100px) {
+    .scene-swallows { left: 4%; top: 35%; }
+    .hero-intro p { max-width: min(32em, 68vw); }
+    .scene-signpost { left: 72%; }
+  }
+
+  @container (width < 850px) {
+    .hero-now { font-size: .75rem; padding: .4rem .8rem; }
+    .scene-swallows { left: 5%; top: 20%; }
+  }
+
+  @container (aspect-ratio < 0.92) {
+    .scene-day::before, .scene-night::before {
+      height: 122%;
+      background-size: max(100%, 61cqh) 100%;
+      mask-image: none;
+    }
+    .scene-day::before { background-image: url('/scene/day-portrait.webp'); }
+    .scene-night::after { content: none; }
+    .scene-night::before { background-image: url('/scene/night-portrait.webp'); }
+    .scene-sky { clip-path: inset(0 0 34%); }
+    .scene-orb {
+      --radius-x: 16cqw;
+      --radius-y: 55cqh;
+      left: 81%;
+      top: 71%;
+    }
+    .scene-swallows { top: 14%; left: 11%; }
+    .hero-intro { inset-block-start: 19%; height: 45%; }
+    .hero-intro h1, .hero-intro:lang(de) h1 {
+      font-size: min(14vw, 9cqh);
+      max-width: 6em;
+    }
+    .hero-intro p { max-width: min(30em, 90vw); }
+    .scene-signpost { left: 65%; bottom: 7rem; }
+    .hero-intro h1 > span { display: block; }
+  }
+
+  @container (width < 640px) {
+    .hero-intro { gap: 1.65cqh; }
+    .hero-intro h1, .hero-intro:lang(de) h1 { font-size: min(14vw, 7.8cqh); }
+    .hero-intro p { font-size: 1rem; }
+    .hero-actions { gap: .6rem; }
+    .hero-actions:lang(de) { flex-direction: column; align-items: stretch; }
+    .scene-signpost { font-size: .82rem; }
+  }
+
+  @container (width < 380px) {
+    .scene-orb { top: 69%; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+  }
+
+  @media (width < 640px) {
+    .hero { min-height: 50rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scene-drifters { display: none; }
+    .scene *, .scene *::before, .scene *::after {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 }
 
@@ -605,26 +678,13 @@
 }
 
 @layer components {
-  .hero-squiggle {
-    stroke: var(--bloom);
-    stroke-dasharray: 320;
-    stroke-dashoffset: 320;
-    animation: draw 1.4s var(--ease-out-expo) 0.7s forwards;
-  }
-
-  @keyframes draw {
-    to { stroke-dashoffset: 0; }
-  }
-}
-
-@layer components {
   .trail {
-    stroke: #d3a871;
+    stroke: #b28556;
     stroke-dasharray: 2 12;
   }
 
   [data-theme=dark] .trail {
-    stroke: #4d4f67;
+    stroke: #899cc6;
   }
 }
 
@@ -637,169 +697,342 @@
   [class*='animate-[sign-swing'] { animation: none !important; }
 }
 
-/* ---------- The CV: flowers on the page, the meadow tour ---------- */
+/* CV flowers */
 
 @layer base {
   :root {
     --g-work: #f7c03c; --g-work-2: #e9a12a; --g-work-c: #6e421f; --g-work-c2: #93602e;
     --g-edu: #6189e4; --g-edu-2: #3a5cb8; --g-edu-c: #263070;
     --g-vol: #f7abc2; --g-vol-2: #e5849f; --g-vol-c: #f0b13a;
-    --g-fly: #f2964f; --g-fly-2: #f7c66d; --g-fly-dot: #fff3d6; --g-bee: #f7c23a; --g-ink: #1d2a24;
   }
 
   [data-theme=dark] {
     --g-work: #e7b752; --g-work-2: #c4913a; --g-work-c: #4a2f1e; --g-work-c2: #634029;
     --g-edu: #7f9ff2; --g-edu-2: #5a78cc; --g-edu-c: #1c2662;
     --g-vol: #eaa3bd; --g-vol-2: #c77d98; --g-vol-c: #e0b04a;
-    --g-fly: #d98c5a; --g-fly-2: #e6b56c; --g-fly-dot: #fbe9cc; --g-bee: #e8b84a; --g-ink: #0b1220;
   }
+}
+
+/* The trailhead is the first page of the walk, cropped to a panorama. */
+@layer components {
+  .trailhead {
+    background: var(--card);
+    outline-offset: 5px;
+  }
+  .trailhead-art {
+    background: url('/scene/trailhead.webp') 72% 57% / cover no-repeat;
+  }
+  [data-theme=dark] .trailhead-art { background-image: url('/scene/trailhead-night.webp'); }
+  .trailhead > .trailhead-art {
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(100deg, transparent 2%, #0001 24%, #0004 40%, black 62%);
+    transition: scale 1.2s var(--ease-out-expo);
+    transform-origin: 70% 65%;
+  }
+  .trailhead:is(:hover,:focus-visible) > .trailhead-art { scale: 1.055; }
+  @media (width < 640px) {
+    .trailhead { padding-bottom: min(59vw, 20rem); }
+    .trailhead > .trailhead-art {
+      top: auto;
+      height: min(75vw, 25rem);
+      mask-image: linear-gradient(transparent, black 34%);
+    }
+  }
+
+  .tour { --paper: color-mix(in srgb, var(--card) 92%, transparent); }
+  .tour button, .tour summary { cursor: pointer; }
+  .tour button:disabled { opacity: .38; cursor: default; }
+  .tour-scenery, .tour-painting {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .tour-painting {
+    background-position: 69% 60%;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity .85s ease-in-out;
+  }
+  .tour-painting.is-current { opacity: 1; }
+
+  /* End the walk under the same moon that sets over the hero. */
+  .tour-scenery { container-type: size; }
+  .tour-moon {
+    position: absolute;
+    width: clamp(2.75rem, 8cqh, 5.5rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    top: 45%;
+    left: 68%;
+    --orbit-angle: -90deg;
+    translate: calc(-50% + var(--radius-x) * sin(var(--orbit-angle)))
+               calc(-50% - 21cqh * cos(var(--orbit-angle)));
+    transition: --orbit-angle 1.35s ease-in;
+  }
+  .is-current .tour-moon {
+    --orbit-angle: 0deg;
+    transition-timing-function: ease-out;
+  }
+
+  .tour-motes i {
+    position: absolute;
+    width: 4px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff8cf;
+    box-shadow: 0 0 10px 2px #ffeb9e;
+    animation: tour-mote linear infinite;
+  }
+  .tour-snow i {
+    width: 6px;
+    background: white;
+    box-shadow: 0 0 4px #fff9;
+    animation-name: tour-snow;
+  }
+
+  .tour-petals i:nth-child(odd), .tour-leaves i:nth-child(odd) {
+    width: .65rem;
+    height: .38rem;
+    border-radius: 90% 10%;
+    background: #ffcee2;
+    box-shadow: 0 1px 3px #ad522855;
+    animation-name: tour-fall;
+  }
+  .tour-leaves i:nth-child(odd) { background: #ed8a26; }
+  .tour-leaves i:nth-child(4n+1) { background: #f6c035; }
+
+  .tour-scroll {
+    position: relative;
+    height: 100%;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    outline: none;
+    scroll-padding-block: 6rem 7rem;
+    mask-image: linear-gradient(transparent 3rem, black 5.5rem, black calc(100% - 6.5rem), transparent calc(100% - 4rem));
+  }
+  .tour-scroll > li {
+    display: flex;
+    align-items: center;
+    min-height: 100%;
+    padding: 6rem 5vw 7rem;
+  }
+
+  .tour-page, .tour-header > *, .tour-nav {
+    background: var(--paper);
+    border: 1px solid var(--glass-ring);
+    box-shadow: 0 10px 44px -10px #0b13274a, inset 0 1px 0 var(--glass-edge);
+    backdrop-filter: blur(18px) saturate(125%);
+  }
+  .tour-page {
+    width: min(36rem, 46vw);
+    border-radius: 2rem;
+    padding: clamp(1.6rem, 3.2vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+  .tour-title {
+    margin-top: .9rem;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: .99;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .tour-header {
+    position: absolute;
+    inset: 1.4rem 2rem auto;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+  .tour-header > * {
+    border-radius: 2rem;
+    font-size: 1.15rem;
+    padding: .5rem 1rem;
+    min-height: 2.9rem;
+  }
+  .tour-arrow {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    padding: 0;
+    pointer-events: auto;
+    transition: transform .3s var(--ease-spring);
+  }
+  .tour-arrow:enabled:hover { transform: scale(1.1); }
+
+  .tour-nav {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    bottom: max(1.6rem, env(safe-area-inset-bottom));
+    width: min(44rem, 94%);
+    border-radius: 3rem;
+    padding: .45rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .tour-route {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    background: radial-gradient(circle, var(--ink) 1px, transparent 1.5px) 0 0 / 7px 3px;
+  }
+  .tour-route::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--walked, 0%);
+    background: var(--leaf);
+  }
+  .tour-stop {
+    position: absolute;
+    top: 50%;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 2.55rem;
+    height: 2.55rem;
+    border-radius: 50%;
+    background: var(--card);
+    transition: scale .4s var(--ease-spring), box-shadow .4s ease;
+  }
+  .tour-stop[aria-current], .tour-stop:hover {
+    box-shadow: 0 0 0 2px var(--leaf), 0 4px 10px #0002;
+    scale: 1.1;
+  }
+  .tour-tip {
+    position: absolute;
+    bottom: calc(100% + 1.25rem);
+    width: max-content;
+    max-width: 13rem;
+    background: var(--card);
+    padding: .55rem 1rem;
+    border-radius: 1rem;
+    font-size: .85rem;
+    font-weight: 600;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .25s;
+  }
+  .tour-stop:focus-visible .tour-tip { opacity: 1; }
+  @media (hover: hover) {
+    .tour-stop:not([aria-current]):hover .tour-tip { opacity: 1; }
+  }
+
+  @media (width < 900px) {
+    .tour-page { width: min(29rem, 58vw); }
+    .tour-stop { width: 2rem; height: 2rem; }
+    .tour-stop:nth-child(-n+3) .tour-tip { left: 0; }
+    .tour-stop:nth-last-child(-n+3) .tour-tip { right: 0; }
+  }
+  @media (width < 700px), (aspect-ratio < 4/5) {
+    .tour-scenery { bottom: 49%; mask-image: linear-gradient(black 82%, transparent); }
+    .tour-header { inset: .8rem .75rem auto; }
+    .tour-header > * { font-size: 1rem; padding: .45rem .75rem; min-height: 2.6rem; }
+    .tour-header .tour-arrow { padding: 0; }
+    .tour-scroll {
+      --nav-space: calc(3.4rem + max(.85rem, env(safe-area-inset-bottom)));
+      mask-image: linear-gradient(transparent 3.6rem, black 5rem, black calc(100% - var(--nav-space) - 1.4rem), transparent calc(100% - var(--nav-space)));
+    }
+    .tour-scroll > li {
+      align-items: flex-start;
+      justify-content: center;
+      padding: 42dvh .75rem calc(var(--nav-space) + 2rem);
+    }
+    .tour-page { width: min(100%, 32rem); padding: 1.5rem; border-radius: 1.5rem; }
+    .tour-title { font-size: clamp(2.2rem, 8vw, 3rem); }
+    .tour-nav { gap: 1.1rem; padding: .22rem; bottom: max(.85rem, env(safe-area-inset-bottom)); }
+    .tour-stop { width: 10%; height: 2rem; background: transparent; }
+    .tour-stop svg { width: 90%; max-width: 1.4rem; background: var(--card); border-radius: 100%; }
+    .tour-stop[aria-current], .tour-stop:hover { scale: 1.2; box-shadow: none; }
+    .tour-stop[aria-current]::after {
+      content: '';
+      position: absolute;
+      inset: auto 20% 0;
+      height: 3px;
+      background: var(--leaf);
+      border-radius: 4px;
+    }
+    .tour-tip { max-width: 8rem; }
+  }
+  @media (width < 370px) {
+    .tour-header > * { font-size: .875rem; padding-inline: .55rem; }
+    .tour-page { padding: 1.2rem; }
+    .tour-nav { width: 97%; gap: .8rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tour-motes { display: none; }
+    .tour *, .tour *::before, .trailhead * { transition: none !important; animation: none !important; }
+  }
+}
+
+@keyframes tour-mote {
+  0%, 100% { opacity: 0; }
+  45% { opacity: .9; }
+  to { translate: -3rem -5rem; }
+}
+@keyframes tour-fall {
+  from { opacity: 0; transform: translate(5vw, -24cqh) rotate(-45deg); }
+  20%, 75% { opacity: .95; }
+  45% { transform: translate(-5vw, 5cqh) rotate(160deg); }
+  to { opacity: 0; transform: translate(-2vw, 52cqh) rotate(390deg); }
+}
+@keyframes tour-snow {
+  0% { opacity: 0; translate: 2rem -20vh; }
+  25%, 70% { opacity: .9; }
+  100% { opacity: 0; translate: -2rem 35vh; }
 }
 
 @layer components {
-  .meadow {
-    --m-grass: #a3d273; --m-grass-2: #97ca66; --m-tuft: #74ad4c; --m-tuft-2: #b9e08a;
-    --m-path: #efd8a8; --m-path-edge: #d8b27c; --m-step: #c39257; --m-pebble: #c8ad80;
-    --m-river: #74b9e8; --m-river-2: #4f97d1; --m-bank: #6aa64f; --m-foam: #eef9ff; --m-pad: #5a9e47;
-    --m-tree: #55a049; --m-tree-2: #3f8a3c; --m-tree-hl: #7cc262; --m-shadow: rgb(40 70 25 / 0.22);
-    --m-rock: #c4bfb2; --m-rock-2: #a39e92; --m-sheep: #fbf8f0; --m-sheep-face: #3a332e;
-    --m-wood: #d9a86f; --m-wood-2: #9a6a40; --m-wood-ink: #4a2c18;
-    --m-skin: #f2c7a5; --m-hair: #6b4a2f; --m-shirt: #e86f8f; --m-pack: #3f7a4f; --m-pack-2: #2f5e3c;
-    --m-vine: #4f9a45; --m-vine-leaf: #74bb5c; --m-firefly: #f9f1a5;
-    background: var(--m-grass);
+  .riverside {
+    background: linear-gradient(transparent, color-mix(in srgb, var(--sky-soft) 68%, var(--bg)) 55%, transparent 95%);
   }
-
-  [data-theme=dark] .meadow {
-    --m-grass: #1e3b2b; --m-grass-2: #1b3627; --m-tuft: #2a5140; --m-tuft-2: #315c47;
-    --m-path: #4a4c63; --m-path-edge: #383a4d; --m-step: #2c2d40; --m-pebble: #5c5e78;
-    --m-river: #213f73; --m-river-2: #1a3462; --m-bank: #1a3627; --m-foam: #a9c0ee; --m-pad: #2b5440;
-    --m-tree: #1b3a2c; --m-tree-2: #132c22; --m-tree-hl: #2a5642; --m-shadow: rgb(0 0 0 / 0.35);
-    --m-rock: #4b4e62; --m-rock-2: #3a3c4e; --m-sheep: #c9ccdb; --m-sheep-face: #1a1a22;
-    --m-wood: #5e4c4b; --m-wood-2: #3e3133; --m-wood-ink: #f0e2c6;
-    --m-skin: #d8ad8c; --m-hair: #4a3324; --m-shirt: #c45f7c; --m-pack: #335f45; --m-pack-2: #244633;
-    --m-vine: #3f7a55; --m-vine-leaf: #4f9269;
+  .river-art {
+    pointer-events: none;
+    height: 10rem;
+    margin-top: 0;
+    background: url('/scene/river.webp') 48% bottom / cover no-repeat;
+    mask-image: linear-gradient(transparent, black 44%);
   }
-
-  .meadow :is(rect, path, circle, ellipse, stop) {
-    transition: fill 1.2s ease, stroke 1.2s ease, stop-color 1.2s ease;
+  [data-theme=dark] .river-art { background-image: url('/scene/river-night.webp'); }
+  .riverside .river-art {
+    position: relative;
+    z-index: -1;
+    height: clamp(18rem, 40vw, 48rem);
+    margin-top: -1.5rem;
+    mask-image: linear-gradient(transparent, black 40%, black 86%, transparent);
   }
-
-  .tour-flow {
-    stroke-dasharray: 22 40;
-    animation: tour-flow 2.6s linear infinite;
-  }
-
-  .tour-flow-slow {
-    animation-duration: 4.2s;
-  }
-
-  .tour-spin {
-    animation: tour-spin 14s linear infinite;
-  }
-
-  .tour-avatar {
-    will-change: transform;
-  }
-
-  .tour-foot {
-    transition: translate 0.2s ease;
-  }
-
-  .is-walking .tour-foot {
-    animation: tour-step 0.36s ease-in-out infinite alternate;
-  }
-
-  .is-walking .tour-foot + .tour-foot {
-    animation-direction: alternate-reverse;
-  }
-
-  .tour-sheep-head {
-    animation: tour-graze 3.4s ease-in-out var(--d, 0s) infinite;
-  }
-
-  .tour-flag {
-    transform-box: fill-box;
-    transform-origin: left center;
-    animation: tour-wave 1.6s ease-in-out var(--d, 0s) infinite alternate;
-  }
-
-  .tour-fly {
-    opacity: 0;
-    transition: opacity 1.2s ease;
-  }
-
-  [data-theme=dark] .tour-fly {
-    opacity: 1;
-    animation: tour-firefly 5s ease-in-out var(--d, 0s) infinite alternate;
-  }
-
-  .tour-ladybug {
-    transition: translate 0.35s ease-out;
-  }
-
-  .cv-wing {
-    animation: cv-flap 0.5s ease-in-out infinite alternate;
-  }
-
-  .cv-bee-wings {
-    animation: cv-buzz 0.11s linear infinite alternate;
-  }
-
-  .cv-flutter {
-    animation: cv-bob 2.6s ease-in-out var(--d, 0s) infinite alternate;
-  }
-
-  /* The waves at the bottom of the contact card roll along */
-  .wave-roll {
-    transform-box: fill-box;
-    animation: wave-roll var(--speed, 18s) linear infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .meadow *, .tour-sign * { animation: none !important; }
-    .wave-roll { animation: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .riverside .river-art::before,
+    .riverside .river-art::after {
+      content: '';
+      position: absolute;
+      top: 65%;
+      left: 52%;
+      height: 2px;
+      width: 9px;
+      border-radius: 50%;
+      background: #fff9d5;
+      box-shadow: 5vw 1rem 3px #fff, 12vw -.5rem 1px #fffbdd, 19vw 1rem 2px #fff, -19vw -1rem 2px #fff, -12vw .4rem 1px #fff;
+      animation: river-light 3.6s ease-in-out infinite alternate;
+    }
+    .riverside .river-art::after {
+      top: 77%;
+      left: 49%;
+      animation-delay: -2.4s;
+      animation-duration: 4.7s;
+    }
   }
 }
-
-@keyframes tour-flow { to { stroke-dashoffset: -62; } }
-@keyframes tour-spin { to { rotate: 360deg; } }
-@keyframes tour-step {
-  from { translate: 0 -3px; }
-  to { translate: 0 3px; }
+@keyframes river-light {
+  from { opacity: 0; }
+  to { opacity: .85; }
 }
-@keyframes tour-graze {
-  0%, 60%, 100% { translate: 0 0; }
-  75% { translate: 0 3px; }
-}
-@keyframes tour-wave {
-  from { scale: 1 1; }
-  to { scale: 0.82 1.08; }
-}
-@keyframes tour-firefly {
-  0% { translate: 0 0; opacity: 0.2; }
-  50% { opacity: 1; }
-  100% { translate: 16px -22px; opacity: 0.35; }
-}
-@keyframes cv-flap {
-  from { scale: 1 1; }
-  to { scale: 0.3 1; }
-}
-@keyframes cv-buzz {
-  from { scale: 1 1; }
-  to { scale: 1 0.55; }
-}
-@keyframes cv-bob {
-  from { translate: 0 -4px; }
-  to { translate: 3px 5px; }
-}
-@keyframes wave-roll {
-  from { translate: 0 0; }
-  to { translate: -50% 0; }
-}
-@keyframes sign-nod {
-  0%, 100% { rotate: -2deg; }
-  50% { rotate: 3deg; }
-}
-@keyframes hiker-wave {
-  0%, 100% { rotate: -10deg; }
-  50% { rotate: 28deg; }
+@layer utilities {
+  main:has(.riverside) + footer { margin-top: 0; }
 }
