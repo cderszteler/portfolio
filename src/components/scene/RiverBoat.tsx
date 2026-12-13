@@ -1,12 +1,13 @@
 'use client'
 
+import {sound} from './soundscape'
 import React, {useEffect, useRef} from 'react'
 
 // All distances are in the coordinates of the 1983px wide painting.
 // The origin is where the keel meets the water. The night print has a
 // slightly different bow and waterline.
 const dayHull = 'M-79-50L-26-39L1-73L23-42L74-54L48-2L-43 2L-54-3Z'
-const nightHull = 'M-78-51L-24-41L3-74L29-44L76-55L48-2L-44 2L-55-3Z'
+const nightHull = 'M-80-51L-24-41L0-74L23-43L74-55L48-2L-44 2L-55-3Z'
 // Interpolate between texels so a crest can travel by fractions of a pixel.
 function sampleAt(data: Uint8ClampedArray, stride: number, j: number, fx: number, fy: number) {
   const top = data[j] + fx * (data[j+4] - data[j])
@@ -30,8 +31,8 @@ function wake(canvas: HTMLCanvasElement, image: HTMLImageElement, rings: HTMLIma
   paint.drawImage(rings, 0, 0, w, h)
   const highlights = paint.getImageData(0, 0, w, h).data
   const ratio = image.naturalWidth / 1983
-  const cx = (night ? 489 / 1254 : 775 / 1983) * image.naturalWidth
-  const cy = (night ? 1143 / 1254 : 644 / 793) * image.naturalHeight
+  const cx = 775 * ratio
+  const cy = (night ? 1807 : 644) * ratio
   paint.drawImage(image, cx - ratio * 400, cy - ratio * 108, ratio * 800, ratio * 216, 0, 0, w, h)
 
   // Pull the water surrounding the hull inwards, about a point inside
@@ -176,7 +177,7 @@ export function RiverBoat({label}: {label: string}) {
     <div className="river-window">
       <div className="river-paint">
         <canvas ref={surface} hidden aria-hidden="true"/>
-        <button type="button" className="river-boat" aria-label={label} onClick={() => play.current()}/>
+        <button type="button" className="river-boat" aria-label={label} onClick={() => { sound('boat'); play.current() }}/>
       </div>
     </div>
   )

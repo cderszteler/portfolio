@@ -1,3 +1,4 @@
+import {Ambience} from "@/components/scene/Ambience";
 import React from "react";
 import {Scene} from "@/components/scene/Scene";
 import {Butterfly} from "@/components/scene/Butterfly";
@@ -13,6 +14,9 @@ export function Hero({ t, locale }: { t: Translation, locale: string }) {
     <section id="top" className="hero">
       <Scene
         toDay={t('hero.toDay')}
+        kite={t('hero.kite')}
+        lamp={t('hero.lamp')}
+        branches={t('hero.branches')}
         toNight={t('hero.toNight')}
         signs={[
           { label: t('hero.signs.journey'), href: '#journey' },
@@ -52,6 +56,7 @@ export function Hero({ t, locale }: { t: Translation, locale: string }) {
         </div>
       </Scene>
       <Butterfly/>
+      <Ambience label={t('hero.sound')} silent={t('hero.silent')} playing={t('hero.playing')}/>
     </section>
   )
 }

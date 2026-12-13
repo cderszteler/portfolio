@@ -8,9 +8,9 @@ import {useTheme} from '@teispace/next-themes'
  * parallax, tracks the visible scroll distance in `--depth`, and lets
  * a click on the sun or moon switch between day and night.
  */
-export function SceneStage({ children, signpost, toDay, toNight }: {
+export function SceneStage({ children, foreground, toDay, toNight }: {
   children: React.ReactNode
-  signpost: React.ReactNode
+  foreground: React.ReactNode
   toDay: string
   toNight: string
 }) {
@@ -96,7 +96,7 @@ export function SceneStage({ children, signpost, toDay, toNight }: {
         </div>
         <div className="scene-foreground">
           <div className="scene-meadow" aria-hidden="true"/>
-          {signpost}
+          {foreground}
         </div>
       </div>
       {children}

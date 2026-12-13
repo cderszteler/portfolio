@@ -1,5 +1,6 @@
 'use client'
 
+import {sound} from './soundscape'
 import React from 'react'
 
 /** A visitor on the left edge of the projects section. */
@@ -7,6 +8,7 @@ export function Robin() {
   return (
     <svg aria-hidden="true" className="margin-robin" viewBox="0 0 220 260"
       onPointerEnter={event => {
+        if (!event.currentTarget.hasAttribute('data-hop')) sound('bird')
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
         event.currentTarget.dataset.hop = ''
       }}

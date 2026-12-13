@@ -1,6 +1,12 @@
 {
   "hero": {
     "now": "Gerade",
+    "kite": "Zieh mich!",
+    "lamp": "Lass mich steigen!",
+    "branches": "An den Zweigen rütteln",
+    "silent": "Ton aus",
+    "playing": "Ton an",
+    "sound": "Naturgeräusche",
     "greeting": "Hallo, ich bin",
     "name": "Christoph",
     "lead": "Softwareentwickler und Informatikstudent an der Universität Bonn. Willkommen in meiner kleinen Ecke des Internets.",
@@ -54,6 +60,7 @@
     "more": "Mehr auf GitHub"
   },
   "about": {
+    "water": "Den Bonsai gießen",
     "kicker": "Über mich",
     "title": "Ein bisschen über mich",
     "paragraphs": [

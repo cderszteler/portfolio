@@ -1377,13 +1377,10 @@
     left: 57%;
     translate: -57% 0;
     background-image: url('/scene/river-sky-night.webp');
-    --boat-x: 38.995%;
-    --boat-y: 91.148%;
+    --boat-y: 91.125%;
   }
   @media (min-width: 1700px), (min-resolution: 1.5dppx) {
     .river-paint { background-image: url('/scene/river@2x.webp'); }
-  }
-  @media (min-width: 1100px), (min-resolution: 1.25dppx) {
     [data-theme=dark] .river-paint { background-image: url('/scene/river-sky-night@2x.webp'); }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -1600,4 +1597,61 @@
     75% { transform: translate(2px,0); }
     81% { transform: scale(1.025,.94); animation-timing-function: ease-out; }
   }
+}
+
+@layer components {
+  .sound-bank {
+    position: absolute;
+    top: min(calc(100svh - 5.8rem), calc(100% - 9.8rem));
+    left: clamp(1rem, 2.7vw, 3rem);
+    height: 2.75rem;
+  }
+  .sound-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    height: 2.75rem;
+    min-width: 2.75rem;
+    padding-inline: 1.1rem;
+    cursor: pointer;
+    color: var(--ink);
+    font-size: .94rem;
+    font-weight: 600;
+    transition: scale .4s var(--ease-spring);
+  }
+  .sound-toggle .glass-layer { --g-a: .76; }
+  .sound-toggle:hover { scale: 1.06; }
+  .sound-toggle:active { scale: .95; }
+  .sound-toggle[data-away] {
+    position: fixed;
+    z-index: 10;
+    left: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    padding: 0;
+  }
+  .sound-toggle[data-away] > :last-child { display: none; }
+  .sound-meter {
+    height: 20px;
+    width: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .sound-meter i {
+    width: 2px;
+    height: 90%;
+    background: currentColor;
+    border-radius: 8px;
+    animation: level .63s ease-in-out infinite alternate;
+  }
+  .sound-meter i:nth-child(2n) { height: 74%; animation-delay: -.35s; animation-duration: .48s; }
+  .sound-meter i:is(:first-child,:last-child) { height: 45%; animation-delay: -.26s; }
+  .sound-meter i:last-child { animation-duration: .32s; }
+  @keyframes level { to { scale: 1 .28; } }
+  @media (width < 40rem) {
+    .sound-toggle { padding: 0; }
+    .sound-toggle > :last-child { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sound-meter i { animation: none; } }
 }

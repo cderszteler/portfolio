@@ -19,7 +19,7 @@ export function AboutSection({ t, locale }: { t: Translation, locale: string }) 
 
   return (
     <section id="about" className="overflow-x-clip pt-28 sm:pt-36">
-      <Bonsai/>
+      <Bonsai label={t("about.water")}/>
       <Container>
         <div className="grid grid-cols-1 items-start gap-16 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-20">
           <div className="reveal order-last pt-4 lg:order-first lg:sticky lg:top-28">

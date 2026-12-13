@@ -1,6 +1,12 @@
 {
   "hero": {
     "now": "Currently",
+    "kite": "Fly me!",
+    "lamp": "Let me fly!",
+    "branches": "Shake the branches",
+    "silent": "Sound off",
+    "playing": "Sound on",
+    "sound": "Nature sounds",
     "greeting": "Hi, I’m",
     "name": "Christoph",
     "lead": "Software engineer and computer science student at the University of Bonn. Welcome to my little corner of the internet.",
@@ -54,6 +60,7 @@
     "more": "More on GitHub"
   },
   "about": {
+    "water": "Water the bonsai",
     "kicker": "About",
     "title": "A bit about me",
     "paragraphs": [
