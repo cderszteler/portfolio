@@ -43,12 +43,15 @@ export function Butterfly() {
     let frame = 0
     let previous = 0
     let position = 0
+    let destination = 0
+    let speed = 0
     let visible = false
     let phase = 0
+    let flapping = 0
 
     const takeOff = () => {
       const now = performance.now()
-      if (now - launch >= 2900) launch = now
+      if (position === destination && now - launch >= 3800) launch = now
     }
 
     function fly(now: number) {
@@ -56,32 +59,41 @@ export function Butterfly() {
       const perch = sign.getBoundingClientRect()
       const bloom = poppy!.getBoundingClientRect()
       const end = bloom.width ? bloom : sunflower!.getBoundingClientRect()
-      const dt = Math.min(.06, (now - previous) / 1000)
+      const dt = Math.min(.1, (now - previous) / 1000)
       previous = now
-      const travel = clamp((-top / height - .06) / .91)
-      // Ease into a landing even after an instantaneous anchor jump.
-      position += (travel - position) * (1 - Math.exp(-dt * 11))
-      if (Math.abs(travel - position) < .001) position = travel
+      // Crossing either threshold starts a complete flight. Small reversals
+      // and a stationary viewport should never leave the insect in midair.
+      const scroll = -top / height
+      if (scroll > .39 && (end.top < window.innerHeight - 24 || scroll > .65)) destination = 1
+      if (scroll < .18) destination = 0
+      const targetSpeed = position === destination ? 0 : (destination ? 1 : -1) / 3.8
+      speed += (targetSpeed - speed) * (1 - Math.exp(-dt * 7))
+      position = clamp(position + speed * dt)
       const t = position
       const time = now / 1000
-      const hop = clamp((now - launch) / 2900)
-      const lift = Math.sin(hop * Math.PI)
+      const hop = clamp((now - launch) / 3800)
+      const lift = Math.sin(hop * Math.PI) * (1 - smooth(clamp(Math.min(t, 1 - t) * 4)))
       const airborne = (t > 0 && t < 1) || hop < 1
-      const air = Math.min(1, lift + Math.sin(t * Math.PI) * 3)
+      const air = Math.min(1, lift + smooth(clamp(Math.min(t, 1 - t) * 5)))
       const startX = perch.left + perch.width / 2
       const startY = perch.top - top - 4
       const finishX = end.left + end.width / 2
       const finishY = end.top - top + end.height * .25 - 6
-      // Cross over the open footpath first, then descend beside the cards.
-      const across = smooth(clamp(t / .79))
-      const descent = smooth(clamp((t - .61) / .39))
-      const x = startX + (finishX - startX) * across + air * 12 * Math.sin(time * 4.2)
-        + lift * Math.min(92, width * .15) * Math.cos(hop * 4.6) * (t > .5 ? -1 : 1)
-      const y = startY + (height - startY) * smooth(clamp(t / .64))
-        + (finishY - height) * descent - lift * 79 + air * (9 * Math.cos(time * 5) - 28)
-      const heading = 25 - 93 * air + air * Math.sin(time * 3.7) * 29
-      phase += dt * (airborne ? 32 + Math.sin(time * 5) * 4 : 2.4)
-      const stroke = airborne ? 24 + Math.sin(phase) * 48 : 44 + Math.sin(phase) * 19
+      // Keep the crossing just above the section title when the camera overtakes the insect.
+      const across = smooth(clamp(t / .9))
+      const descent = smooth(clamp((t - .66) / .34))
+      const crossingY = height + 76 * smooth(clamp((scroll - .76) / .24))
+      const x = startX + (finishX - startX) * across
+        + air * (13 * Math.sin(time * 3.3) + 22 * Math.sin(t * 5 * Math.PI))
+        + lift * Math.min(78, width * .14) * Math.cos(hop * 4.6) * Math.cos(t * Math.PI)
+      const pathY = startY + (crossingY - startY) * smooth(clamp(t / .65))
+        + (finishY - crossingY) * descent - lift * 64 + air * (12 * Math.cos(time * 3.9) - 24)
+      // Keep up with the camera on a jump, without changing the landing point.
+      const y = Math.max(pathY, Math.min(90 - top, height + 90) + air * 9 * Math.cos(time * 3.9))
+      const heading = 25 * (1 - air) + air * (-speed * 246 + Math.sin(time * 3.2) * 24)
+      flapping += (Number(airborne) - flapping) * (1 - Math.exp(-dt * 9))
+      phase += dt * (2.4 + flapping * (29.6 + Math.sin(time * 5) * 4))
+      const stroke = 44 - 20 * flapping + Math.sin(phase) * (19 + 29 * flapping)
       bug.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%) perspective(140px) rotateZ(${heading}deg) rotateX(34deg) rotateY(${air * 28 * Math.sin(time * 4)}deg) scale(${.91 + air * .37})`
       bug.style.setProperty('--stroke', stroke + 'deg')
       frame = requestAnimationFrame(fly)

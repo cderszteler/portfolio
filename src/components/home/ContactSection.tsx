@@ -1,4 +1,5 @@
 import React from "react";
+import {RiverBoat} from "@/components/scene/RiverBoat";
 import {Container} from "@/components/Container";
 import {Button} from "@/components/Button";
 import {CopyEmail} from "@/components/home/CopyEmail";
@@ -46,6 +47,7 @@ export function ContactSection({ t, locale }: { t: Translation, locale: string }
           </div>
         </div>
       </Container>
+      <RiverBoat label={t('contact.boat')}/>
       <div className="river-art" aria-hidden="true"/>
     </section>
   )

@@ -1,5 +1,6 @@
 import React from "react";
 import {Container} from "@/components/Container";
+import {Brook} from "@/components/scene/Brook";
 import {Wildflowers} from "@/components/scene/Wildflowers";
 import {CvTour, type TourLabels} from "@/components/cv/CvTour";
 import {SectionHeading} from "@/components/home/SectionHeading";
@@ -29,6 +30,7 @@ export function JourneySection({ t, locale }: { t: Translation, locale: string }
   return (
     <section id="journey" className="relative">
       <Trail/>
+      <Brook/>
       <Container className="relative">
         <div className="journey-map">
           <SectionHeading center kicker={t('journey.kicker')} title={t('journey.title')}/>

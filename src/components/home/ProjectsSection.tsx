@@ -1,3 +1,4 @@
+import {Robin} from "@/components/scene/Robin";
 import Image from "next/image";
 import React from "react";
 import {ArrowUpRightIcon} from "@heroicons/react/20/solid";
@@ -32,6 +33,7 @@ const projects = [
 export function ProjectsSection({ t }: { t: Translation }) {
   return (
     <section id="projects" className="pt-20 sm:pt-24">
+      <Robin/>
       <Container>
         <SectionHeading kicker={t('projects.kicker')} title={t('projects.title')} lead={t('projects.lead')} color="sky"/>
         <ul className="mt-10 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">

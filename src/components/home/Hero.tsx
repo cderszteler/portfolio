@@ -29,7 +29,14 @@ export function Hero({ t, locale }: { t: Translation, locale: string }) {
           )}
           <h1 className="display animate-rise font-semibold">
             {t('hero.greeting')}{' '}
-            <span className="whitespace-nowrap">{t('hero.name')}<span className="text-bloom">.</span></span>
+            <span className="inline-block whitespace-nowrap">
+              <span className="relative inline-block">
+                {t('hero.name')}
+                <svg aria-hidden="true" viewBox="0 0 300 24" preserveAspectRatio="none" className="absolute -bottom-[0.06em] left-[2%] h-[0.16em] w-[96%] overflow-visible">
+                  <path className="hero-squiggle" d="M3 14C40 4 70 22 110 12S180 4 220 13 280 10 297 8" fill="none" strokeWidth="7" strokeLinecap="round"/>
+                </svg>
+              </span><span className="text-bloom">.</span>
+            </span>
           </h1>
           <p className="animate-rise text-balance [animation-delay:120ms]">{t('hero.lead')}</p>
           <div className="hero-actions animate-rise [animation-delay:240ms]">
