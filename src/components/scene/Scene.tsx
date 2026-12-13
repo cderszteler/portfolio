@@ -44,6 +44,25 @@ type Sign = { label: string, href: string }
 function Signpost({ signs }: { signs: Sign[] }) {
   return (
     <div className="scene-signpost">
+      <svg aria-hidden="true" className="scene-butterfly" viewBox="-24 -21 48 42">
+        <defs>
+          <linearGradient id="wing" x1="0" y1="1" x2=".8" y2="0">
+            <stop stopColor="#252c58"/><stop offset=".35" stopColor="#577ee3"/>
+            <stop offset=".76" stopColor="#88ebff"/><stop offset="1" stopColor="#304887"/>
+          </linearGradient>
+        </defs>
+        {[-1, 1].map(side => (
+          <g key={side} transform={`scale(${side} 1)`}>
+            <g className="wing">
+              <path d="M0 1C6-11 21-24 22-16Q23-3 14 1C23 6 14 18 9 15Q2 14 0 1" fill="url(#wing)" stroke="#28253b" strokeWidth="2.4"/>
+              <path d="M0 1 14 1M1 1 18-12M2 2 11 12" stroke="#21386a" strokeWidth="1" opacity=".6"/>
+              <path d="M17-15l2 4-4-1ZM10 10l4-2-2 4Z" fill="#fff5d9"/>
+            </g>
+            <path d="M0-3Q0-10 6-13" fill="none" stroke="#342b38"/>
+          </g>
+        ))}
+        <ellipse rx="1.7" ry="7" fill="#342b38"/>
+      </svg>
       {signs.map(({ href, label }) => (
         <a key={href} href={href}>{label}</a>
       ))}

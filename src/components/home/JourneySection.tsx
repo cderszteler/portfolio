@@ -1,7 +1,7 @@
 import React from "react";
 import {Container} from "@/components/Container";
 import {CvOverview} from "@/components/cv/CvOverview";
-import type {TourLabels} from "@/components/cv/CvTour";
+import {CvTour, type TourLabels} from "@/components/cv/CvTour";
 import {SectionHeading} from "@/components/home/SectionHeading";
 import {CountUp} from "@/components/home/CountUp";
 import {currentMonth, languages, months} from "@/data/cv";
@@ -29,14 +29,12 @@ export function JourneySection({ t, locale }: { t: Translation, locale: string }
     <section id="journey" className="relative">
       <Trail/>
       <Container className="relative">
-        <SectionHeading
-          center
-          kicker={t('journey.kicker')}
-          title={t('journey.title')}
-          className="max-w-3xl pt-16 sm:pt-20"
-        />
-        <div className="mt-8 sm:mt-10">
-          <CvOverview locale={locale} present={t('journey.present')} groups={groups} honoursTitle={t('journey.groups.honours')} tour={tour}/>
+        <div className="journey-map">
+          <SectionHeading center kicker={t('journey.kicker')} title={t('journey.title')}/>
+          <div className="flight-dock">
+            <CvTour locale={locale} labels={tour}/>
+          </div>
+          <CvOverview locale={locale} present={tour.present} groups={groups} honoursTitle={t('journey.groups.honours')} skillsTitle={tour.skills}/>
         </div>
 
         <dl className="mt-7 grid grid-cols-2 gap-y-5 text-center sm:grid-cols-4">

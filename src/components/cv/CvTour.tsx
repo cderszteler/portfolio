@@ -42,10 +42,15 @@ export function CvTour({ locale, labels }: Props) {
   return (
     <>
       <button type="button" aria-haspopup="dialog" className="flight-invite group" onClick={() => setOpen(true)}>
-        <span className="flight-emblem"><Balloon /></span>
+        <span className="flight-emblem">
+          <Balloon/>
+          <svg className="flight-loop" viewBox="0 0 68 75" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M6 72C51 67 54 30 37 34S45 67 58 38Q64 22 39 7M53 8 38 6l5 14"/>
+          </svg>
+        </span>
         <span className="flight-invite-copy">
-          <span className="display font-semibold">{labels.invite}</span>
-          <span className="inline-flex items-center gap-2 text-sm font-semibold text-leaf">
+          <span className="font-hand">{labels.invite}</span>
+          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-leaf">
             {labels.open}<ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </span>

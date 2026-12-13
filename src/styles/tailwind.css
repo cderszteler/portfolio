@@ -429,56 +429,83 @@
   .scene-signpost {
     position: absolute;
     left: 71%;
-    bottom: max(12%, 7.75rem);
-    pointer-events: auto;
-    font: 650 clamp(.95rem, 1.22vw, 1.45rem)/1.2 var(--font-display);
-    rotate: 2deg;
-    width: .8em;
-    height: 7.3em;
-    background: linear-gradient(90deg, #764322, #b47644 26%, #95542f 66%, #512916 72%);
-    border-radius: 15% 12% 0 0;
-    box-shadow: 3px 3px 5px #33200559;
-    transition: filter var(--dusk);
+    bottom: max(9%, 5.6rem);
+    translate: -50% 0;
+    rotate: 1.3deg;
+    width: clamp(13rem, 17vw, 21rem);
+    aspect-ratio: 840 / 543;
+    isolation: isolate;
   }
-
-  .scene-signpost::after {
+  .scene-signpost::before, .scene-signpost::after {
     content: '';
     position: absolute;
-    inset: auto -1.5em -.4em;
-    height: .7em;
-    background: radial-gradient(ellipse, #32240cd9, transparent 70%);
+    z-index: -1;
   }
-
+  .scene-signpost::before {
+    inset: 87% 39% -2% 20%;
+    background: radial-gradient(ellipse, #202011bf, transparent 70%);
+    rotate: -6deg;
+  }
+  .scene-signpost::after {
+    inset: 0;
+    background: url('/scene/waypost.webp') center / contain no-repeat;
+    filter: saturate(.83);
+    transition: filter var(--dusk);
+  }
   .scene-signpost a {
     position: absolute;
-    top: .55em;
-    right: -.5em;
-    padding: .33em 1.6em .5em 1.25em;
+    width: 59%;
+    height: 26%;
+    left: 0;
+    top: 12.5%;
+    display: grid;
+    place-items: center;
+    pointer-events: auto;
     white-space: nowrap;
-    background:
-      radial-gradient(circle at calc(100% - .9em) 49%, #50371d 0 .12em, transparent .15em),
-      repeating-linear-gradient(-2deg, #85471317 0 1px, transparent 1px 4px),
-      linear-gradient(#ffdf9c, #e3a962 87%, #854820 88%);
-    color: #42200f;
-    clip-path: polygon(0 50%, .8em 0, 100% 3%, 99% 100%, .8em 95%);
-    transform-origin: calc(100% - .9em) center;
-    rotate: -6deg;
-    transition: filter .3s ease;
+    color: #412318;
+    text-shadow: 0 1px #ffefb681;
+    font: 650 clamp(.93rem, 1.24vw, 1.5rem)/1 var(--font-display);
+    transition: color .3s ease, text-shadow .3s ease;
   }
+  .scene-signpost a + a { left: 40%; top: 35%; rotate: -1.5deg; }
+  [data-theme=dark] .scene-signpost::after { filter: saturate(.34) brightness(.58) hue-rotate(205deg) drop-shadow(1px -1px 1px #bbcffa80); }
+  [data-theme=dark] .scene-signpost a { color: #fff1c9; text-shadow: 0 1px 3px #291e3b; }
+  .scene-signpost a:is(:hover, :focus-visible) { color: #fff8cf; text-shadow: 0 1px 3px #422b17, 0 0 .6em #ffe090; }
 
-  .scene-signpost a + a {
-    top: 2.75em;
-    left: -.5em;
-    right: auto;
-    padding-inline: 1.6em 1.25em;
-    background-position: 1.8em 0, 0 0, 0 0;
-    clip-path: polygon(0 2%, calc(100% - .8em) 0, 100% 50%, calc(100% - .8em) 100%, 0 97%);
-    transform-origin: .9em center;
-    rotate: 2deg;
+  .scene-butterfly {
+    width: 11%;
+    position: absolute;
+    left: 44%;
+    bottom: 98%;
+    overflow: visible;
+    rotate: 24deg;
+    filter: drop-shadow(0 1px 1px #201d4466);
+    transition: opacity var(--dusk);
   }
-
-  .scene-signpost a:is(:hover, :focus-visible) { filter: brightness(1.16); }
-  [data-theme=dark] .scene-signpost { filter: brightness(.84) saturate(.72); }
+  [data-theme=dark] .scene-butterfly { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .scene-butterfly {
+      translate: calc(var(--depth) * 12vw) calc(var(--depth) * -24cqh);
+    }
+    .scene-butterfly .wing {
+      transform-origin: 0 0;
+      animation: flutter 2.8s ease-in-out infinite;
+    }
+    .scene-signpost:is(:hover,:focus-within) .scene-butterfly {
+      animation: take-wing 2.8s ease-in-out;
+    }
+    .scene-signpost:is(:hover,:focus-within) .wing { animation-duration: .42s; }
+    .scene-paused .scene-butterfly .wing { animation-play-state: paused; }
+  }
+  @keyframes flutter {
+    0%, 30%, 60%, 100% { transform: scaleX(.9); }
+    14%, 43% { transform: scaleX(.25); }
+  }
+  @keyframes take-wing {
+    22% { transform: translate(2rem, -2.5rem) rotate(30deg); }
+    45% { transform: translate(5rem, -2rem) rotate(-20deg); }
+    72% { transform: translate(2rem, -4rem) rotate(-75deg); }
+  }
 
   .scene-swallows {
     position: absolute;
@@ -578,7 +605,7 @@
       max-width: 6em;
     }
     .hero-intro p { max-width: min(30em, 90vw); }
-    .scene-signpost { left: 65%; bottom: 7rem; }
+    .scene-signpost { left: 63%; bottom: 5.5rem; width: min(12rem, 49cqw); }
     .hero-intro h1 > span { display: block; }
   }
 
@@ -588,7 +615,7 @@
     .hero-intro p { font-size: 1rem; }
     .hero-actions { gap: .6rem; }
     .hero-actions:lang(de) { flex-direction: column; align-items: stretch; }
-    .scene-signpost { font-size: .82rem; }
+    .scene-signpost a { font-size: min(.88rem, 3.7cqw); }
   }
 
   @container (width < 380px) {
@@ -761,52 +788,130 @@
 
 /* CV overview and invitation */
 @layer components {
-  #journey { scroll-margin-top: .8rem; }
-  .cv-sheet {
+  #journey { scroll-margin-top: .8rem; overflow-x: clip; }
+  .journey-map {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 1.65rem 2.5rem;
-  }
-  .cv-sheet section { border-top: 1px solid var(--line); padding-top: 1rem; }
-  .cv-sheet li { margin-top: 1rem; line-height: 1.32; }
-  .cv-honours {
-    grid-column: 1 / -1;
-    display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: .75rem 1rem;
-    padding: 1rem 0;
-    border-block: 1px solid var(--line);
-    font-size: .875rem;
+    gap: 1.5rem;
+    padding-top: 4rem;
+    margin-inline: auto;
   }
-  .cv-honours > div { display: flex; align-items: center; gap: .45rem; }
-  .cv-honours details[open] { width: 100%; }
+  .cv-sheet {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .cv-card {
+    min-width: 0;
+    padding: clamp(1.35rem, 3vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+  .cv-card h3 { line-height: 1.15; }
+  .cv-card h3 svg, .cv-card li > svg {
+    transition: transform .55s var(--ease-spring);
+  }
+  .cv-card:hover h3 svg { transform: rotate(28deg) scale(1.13); }
+  .cv-card li:hover > svg { transform: rotate(-12deg) scale(1.16); }
+  /* A bud opens on the dashed stem beside the entry being read. */
+  .cv-bud {
+    position: absolute;
+    top: .32rem;
+    left: -1.6rem;
+    width: .625rem;
+    height: .625rem;
+    display: grid;
+    place-content: center;
+    border-radius: 100%;
+    border: 2px solid var(--card);
+    background: var(--line);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .cv-bud svg {
+    scale: 0;
+    rotate: -60deg;
+    transition: scale .4s var(--ease-spring), rotate .55s var(--ease-spring);
+  }
+  .cv-card li:hover .cv-bud svg { scale: .8; rotate: 0deg; }
+
   .flight-invite {
     position: relative;
     display: flex;
+    width: fit-content;
     align-items: center;
-    justify-content: center;
-    gap: 1.25rem;
-    margin: 1.8rem auto 0;
-    padding: .85rem 2rem .85rem 1rem;
-    border-radius: 1.6rem;
-    background: linear-gradient(110deg,var(--sky-soft),transparent 80%);
+    gap: 1rem;
+    margin-left: auto;
+    padding: 0 .8rem;
+    border-radius: 2rem;
     cursor: pointer;
-    text-align: left;
+    text-align: center;
   }
-  .flight-emblem { width: 4.4rem; flex-shrink: 0; margin-block: -1rem; rotate: -9deg; transition: transform .6s var(--ease-spring); }
-  .flight-invite:hover .flight-emblem { transform: translateY(-.5rem) rotate(12deg); }
-  .flight-invite-copy { display: grid; gap: .35rem; }
-  .flight-invite-copy .display { font-size: clamp(1.3rem,2vw,1.7rem); line-height: 1.1; text-wrap: balance; }
+  .flight-emblem {
+    position: relative;
+    order: 1;
+    width: 4.25rem;
+    rotate: 8deg;
+    transition: transform .65s var(--ease-spring);
+  }
+  .flight-loop { display: none; }
+  .flight-invite-copy { display: grid; justify-items: center; gap: .55rem; }
+  .flight-invite-copy .font-hand {
+    max-width: 7.4em;
+    font-size: 1.6rem;
+    font-weight: 600;
+    line-height: .98;
+    rotate: -5deg;
+    text-wrap: balance;
+  }
+  .flight-invite:is(:hover,:focus-visible) .flight-emblem { transform: translateY(-.75rem) rotate(-15deg); }
   .balloon { width: 100%; overflow: visible; filter: drop-shadow(0 6px 6px #4e201430); }
-  @media (width < 860px) {
-    .cv-sheet { grid-template-columns: 1fr; gap: 1.25rem; }
-    .cv-sheet li { margin-top: .8rem; }
-    .cv-honours { justify-content: flex-start; }
-    .flight-invite { padding-inline: .5rem; gap: .75rem; }
-    .flight-emblem { width: 3.75rem; }
+
+  @media (width >= 48rem) {
+    .journey-map { padding-top: 5rem; grid-template-columns: 1fr auto; }
+    .cv-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
+  /* Keep a clear margin for the balloon's flight alongside the entries. */
+  @media (width >= 78rem) {
+    .journey-map { width: min(100%, 100vw - 22rem); grid-template-columns: 1fr; row-gap: 2.5rem; }
+    .flight-dock {
+      position: absolute;
+      inset: 5rem auto 4rem calc(100% + 1rem);
+      width: 9rem;
+    }
+    .flight-invite {
+      position: sticky;
+      top: clamp(6rem, 31svh, 24rem);
+      width: 100%;
+      padding: 0;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+    .flight-emblem { order: 0; width: 5.6rem; rotate: -8deg; }
+    .flight-loop {
+      display: block;
+      position: absolute;
+      bottom: -1.7rem;
+      right: -.85rem;
+      width: 3.1rem;
+      rotate: 6deg;
+      color: var(--ink);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .flight-emblem .balloon { animation: balloon-drift 4.5s ease-in-out infinite alternate; }
+    @supports (animation-timeline: view()) {
+      .flight-dock { view-timeline: --passing-by; }
+      .flight-invite {
+        animation: lift-off linear both;
+        animation-timeline: --passing-by;
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+}
+@keyframes lift-off {
+  from { opacity: 0; translate: -1.5rem 5rem; rotate: 8deg; }
+  to { opacity: 1; translate: 0 0; rotate: 0deg; }
 }
 
 /* The passenger can follow the route in order or take the balloon by hand. */
@@ -1124,10 +1229,13 @@
     --bank-height: clamp(20rem, 42vw, 55rem);
     --sky-overlap: clamp(4.5rem, 11vw, 11rem);
     --sky-paint: url('/scene/day.webp');
-    --sky-hue: #89c2fa;
+    --sky-hue: #83bffa;
     --haze: #fff3dc88;
+    --cloud-light: #fff3d080;
+    --blossom-light: #f7bfd446;
     scroll-margin-top: 0;
-    background: linear-gradient(transparent, var(--sky-hue) 45%, transparent 95%);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--sky-hue) 80%, transparent) 31%,
+      var(--sky-hue) 45% 65%, transparent 96%);
   }
   /* Continue the sky behind the invitation. The two paintings overlap above
      the horizon, independently of how many lines the contact copy takes. */
@@ -1136,18 +1244,36 @@
     position: absolute;
     z-index: -2;
     pointer-events: none;
-    inset: -5rem 0 calc(var(--bank-height) * .72) 0;
+    inset: -5rem 0 calc(var(--bank-height) * .6) 0;
     background:
       radial-gradient(ellipse at 50% 25%, var(--haze), transparent 72%),
-      var(--sky-paint) left top / 120% 205% no-repeat;
+      var(--sky-paint) left top / 125% 245% no-repeat;
     transform: scaleX(-1);
-    mask-image: linear-gradient(transparent 8%, #000c 48%, transparent 70%);
+    /* Fade on a curve so the lower cloud bank meets the blossom canopy
+       without either painting ending on a horizontal line. */
+    mask-image: radial-gradient(ellipse 99% 48% at 18% 31%, #000c 20%, #0009 50%, #0002 80%, transparent),
+      linear-gradient(transparent 7%, black 48%);
+    mask-composite: intersect;
   }
   [data-theme=dark] .riverside {
     --sky-paint: url('/scene/night.webp');
     --sky-hue: #0a2052;
     --haze: #12234a99;
+    --cloud-light: #685db067;
+    --blossom-light: #b073aa32;
     --sky-overlap: clamp(1rem, 3.2vw, 4rem);
+  }
+  .riverside::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: -2;
+    inset-inline: 0;
+    bottom: calc(var(--bank-height) * .65);
+    height: calc(var(--bank-height) * .59);
+    background:
+      radial-gradient(ellipse 24% 47% at 0 52%, var(--cloud-light), transparent),
+      radial-gradient(ellipse 20% 50% at 100% 58%, var(--blossom-light), transparent);
   }
   .riverside .glass {
     --g-a: .55;
@@ -1166,10 +1292,16 @@
     z-index: -1;
     height: var(--bank-height);
     margin-top: calc(-1 * var(--sky-overlap));
-    mask-image: linear-gradient(transparent, black 24%, black 86%, transparent);
+    --bank-mask: radial-gradient(ellipse 165% 70% at 50% 62%, black 58%, #000e 64%, #0005 77%, #0001 84%, transparent 88%);
+    --footer-fade: linear-gradient(black 86%, transparent);
+    mask-image: var(--bank-mask), var(--footer-fade);
+    mask-composite: intersect;
   }
   [data-theme=dark] .riverside .river-art {
-    mask-image: linear-gradient(transparent, black 16%, black 86%, transparent);
+    /* The moon should stay crisp inside the crossfade. */
+    mask-image: radial-gradient(ellipse 18% 14% at var(--moon-x, 74%) 17%, black 45%, transparent),
+      var(--bank-mask), var(--footer-fade);
+    mask-composite: add, intersect;
   }
   @media (width < 768px) {
     .riverside { --bank-height: clamp(16rem, 80vw, 20rem); }
@@ -1178,10 +1310,12 @@
       background-size: auto, auto 320%;
       background-position: center, 12% 54%;
       mask-image: linear-gradient(transparent, black 54%, transparent);
+      mask-composite: add;
       --sky-paint: url('/scene/day-portrait.webp');
     }
     [data-theme=dark] .riverside::before { --sky-paint: url('/scene/night-portrait.webp'); }
     .riverside .river-art {
+      --moon-x: 90%;
       background-position: calc(73.5% + 16vw) bottom;
     }
   }
@@ -1213,4 +1347,42 @@
 }
 @layer utilities {
   main:has(.riverside) + footer { margin-top: 0; }
+}
+
+/* Small gestures for the three interests and a paper plane for copied mail. */
+@media (prefers-reduced-motion: no-preference) {
+  .interest-music:hover svg { animation: shake .48s ease-in-out; }
+  .interest-music span:first-child::before,
+  .interest-music span:first-child::after {
+    content: '♪';
+    position: absolute;
+    top: .5rem;
+    opacity: 0;
+    font-size: 1.3rem;
+  }
+  .interest-music span:first-child::after { content: '♫'; right: -.3rem; }
+  .interest-music:hover span:first-child::before { animation: music-note .9s ease-out; }
+  .interest-music:hover span:first-child::after { animation: music-note .9s ease-out .2s; }
+  .interest-training:hover svg { animation: barbell .85s ease-in-out 2; }
+  .interest-books svg path:nth-child(2) {
+    transform-origin: 17px 26px;
+    transition: rotate .45s var(--ease-spring);
+  }
+  .interest-books:hover svg path:nth-child(2) { rotate: 18deg; }
+  .mail-plane { animation: mail-flight 1.5s ease-in-out forwards; }
+}
+@keyframes music-note {
+  0% { opacity: 0; translate: -4px 0; rotate: -20deg; }
+  30% { opacity: 1; }
+  100% { opacity: 0; translate: 6px -2.6rem; rotate: 20deg; }
+}
+@keyframes barbell {
+  0%,100% { translate: 0 .1rem; }
+  45%,60% { translate: 0 -.55rem; }
+}
+@keyframes mail-flight {
+  0% { opacity: 0; transform: scale(.4); }
+  15% { opacity: 1; transform: translate(-1.25rem, -2.1rem) rotate(-15deg); }
+  50% { opacity: 1; transform: translate(-4rem, -4rem) rotate(-42deg); }
+  100% { opacity: 0; transform: translate(-12rem, -8rem) scale(.5); }
 }

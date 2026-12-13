@@ -23,6 +23,8 @@ export type Entry = {
   /** Leave out for ongoing entries. */
   end?: string
   precision?: 'month' | 'year'
+  /** Short card copy where the balloon journal tells a longer story. */
+  overview?: Localized
   summary?: Localized
   highlights: Localized[]
   tags?: string[]
@@ -44,6 +46,10 @@ export type Honour = {
 export const entries: Entry[] = [
   {
     id: 'abitur',
+    overview: {
+      en: 'Graduated with a 1.0, the highest possible grade, with advanced courses in maths and physics.',
+      de: 'Abitur mit der Note 1,0 und den Leistungskursen Mathematik und Physik.',
+    },
     category: 'education',
     title: { en: 'Abitur', de: 'Abitur' },
     short: { en: 'Abitur', de: 'Abitur' },
@@ -63,6 +69,10 @@ export const entries: Entry[] = [
   },
   {
     id: 'freelance',
+    overview: {
+      en: 'Wrote software for start-ups for up to 15 hours a week alongside school.',
+      de: 'Neben der Schule bis zu 15 Stunden pro Woche Software für Start-ups entwickelt.',
+    },
     category: 'work',
     title: { en: 'Java backend engineer', de: 'Java-Backend-Entwickler' },
     short: { en: 'Freelance', de: 'Freiberuflich' },
@@ -93,6 +103,10 @@ export const entries: Entry[] = [
   },
   {
     id: 'bsc',
+    overview: {
+      en: 'Member of the Honors Program and recipient of the Deutschlandstipendium.',
+      de: 'Teilnehmer am Honors Program und Stipendiat des Deutschlandstipendiums.',
+    },
     category: 'education',
     title: { en: 'B.Sc. Computer Science', de: 'B.Sc. Informatik' },
     short: { en: 'B.Sc. Computer Science', de: 'B.Sc. Informatik' },
@@ -137,6 +151,10 @@ export const entries: Entry[] = [
   },
   {
     id: 'council',
+    overview: {
+      en: 'Organised events and coordinated the team as deputy chair.',
+      de: 'Veranstaltungen organisiert und als stellvertretender Vorsitzender die Aufgaben im Team koordiniert.',
+    },
     category: 'volunteering',
     title: { en: 'Computer science student council', de: 'Fachschaft Informatik' },
     short: { en: 'Student council', de: 'Fachschaft' },
@@ -176,6 +194,10 @@ export const entries: Entry[] = [
   },
   {
     id: 'tutor',
+    overview: {
+      en: 'Taught a two-week maths course for first-year students.',
+      de: 'Einen zweiwöchigen Mathematik-Vorkurs für Erstsemester betreut.',
+    },
     category: 'volunteering',
     title: { en: 'Tutor for a preliminary course', de: 'Tutor in einem Vorkurs' },
     short: { en: 'Tutor', de: 'Tutor' },
@@ -190,6 +212,10 @@ export const entries: Entry[] = [
   },
   {
     id: 'st-andrews',
+    overview: {
+      en: 'A semester on the Scottish coast as part of my computer science degree.',
+      de: 'Ein Semester an der schottischen Küste im Rahmen meines Informatikstudiums.',
+    },
     category: 'education',
     title: { en: 'Semester abroad', de: 'Auslandssemester' },
     short: { en: 'St Andrews', de: 'St Andrews' },
