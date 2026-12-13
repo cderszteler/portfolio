@@ -5,6 +5,7 @@ import {Caveat, DM_Sans, Fraunces} from "next/font/google";
 import '@/styles/tailwind.css'
 import {Layout} from "@/components/Layout";
 import {Providers} from "./providers";
+import {ThemeRestorer} from "@/components/ThemeRestorer";
 import initTranslations from "@/app/i18n";
 
 const i18nNamespaces = ['index'];
@@ -55,6 +56,7 @@ export default async function RootLayout({params, children}: {
   return (
     <html lang={i18n.language} className={clsx(display.variable, sans.variable, hand.variable, "h-full antialiased")} suppressHydrationWarning>
       <body className="min-h-full bg-bg font-sans text-ink">
+        <ThemeRestorer/>
         <Providers>
           <Layout locale={locale}>{children}</Layout>
         </Providers>

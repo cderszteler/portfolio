@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 @theme inline {
   --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
@@ -100,7 +100,7 @@
     --field-bg: rgb(255 255 255 / 0.7);
   }
 
-  .dark {
+  [data-theme=dark] {
     color-scheme: dark;
     --bg: #0e1727;
     --bg-2: #121d31;
@@ -231,7 +231,7 @@
     --firefly: #f9f1a5; --page: var(--bg);
   }
 
-  .dark .scene {
+  [data-theme=dark] .scene {
     --sky-1: #060d22; --sky-2: #16245a; --sky-3: #3c4886; --horizon: #6a5ea8;
     --moon: #f6f0d6; --moon-2: #c6c0a6; --moon-glow: #d4dfff; --star: #fff8e0;
     --cloud-1: #2c3a6a; --cloud-2: #1d2950; --cloud-hl: #46578c; --bird: #c6cfe6;
@@ -316,7 +316,7 @@
     transition: transform 1.8s cubic-bezier(0.6, 0, 0.3, 1), opacity 1.2s ease;
   }
 
-  .dark .scene-sun {
+  [data-theme=dark] .scene-sun {
     transform: translateY(420px);
     opacity: 0;
   }
@@ -327,7 +327,7 @@
     transition: transform 2s cubic-bezier(0.6, 0, 0.3, 1) 0.35s, opacity 1.2s ease 0.35s;
   }
 
-  .dark .scene-moon {
+  [data-theme=dark] .scene-moon {
     transform: none;
     opacity: 1;
   }
@@ -338,16 +338,16 @@
     transition: opacity 1.6s ease;
   }
 
-  .dark .scene-stars,
-  .dark .scene-flies {
+  [data-theme=dark] .scene-stars,
+  [data-theme=dark] .scene-flies {
     opacity: 1;
   }
 
-  .dark .scene-star {
+  [data-theme=dark] .scene-star {
     animation: scene-twinkle 3.6s ease-in-out infinite;
   }
 
-  .dark .scene-fly {
+  [data-theme=dark] .scene-fly {
     animation: scene-fly ease-in-out infinite alternate;
   }
 
@@ -355,7 +355,7 @@
     opacity: 0;
   }
 
-  .dark .scene-beacon {
+  [data-theme=dark] .scene-beacon {
     animation: scene-beacon 2.4s steps(1) infinite;
   }
 
@@ -364,7 +364,7 @@
     transition: opacity 1.2s ease;
   }
 
-  .dark .scene-bird {
+  [data-theme=dark] .scene-bird {
     opacity: 0;
   }
 
@@ -409,6 +409,19 @@
     transform-box: fill-box;
     transform-origin: center;
     animation: scene-petal linear infinite;
+  }
+
+  /* On tall, narrow screens the post would stand outside the crop: move it
+     onto the left verge of the path, in the middle of the view. */
+  .scene-signpost {
+    transform-box: view-box;
+    transform-origin: 988px 944px;
+  }
+
+  @media (max-aspect-ratio: 13/20) {
+    .scene-signpost {
+      transform: translateX(-172px) scale(1.18);
+    }
   }
 
   .scene-sign {
@@ -610,7 +623,7 @@
     stroke-dasharray: 2 12;
   }
 
-  .dark .trail {
+  [data-theme=dark] .trail {
     stroke: #4d4f67;
   }
 }
@@ -622,4 +635,171 @@
 
 @media (prefers-reduced-motion: reduce) {
   [class*='animate-[sign-swing'] { animation: none !important; }
+}
+
+/* ---------- The CV: flowers on the page, the meadow tour ---------- */
+
+@layer base {
+  :root {
+    --g-work: #f7c03c; --g-work-2: #e9a12a; --g-work-c: #6e421f; --g-work-c2: #93602e;
+    --g-edu: #6189e4; --g-edu-2: #3a5cb8; --g-edu-c: #263070;
+    --g-vol: #f7abc2; --g-vol-2: #e5849f; --g-vol-c: #f0b13a;
+    --g-fly: #f2964f; --g-fly-2: #f7c66d; --g-fly-dot: #fff3d6; --g-bee: #f7c23a; --g-ink: #1d2a24;
+  }
+
+  [data-theme=dark] {
+    --g-work: #e7b752; --g-work-2: #c4913a; --g-work-c: #4a2f1e; --g-work-c2: #634029;
+    --g-edu: #7f9ff2; --g-edu-2: #5a78cc; --g-edu-c: #1c2662;
+    --g-vol: #eaa3bd; --g-vol-2: #c77d98; --g-vol-c: #e0b04a;
+    --g-fly: #d98c5a; --g-fly-2: #e6b56c; --g-fly-dot: #fbe9cc; --g-bee: #e8b84a; --g-ink: #0b1220;
+  }
+}
+
+@layer components {
+  .meadow {
+    --m-grass: #a3d273; --m-grass-2: #97ca66; --m-tuft: #74ad4c; --m-tuft-2: #b9e08a;
+    --m-path: #efd8a8; --m-path-edge: #d8b27c; --m-step: #c39257; --m-pebble: #c8ad80;
+    --m-river: #74b9e8; --m-river-2: #4f97d1; --m-bank: #6aa64f; --m-foam: #eef9ff; --m-pad: #5a9e47;
+    --m-tree: #55a049; --m-tree-2: #3f8a3c; --m-tree-hl: #7cc262; --m-shadow: rgb(40 70 25 / 0.22);
+    --m-rock: #c4bfb2; --m-rock-2: #a39e92; --m-sheep: #fbf8f0; --m-sheep-face: #3a332e;
+    --m-wood: #d9a86f; --m-wood-2: #9a6a40; --m-wood-ink: #4a2c18;
+    --m-skin: #f2c7a5; --m-hair: #6b4a2f; --m-shirt: #e86f8f; --m-pack: #3f7a4f; --m-pack-2: #2f5e3c;
+    --m-vine: #4f9a45; --m-vine-leaf: #74bb5c; --m-firefly: #f9f1a5;
+    background: var(--m-grass);
+  }
+
+  [data-theme=dark] .meadow {
+    --m-grass: #1e3b2b; --m-grass-2: #1b3627; --m-tuft: #2a5140; --m-tuft-2: #315c47;
+    --m-path: #4a4c63; --m-path-edge: #383a4d; --m-step: #2c2d40; --m-pebble: #5c5e78;
+    --m-river: #213f73; --m-river-2: #1a3462; --m-bank: #1a3627; --m-foam: #a9c0ee; --m-pad: #2b5440;
+    --m-tree: #1b3a2c; --m-tree-2: #132c22; --m-tree-hl: #2a5642; --m-shadow: rgb(0 0 0 / 0.35);
+    --m-rock: #4b4e62; --m-rock-2: #3a3c4e; --m-sheep: #c9ccdb; --m-sheep-face: #1a1a22;
+    --m-wood: #5e4c4b; --m-wood-2: #3e3133; --m-wood-ink: #f0e2c6;
+    --m-skin: #d8ad8c; --m-hair: #4a3324; --m-shirt: #c45f7c; --m-pack: #335f45; --m-pack-2: #244633;
+    --m-vine: #3f7a55; --m-vine-leaf: #4f9269;
+  }
+
+  .meadow :is(rect, path, circle, ellipse, stop) {
+    transition: fill 1.2s ease, stroke 1.2s ease, stop-color 1.2s ease;
+  }
+
+  .tour-flow {
+    stroke-dasharray: 22 40;
+    animation: tour-flow 2.6s linear infinite;
+  }
+
+  .tour-flow-slow {
+    animation-duration: 4.2s;
+  }
+
+  .tour-spin {
+    animation: tour-spin 14s linear infinite;
+  }
+
+  .tour-avatar {
+    will-change: transform;
+  }
+
+  .tour-foot {
+    transition: translate 0.2s ease;
+  }
+
+  .is-walking .tour-foot {
+    animation: tour-step 0.36s ease-in-out infinite alternate;
+  }
+
+  .is-walking .tour-foot + .tour-foot {
+    animation-direction: alternate-reverse;
+  }
+
+  .tour-sheep-head {
+    animation: tour-graze 3.4s ease-in-out var(--d, 0s) infinite;
+  }
+
+  .tour-flag {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: tour-wave 1.6s ease-in-out var(--d, 0s) infinite alternate;
+  }
+
+  .tour-fly {
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+
+  [data-theme=dark] .tour-fly {
+    opacity: 1;
+    animation: tour-firefly 5s ease-in-out var(--d, 0s) infinite alternate;
+  }
+
+  .tour-ladybug {
+    transition: translate 0.35s ease-out;
+  }
+
+  .cv-wing {
+    animation: cv-flap 0.5s ease-in-out infinite alternate;
+  }
+
+  .cv-bee-wings {
+    animation: cv-buzz 0.11s linear infinite alternate;
+  }
+
+  .cv-flutter {
+    animation: cv-bob 2.6s ease-in-out var(--d, 0s) infinite alternate;
+  }
+
+  /* The waves at the bottom of the contact card roll along */
+  .wave-roll {
+    transform-box: fill-box;
+    animation: wave-roll var(--speed, 18s) linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .meadow *, .tour-sign * { animation: none !important; }
+    .wave-roll { animation: none; }
+  }
+}
+
+@keyframes tour-flow { to { stroke-dashoffset: -62; } }
+@keyframes tour-spin { to { rotate: 360deg; } }
+@keyframes tour-step {
+  from { translate: 0 -3px; }
+  to { translate: 0 3px; }
+}
+@keyframes tour-graze {
+  0%, 60%, 100% { translate: 0 0; }
+  75% { translate: 0 3px; }
+}
+@keyframes tour-wave {
+  from { scale: 1 1; }
+  to { scale: 0.82 1.08; }
+}
+@keyframes tour-firefly {
+  0% { translate: 0 0; opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { translate: 16px -22px; opacity: 0.35; }
+}
+@keyframes cv-flap {
+  from { scale: 1 1; }
+  to { scale: 0.3 1; }
+}
+@keyframes cv-buzz {
+  from { scale: 1 1; }
+  to { scale: 1 0.55; }
+}
+@keyframes cv-bob {
+  from { translate: 0 -4px; }
+  to { translate: 3px 5px; }
+}
+@keyframes wave-roll {
+  from { translate: 0 0; }
+  to { translate: -50% 0; }
+}
+@keyframes sign-nod {
+  0%, 100% { rotate: -2deg; }
+  50% { rotate: 3deg; }
+}
+@keyframes hiker-wave {
+  0%, 100% { rotate: -10deg; }
+  50% { rotate: 28deg; }
 }

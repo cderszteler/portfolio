@@ -37,6 +37,8 @@ export type Honour = {
   issuer: Localized
   year?: string
   kind: 'scholarship' | 'grade' | 'program' | 'certificate'
+  /** The CV entry this was earned in, to pin it there on the tour. */
+  entry?: string
 }
 
 export const entries: Entry[] = [
@@ -216,6 +218,7 @@ export const honours: Honour[] = [
     title: { en: 'Deutschlandstipendium', de: 'Deutschlandstipendium' },
     detail: { en: 'Scholarship for outstanding students', de: 'Stipendium für herausragende Studierende' },
     issuer: { en: 'University of Bonn', de: 'Universität Bonn' },
+    entry: 'bsc',
   },
   {
     id: 'honors',
@@ -223,6 +226,7 @@ export const honours: Honour[] = [
     title: { en: 'Honors Program', de: 'Honors Program' },
     detail: { en: 'Selected participant', de: 'Ausgewählter Teilnehmer' },
     issuer: { en: 'University of Bonn', de: 'Universität Bonn' },
+    entry: 'bsc',
   },
   {
     id: 'abitur',
@@ -231,6 +235,7 @@ export const honours: Honour[] = [
     detail: { en: 'Advanced courses in maths & physics', de: 'Leistungskurse Mathe & Physik' },
     issuer: { en: 'Heinrich-Böll-Gymnasium', de: 'Heinrich-Böll-Gymnasium' },
     year: '2024',
+    entry: 'abitur',
   },
   {
     id: 'cambridge',

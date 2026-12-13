@@ -17,33 +17,40 @@
   "journey": {
     "kicker": "Werdegang",
     "title": "Mein bisheriger Weg",
-    "lead": "Schule, Studium, Arbeit und Ehrenamt, oft alles gleichzeitig. Wähle etwas auf der Zeitleiste aus, um mehr darüber zu erfahren.",
-    "filters": {
-      "all": "Alles",
-      "work": "Arbeit",
-      "education": "Ausbildung",
-      "volunteering": "Ehrenamt"
-    },
+    "lead": "Die Kurzfassung, sortiert wie ein Lebenslauf. Du hast ein paar Minuten? Dann nimm den Wanderweg.",
     "today": "Heute",
     "present": "heute",
     "ongoing": "Laufend",
-    "earlier": "Früher",
-    "later": "Später",
-    "hint": "Durchblättern mit",
-    "swipe": "Wische, um die Zeitleiste zu erkunden"
+    "groups": {
+      "work": "Berufserfahrung",
+      "education": "Ausbildung",
+      "volunteering": "Ehrenamt",
+      "honours": "Zertifikate & Auszeichnungen"
+    },
+    "tour": {
+      "sign": "Wanderweg",
+      "sign2": "Lebenslauf",
+      "title": "Lieber den Wanderweg?",
+      "lead": "Spazier über eine kleine Wiese durch meinen Lebenslauf, Station für Station, von 2022 bis heute.",
+      "open": "Lebenslauf interaktiv erkunden",
+      "heading": "Der Wanderweg",
+      "close": "Schließen",
+      "go": "Los geht’s!",
+      "startTitle": "Willkommen auf dem Wanderweg!",
+      "startLead": "Scroll, um den Weg entlangzulaufen. Jede Station ist ein Kapitel meines Lebenslaufs, von 2022 bis heute.",
+      "packed": "In meinem Rucksack",
+      "graduated": "Abgeschlossen",
+      "badges": "Unterwegs verdient",
+      "finishTitle": "Geschafft!",
+      "finishLead": "Hier stehe ich heute. Danke, dass du mitgelaufen bist!",
+      "contact": "Sag Hallo",
+      "jump": "Springe zu"
+    }
   },
   "stats": {
     "grade": "Abiturnote",
     "years": "Jahre professionelle Softwareentwicklung",
     "universities": "Universitäten",
-    "languages": "Sprachen"
-  },
-  "honours": {
-    "kicker": "Auszeichnungen & Zertifikate",
-    "title": "Kleine Trophäen am Wegesrand"
-  },
-  "skills": {
-    "title": "Werkzeugkasten",
     "languages": "Sprachen"
   },
   "projects": {

@@ -1,14 +1,32 @@
 import React from "react";
 import {Container} from "@/components/Container";
-import {Journey} from "@/components/journey/Journey";
+import {CvOverview} from "@/components/cv/CvOverview";
+import type {TourLabels} from "@/components/cv/TourTrigger";
 import {SectionHeading} from "@/components/home/SectionHeading";
 import {CountUp} from "@/components/home/CountUp";
-import {Seal} from "@/components/home/Seal";
-import {currentMonth, honours, languages, loc, months, skills} from "@/data/cv";
+import {currentMonth, languages, months} from "@/data/cv";
 import {Translation} from "@/app/i18n";
+
+const tourKeys = [
+  'sign', 'sign2', 'title', 'lead', 'open', 'heading', 'close', 'go', 'startTitle', 'startLead',
+  'packed', 'graduated', 'badges', 'finishTitle', 'finishLead', 'contact', 'jump',
+] as const
 
 export function JourneySection({ t, locale }: { t: Translation, locale: string }) {
   const years = Math.floor((months(currentMonth()) - months('2022-01')) / 12)
+  const groups = {
+    work: t('journey.groups.work'),
+    education: t('journey.groups.education'),
+    volunteering: t('journey.groups.volunteering'),
+  }
+  const tour: TourLabels = {
+    ...Object.fromEntries(tourKeys.map((key) => [key, t(`journey.tour.${key}`)])) as Record<typeof tourKeys[number], string>,
+    present: t('journey.present'),
+    ongoing: t('journey.ongoing'),
+    download: t('hero.cv'),
+    downloadHref: t('hero.cvHref'),
+    groups,
+  }
 
   return (
     <section id="journey" className="relative pb-8">
@@ -21,25 +39,8 @@ export function JourneySection({ t, locale }: { t: Translation, locale: string }
           lead={t('journey.lead')}
           className="max-w-3xl pt-24 sm:pt-32"
         />
-        <div className="reveal mt-12 sm:mt-16">
-          <Journey
-            locale={locale}
-            labels={{
-              filters: {
-                all: t('journey.filters.all'),
-                work: t('journey.filters.work'),
-                education: t('journey.filters.education'),
-                volunteering: t('journey.filters.volunteering'),
-              },
-              today: t('journey.today'),
-              present: t('journey.present'),
-              ongoing: t('journey.ongoing'),
-              earlier: t('journey.earlier'),
-              later: t('journey.later'),
-              hint: t('journey.hint'),
-              swipe: t('journey.swipe'),
-            }}
-          />
+        <div className="mt-10 sm:mt-12">
+          <CvOverview locale={locale} present={t('journey.present')} groups={groups} honoursTitle={t('journey.groups.honours')} tour={tour}/>
         </div>
 
         <dl className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
@@ -55,64 +56,6 @@ export function JourneySection({ t, locale }: { t: Translation, locale: string }
             </div>
           ))}
         </dl>
-
-        <div className="mt-24 sm:mt-32">
-          <SectionHeading kicker={t('honours.kicker')} title={t('honours.title')} color="sun"/>
-          <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4">
-            {honours.map((honour) => (
-              <li key={honour.id} className="card reveal group flex flex-col items-center px-6 pb-7 pt-8 text-center">
-                <Seal
-                  kind={honour.kind}
-                  label={honour.kind === 'grade' ? (locale === 'de' ? '1,0' : '1.0') : honour.kind === 'certificate' ? 'C1' : undefined}
-                  className="h-24 w-24 text-ink transition-transform duration-700 ease-spring group-hover:-rotate-6 group-hover:scale-110"
-                />
-                <p className="display mt-5 text-xl font-semibold">{loc(honour.title, locale)}</p>
-                <p className="mt-1.5 text-sm leading-snug text-ink/70">{loc(honour.detail, locale)}</p>
-                <p className="mt-3 text-xs font-medium uppercase tracking-[0.1em] text-ink/45">
-                  {loc(honour.issuer, locale)}{honour.year ? ` · ${honour.year}` : ''}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-[3fr_2fr]">
-            <div className="card reveal px-6 py-7 sm:px-8">
-              <h3 className="display text-2xl font-semibold">{t('skills.title')}</h3>
-              <dl className="mt-5 space-y-4">
-                {skills.map((group) => (
-                  <div key={group.group.en} className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-6">
-                    <dt className="w-28 shrink-0 text-sm text-ink/55">{loc(group.group, locale)}</dt>
-                    <dd className="flex flex-wrap gap-2">
-                      {group.items.map((item) => (
-                        <span key={item} className="rounded-full bg-leaf-soft px-3.5 py-1.5 text-sm font-medium text-leaf transition duration-300 ease-spring hover:-translate-y-0.5">
-                          {item}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="card reveal px-6 py-7 sm:px-8">
-              <h3 className="display text-2xl font-semibold">{t('skills.languages')}</h3>
-              <ul className="mt-5 space-y-4">
-                {languages.map((language) => (
-                  <li key={language.name.en} className="flex items-center justify-between gap-4">
-                    <div>
-                      <p className="font-medium">{loc(language.name, locale)}</p>
-                      <p className="text-sm text-ink/55">{loc(language.level, locale)}</p>
-                    </div>
-                    <span className="flex gap-1.5" aria-hidden="true">
-                      {[1, 2, 3, 4, 5].map((dot) => (
-                        <span key={dot} className={`h-2.5 w-2.5 rounded-full ${dot <= language.score ? 'bg-sky' : 'bg-ink/10'}`}/>
-                      ))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
       </Container>
     </section>
   )

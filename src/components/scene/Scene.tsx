@@ -728,7 +728,7 @@ function CherryTree() {
 /** A wooden signpost by the path. Its boards are real links. */
 function Signpost({ signs }: { signs: { label: string, href: string }[] }) {
   return (
-    <g>
+    <g className="scene-signpost">
       <ellipse cx="988" cy="944" rx="26" ry="5" style={paint('shade', 0.3)}/>
       <path d="M982 944v-118h11v118Z" style={paint('post')}/>
       <path d="M987.5 826h5.5v118h-5.5Z" style={paint('post-2')}/>
