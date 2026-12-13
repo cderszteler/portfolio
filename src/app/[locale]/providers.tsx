@@ -29,7 +29,7 @@ function ThemeWatcher() {
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeProvider attribute="class" disableTransitionOnChange>
+    <ThemeProvider attribute="class">
       <ThemeWatcher />
       {children}
     </ThemeProvider>

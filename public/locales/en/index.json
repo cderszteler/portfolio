@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "default": "Christoph Derszteler - Software engineer, student and music enthusiast",
+    "default": "Christoph Derszteler - Software engineer and computer science student",
     "description": "I’m Christoph, a software engineer and student based in Bonn, Germany. I developed an interest in programming at an early age and have been pursuing this passion professionally - initially as a freelancer - since high school in 2022. In 2024, I started studying computer science at the University of Bonn."
   },
   "socials": {
@@ -8,17 +8,17 @@
     "linkedIn": "Follow on LinkedIn"
   },
   "navigation": {
-    "title": "Navigation",
     "menu": "Menu",
-    "about": "About",
+    "journey": "Journey",
     "projects": "Projects",
-    "contact": "Get in touch"
+    "about": "About",
+    "contact": "Contact"
   },
-  "footer": "All rights reserved.",
+  "footer": "Made with ♥ in Bonn.",
   "notFound": {
-    "title": "Page not found",
-    "description": "Sorry, we couldn’t find the page you’re looking for.",
-    "button": "Go back home"
+    "title": "This path leads nowhere.",
+    "description": "Looks like you wandered off the trail. The page you’re looking for doesn’t exist (anymore).",
+    "button": "Back to the meadow"
   },
   "settings": {
     "title": "Settings",

@@ -1,46 +1,85 @@
 {
-  "title": "Software engineer and student.",
-  "about": "I’m Christoph, a software engineer and student based in Bonn, Germany. I developed an interest in programming at an early age and have been pursuing this passion professionally - initially as a freelancer - since high school in 2022. In 2024, I started studying computer science at the University of Bonn.",
-  "cv": {
-    "company": "Company",
-    "work": "Experience",
-    "freelancing": "Freelancing",
-    "learn-more": "Learn more",
-    "software-engineer": "Software engineer",
-    "present": "Present",
-    "months": {
-      "november": "November",
-      "december": "December"
-    },
-    "download": "Download CV",
-    "href": "/assets/CV%20-%20Christoph%20Derszteler%20(English).pdf"
-  },
   "hero": {
-    "line1": "Software engineer",
-    "line2": "and student.",
-    "location": "Bonn, Germany"
+    "now": "Currently",
+    "greeting": "Hi, I’m",
+    "name": "Christoph",
+    "lead": "Software engineer and computer science student at the University of Bonn. Welcome to my little corner of the internet.",
+    "journey": "Explore my journey",
+    "cv": "Download CV",
+    "cvHref": "/assets/CV%20-%20Christoph%20Derszteler%20(English).pdf",
+    "signs": {
+      "journey": "My journey",
+      "hello": "Say hello"
+    },
+    "toNight": "Night",
+    "toDay": "Day"
   },
-  "widgets": {
-    "about": "About me",
-    "more": "More about me",
-    "time": "Local time",
-    "city": "Bonn",
-    "photos": "Snapshots",
-    "now": "Now",
-    "study": {
-      "label": "Studies",
-      "title": "Computer Science",
-      "place": "University of Bonn",
-      "since": "since 2024"
+  "journey": {
+    "kicker": "Journey",
+    "title": "My path so far",
+    "lead": "School, studies, work and volunteering, often all at the same time. Pick anything on the timeline to see what it was about.",
+    "filters": {
+      "all": "Everything",
+      "work": "Work",
+      "education": "Education",
+      "volunteering": "Volunteering"
     },
-    "projects": {
-      "label": "Projects",
-      "title": "Open source and client work",
-      "link": "Explore"
-    },
-    "cta": {
-      "label": "Get in touch",
-      "title": "Have an idea? Let’s talk."
-    }
+    "today": "Today",
+    "present": "today",
+    "ongoing": "Ongoing",
+    "earlier": "Earlier",
+    "later": "Later",
+    "hint": "Step through with",
+    "swipe": "Swipe to explore the timeline"
+  },
+  "stats": {
+    "grade": "Abitur grade",
+    "years": "years writing software professionally",
+    "universities": "universities",
+    "languages": "languages spoken"
+  },
+  "honours": {
+    "kicker": "Honours & certificates",
+    "title": "Little trophies along the way"
+  },
+  "skills": {
+    "title": "Toolbox",
+    "languages": "Languages"
+  },
+  "projects": {
+    "kicker": "Side projects",
+    "title": "Things I’ve built",
+    "lead": "Most of my work happens in private repositories, so here are a few public ones.",
+    "abi": "Full-stack application with Spring Boot and Next.js to manage my school’s graduating year.",
+    "birthday": "Daily notifications about upcoming birthdays from my Google contacts, written in Go.",
+    "more": "More on GitHub",
+    "moreLead": "Smaller experiments and everything else"
+  },
+  "about": {
+    "kicker": "About",
+    "title": "A bit about me",
+    "paragraphs": [
+      "My mother told me that ever since I was little, I could pick any child’s lock. I was always curious to find out how mechanisms work, why certain things behave in the way they do and how to solve problems in the most efficient way.",
+      "When I was barely 13 years old, I started programming and was immediately amazed by the logical clarity of computers. Since then, I’ve been developing my skills, teaching myself new techniques and gaining experience. I am proud to say that I started freelancing successfully at just 16.",
+      "In autumn 2024, I started studying computer science at the University of Bonn. I enjoy expanding my knowledge, gaining new insights into different companies and cultures and, through that, learning the tools to shape a better world."
+    ],
+    "interests": "When I’m not coding",
+    "shuffle": "Click to shuffle",
+    "captions": [
+      "At the office",
+      "Beach days",
+      "Sunny afternoon",
+      "Looking out to sea",
+      "Snow day"
+    ]
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Let’s talk.",
+    "lead": "Whether it’s about a job, a project or just a question, I’m always happy to hear from you.",
+    "copy": "Copy email address",
+    "copied": "Copied!",
+    "form": "Write me a message",
+    "elsewhere": "or find me on"
   }
 }

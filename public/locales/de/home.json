@@ -1,46 +1,85 @@
 {
-  "title": "Softwareentwickler und Student.",
-  "about": "Ich bin Christoph, Softwareentwickler und Student in Bonn. Früh entwickelte sich bereits mein Interesse am Programmieren, wobei ich seit der Oberstufe 2022 diese Leidenschaft - erst freiberuflich - professionell nachgehe. Im Jahr 2024 habe ich mein Studium der Informatik an der Universität Bonn angefangen.",
-  "cv": {
-    "company": "Unternehmen",
-    "work": "Berufserfahrung",
-    "freelancing": "Freiberuflich",
-    "learn-more": "Erfahre mehr",
-    "software-engineer": "Softwareentwickler",
-    "present": "Heute",
-    "months": {
-      "november": "November",
-      "december": "Dezember"
-    },
-    "download": "Lebenslauf herunterladen",
-    "href": "/assets/CV%20-%20Christoph%20Derszteler%20(Deutsch).pdf"
-  },
   "hero": {
-    "line1": "Softwareentwickler",
-    "line2": "und Student.",
-    "location": "Bonn, Deutschland"
+    "now": "Gerade",
+    "greeting": "Hallo, ich bin",
+    "name": "Christoph",
+    "lead": "Softwareentwickler und Informatikstudent an der Universität Bonn. Willkommen in meiner kleinen Ecke des Internets.",
+    "journey": "Meinen Weg entdecken",
+    "cv": "Lebenslauf herunterladen",
+    "cvHref": "/assets/CV%20-%20Christoph%20Derszteler%20(Deutsch).pdf",
+    "signs": {
+      "journey": "Mein Weg",
+      "hello": "Sag Hallo"
+    },
+    "toNight": "Nacht",
+    "toDay": "Tag"
   },
-  "widgets": {
-    "about": "Über mich",
-    "more": "Mehr über mich",
-    "time": "Ortszeit",
-    "city": "Bonn",
-    "photos": "Momente",
-    "now": "Aktuell",
-    "study": {
-      "label": "Studium",
-      "title": "Informatik",
-      "place": "Universität Bonn",
-      "since": "seit 2024"
+  "journey": {
+    "kicker": "Werdegang",
+    "title": "Mein bisheriger Weg",
+    "lead": "Schule, Studium, Arbeit und Ehrenamt, oft alles gleichzeitig. Wähle etwas auf der Zeitleiste aus, um mehr darüber zu erfahren.",
+    "filters": {
+      "all": "Alles",
+      "work": "Arbeit",
+      "education": "Ausbildung",
+      "volunteering": "Ehrenamt"
     },
-    "projects": {
-      "label": "Projekte",
-      "title": "Open Source und Kundenprojekte",
-      "link": "Entdecken"
-    },
-    "cta": {
-      "label": "Kontakt",
-      "title": "Eine Idee? Lass uns reden."
-    }
+    "today": "Heute",
+    "present": "heute",
+    "ongoing": "Laufend",
+    "earlier": "Früher",
+    "later": "Später",
+    "hint": "Durchblättern mit",
+    "swipe": "Wische, um die Zeitleiste zu erkunden"
+  },
+  "stats": {
+    "grade": "Abiturnote",
+    "years": "Jahre professionelle Softwareentwicklung",
+    "universities": "Universitäten",
+    "languages": "Sprachen"
+  },
+  "honours": {
+    "kicker": "Auszeichnungen & Zertifikate",
+    "title": "Kleine Trophäen am Wegesrand"
+  },
+  "skills": {
+    "title": "Werkzeugkasten",
+    "languages": "Sprachen"
+  },
+  "projects": {
+    "kicker": "Nebenprojekte",
+    "title": "Was ich gebaut habe",
+    "lead": "Der Großteil meiner Arbeit liegt in privaten Repositories, daher hier ein paar öffentliche.",
+    "abi": "Fullstack-Anwendung mit Spring Boot und Next.js zur Verwaltung meines Abschlussjahrgangs.",
+    "birthday": "Tägliche Benachrichtigungen über anstehende Geburtstage aus meinen Google-Kontakten, geschrieben in Go.",
+    "more": "Mehr auf GitHub",
+    "moreLead": "Kleinere Experimente und alles andere"
+  },
+  "about": {
+    "kicker": "Über mich",
+    "title": "Ein bisschen über mich",
+    "paragraphs": [
+      "Meine Mutter erzählte mir, dass ich seit ich klein war jede Kindersicherung knacken konnte. Ich war immer neugierig herauszufinden, wie Mechanismen funktionieren, warum sich bestimmte Dinge so verhalten, wie sie es tun, und wie man Probleme am effizientesten lösen kann.",
+      "Als ich knapp 13 Jahre alt war, begann ich zu programmieren und war sofort von der logischen Eindeutigkeit von Computern begeistert. Seitdem habe ich meine Fähigkeiten weiterentwickelt, mir neue Techniken beigebracht und Erfahrungen gesammelt. Ich bin stolz darauf, dass ich bereits mit 16 Jahren erfolgreich als Freiberufler angefangen habe.",
+      "Im Herbst 2024 begann ich mein Informatikstudium an der Universität Bonn. Mir bereitet es viel Freude, mein Wissen zu erweitern, neue Einblicke in verschiedene Unternehmen und Kulturen zu gewinnen und dadurch die Werkzeuge zu erlernen, um eine bessere Welt zu gestalten."
+    ],
+    "interests": "Wenn ich nicht programmiere",
+    "shuffle": "Klicken zum Mischen",
+    "captions": [
+      "Im Büro",
+      "Strandtage",
+      "Ein sonniger Nachmittag",
+      "Blick aufs Meer",
+      "Schneetag"
+    ]
+  },
+  "contact": {
+    "kicker": "Kontakt",
+    "title": "Lass uns reden.",
+    "lead": "Ob es um einen Job, ein Projekt oder einfach eine Frage geht: Ich freue mich, von dir zu hören.",
+    "copy": "E-Mail-Adresse kopieren",
+    "copied": "Kopiert!",
+    "form": "Schreib mir eine Nachricht",
+    "elsewhere": "oder finde mich auf"
   }
 }

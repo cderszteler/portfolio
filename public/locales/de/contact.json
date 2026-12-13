@@ -1,31 +1,32 @@
 {
   "metadata": {
-    "title": "Kontakt",
-    "description": "Lass Sie uns über Ihre neuesten Ideen und Anliegen diskutieren!"
+    "title": "Schreib mir",
+    "description": "Eine Frage, eine Gelegenheit oder einfach nur Hallo: Schreib mir und ich melde mich bei dir."
   },
+  "back": "Zurück zur Startseite",
   "form": {
     "firstName": "Vorname",
     "lastName": "Nachname",
     "email": "E-Mail",
     "message": "Nachricht",
-    "submit": "Absenden"
+    "submit": "Nachricht senden"
   },
   "error": {
-    "firstName": "Bitte geben Sie Ihren Vornamen an.",
-    "lastName": "Bitte geben Sie Ihren Nachnamen an.",
-    "email": "Bitte geben Sie eine gültige E-Mail an.",
-    "message": "Bitte geben Sie Ihren Nachricht an.",
-    "leaving": "Sind Sie sicher, dass Sie die Seite verlassen wollen? Sie haben Ihre Nachricht noch nicht abgeschickt."
+    "firstName": "Bitte gib deinen Vornamen an.",
+    "lastName": "Bitte gib deinen Nachnamen an.",
+    "email": "Bitte gib eine gültige E-Mail an.",
+    "message": "Bitte gib deine Nachricht ein.",
+    "leaving": "Willst du die Seite wirklich verlassen? Deine Nachricht ist noch nicht abgeschickt."
   },
   "response": {
     "ok": {
       "title": "Nachricht gesendet",
-      "description": "Ihre Nachricht wurde versendet. Ich werde Sie binnen weniger Arbeitstage kontaktieren.",
-      "button": "Alles klar"
+      "description": "Danke für deine Nachricht! Ich melde mich in den nächsten Tagen bei dir.",
+      "button": "Super"
     },
     "failed": {
       "title": "Nachricht konnte nicht gesendet werden",
-      "description": "Ihre Nachricht konnte nicht gesendet werden. Bitte probieren Sie es in wenigen Minuten erneut oder kontaktieren Sie mich via E-Mail.",
+      "description": "Da ist etwas schiefgelaufen. Probier es in ein paar Minuten noch einmal oder schreib mir einfach eine E-Mail.",
       "button": "Alles klar"
     }
   },

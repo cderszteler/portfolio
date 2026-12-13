@@ -1,6 +1,6 @@
 import React from "react";
 import clsx from "clsx";
-import {Instrument_Sans} from "next/font/google";
+import {Caveat, DM_Sans, Fraunces} from "next/font/google";
 
 import '@/styles/tailwind.css'
 import {Layout} from "@/components/Layout";
@@ -9,9 +9,23 @@ import initTranslations from "@/app/i18n";
 
 const i18nNamespaces = ['index'];
 
-const sans = Instrument_Sans({
+const display = Fraunces({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-instrument',
+  axes: ['SOFT', 'WONK', 'opsz'],
+  variable: '--font-fraunces',
+  display: 'swap',
+})
+
+const sans = DM_Sans({
+  subsets: ['latin', 'latin-ext'],
+  axes: ['opsz'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+})
+
+const hand = Caveat({
+  subsets: ['latin', 'latin-ext'],
+  variable: '--font-caveat',
   display: 'swap',
 })
 
@@ -39,8 +53,8 @@ export default async function RootLayout({params, children}: {
   const { i18n } = await initTranslations(locale, i18nNamespaces);
 
   return (
-    <html lang={i18n.language} className={clsx(sans.variable, "h-full antialiased")} suppressHydrationWarning>
-      <body className="min-h-full font-sans text-ink dark:text-white">
+    <html lang={i18n.language} className={clsx(display.variable, sans.variable, hand.variable, "h-full antialiased")} suppressHydrationWarning>
+      <body className="min-h-full bg-bg font-sans text-ink">
         <Providers>
           <Layout locale={locale}>{children}</Layout>
         </Providers>

@@ -1,9 +1,8 @@
 'use client'
 
-import {SimpleLayout} from "@/components/SimpleLayout";
-import {LiquidGlass} from "@/components/glass/LiquidGlass";
+import {Container} from "@/components/Container";
 import {GitHubIcon, LinkedInIcon} from "@/components/SocialIcons";
-import {ArrowRightIcon, EnvelopeIcon} from "@heroicons/react/24/outline";
+import {ArrowLeftIcon, ArrowRightIcon, EnvelopeIcon} from "@heroicons/react/24/outline";
 import Link from "next/link";
 import React, {useState} from "react";
 import {useTranslation} from "react-i18next";
@@ -20,7 +19,7 @@ import {DialogTitle} from "@headlessui/react";
 type State = 'invalid' | 'submitting' | 'failed' | 'ok'
 
 export default function Contact() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [firstName, setFirstName] = useState('')
   const [lastName, setLastName] = useState('')
   const [email, setEmail] = useState('')
@@ -67,30 +66,43 @@ export default function Contact() {
   }
 
   return (
-    <SimpleLayout>
-      <div className="mx-auto grid max-w-5xl grid-cols-1 gap-5 lg:grid-cols-5">
-      <LiquidGlass as="aside" variant="frosted" radius={40} className="flex animate-rise flex-col p-8 sm:p-10 lg:col-span-2">
-        <h1 className="text-5xl font-semibold leading-[0.98] tracking-[-0.04em] sm:text-6xl">{t('metadata.title')}</h1>
-        <p className="mt-5 text-lg leading-relaxed text-ink/70 dark:text-white/70">{t('metadata.description')}</p>
+    <Container className="pt-28 sm:pt-36">
+      <Link
+        href={`/${i18n.language}#contact`}
+        className="group inline-flex items-center gap-2 text-sm font-medium text-ink/60 transition hover:text-ink"
+      >
+        <ArrowLeftIcon className="h-4 w-4 stroke-2 transition-transform duration-500 ease-spring group-hover:-translate-x-1"/>
+        {t('back')}
+      </Link>
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-5 lg:gap-6">
+      <aside className="relative isolate flex animate-rise flex-col overflow-hidden rounded-[2rem] bg-gradient-to-b from-sky-soft to-bg-2 p-8 pb-36 sm:p-10 sm:pb-40 lg:col-span-2">
+        <h1 className="display text-5xl font-semibold leading-[0.98] sm:text-6xl">{t('metadata.title')}</h1>
+        <p className="mt-5 text-lg leading-relaxed text-ink/70">{t('metadata.description')}</p>
         <div className="mt-auto pt-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-ink/50 dark:text-white/50">{t('direct')}</p>
-          <Link href="mailto:contact@derszteler.de" className="group mt-3 flex items-center gap-3 text-lg font-semibold">
+          <p className="kicker">{t('direct')}</p>
+          <a href="mailto:contact@derszteler.de" className="group mt-3 flex items-center gap-3 text-lg font-semibold">
             <EnvelopeIcon className="h-5 w-5"/>
             contact@derszteler.de
             <ArrowRightIcon className="h-4 w-4 stroke-2 opacity-50 transition duration-500 ease-spring group-hover:translate-x-1 group-hover:opacity-100"/>
-          </Link>
-          <p className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-ink/50 dark:text-white/50">{t('socials')}</p>
+          </a>
+          <p className="kicker mt-8">{t('socials')}</p>
           <div className="mt-3 flex gap-2">
-            <LiquidGlass as="a" href="https://github.com/cderszteler" target="_blank" rel="noreferrer" aria-label="GitHub" variant="regular" radius={999} interactive className="grid h-12 w-12 place-items-center transition-transform duration-500 ease-spring hover:scale-105">
+            <a href="https://github.com/cderszteler" target="_blank" rel="noreferrer" aria-label="GitHub" className="grid h-12 w-12 place-items-center rounded-full bg-card shadow-[var(--shadow-soft)] transition duration-500 ease-spring hover:scale-105">
               <GitHubIcon className="h-5 w-5 fill-current"/>
-            </LiquidGlass>
-            <LiquidGlass as="a" href="https://linkedin.com/in/cderszteler" target="_blank" rel="noreferrer" aria-label="LinkedIn" variant="regular" radius={999} interactive className="grid h-12 w-12 place-items-center transition-transform duration-500 ease-spring hover:scale-105">
+            </a>
+            <a href="https://linkedin.com/in/cderszteler" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-12 w-12 place-items-center rounded-full bg-card shadow-[var(--shadow-soft)] transition duration-500 ease-spring hover:scale-105">
               <LinkedInIcon className="h-5 w-5 fill-current"/>
-            </LiquidGlass>
+            </a>
           </div>
         </div>
-      </LiquidGlass>
-      <LiquidGlass as="form" variant="frosted" radius={40} className="animate-rise p-8 [animation-delay:100ms] sm:p-10 lg:col-span-3">
+        <svg aria-hidden="true" viewBox="0 0 400 140" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 w-full">
+          <path d="M0 70C70 40 140 38 210 60S330 90 400 56V140H0Z" className="fill-leaf/15"/>
+          <path d="M0 100C80 80 160 84 240 96S350 110 400 98V140H0Z" className="fill-leaf/25"/>
+          <path className="fill-bloom/70" d="M60 104a4 4 0 1 0 0 .1ZM300 112a4 4 0 1 0 0 .1ZM330 120a3 3 0 1 0 0 .1Z"/>
+          <path className="fill-sun/80" d="M120 118a3.5 3.5 0 1 0 0 .1ZM250 124a3 3 0 1 0 0 .1Z"/>
+        </svg>
+      </aside>
+      <form className="card animate-rise p-8 [animation-delay:100ms] sm:p-10 lg:col-span-3">
         <div className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
           <div>
             <Label htmlFor="first-name">{t('form.firstName')}</Label>
@@ -168,8 +180,8 @@ export default function Contact() {
             className={clsx(
               "w-full flex items-center",
               state === 'submitting' ? "cursor-not-allowed" : "",
-              state === 'failed' ? 'animate-shake [--g-rgb:220_38_38]' : '',
-              state === 'ok' ? 'animate-up [--g-rgb:22_163_74]' : ''
+              state === 'failed' ? 'animate-shake bg-red-700!' : '',
+              state === 'ok' ? 'animate-up bg-leaf!' : ''
             )}
             disabled={state && state !== 'invalid'}
           >
@@ -179,11 +191,11 @@ export default function Contact() {
               : <ArrowRightIcon className="h-4 w-4 stroke-2"/>}
           </Button>
         </div>
-      </LiquidGlass>
+      </form>
       </div>
       <OkModal open={modalOpen === 'ok'} onClose={() => setModalOpen(undefined)}/>
       <FailedModal open={modalOpen === 'failed'} onClose={() => setModalOpen(undefined)}/>
-    </SimpleLayout>
+    </Container>
   )
 }
 
@@ -197,11 +209,11 @@ function OkModal({ open, onClose }: { open: boolean, onClose: () => void }) {
           <CheckIcon className="h-7 w-7 stroke-2 text-green-600 dark:text-green-400" aria-hidden="true"/>
         </div>
         <div className="mt-3 text-center sm:mt-5">
-          <DialogTitle as="h3" className="text-xl font-semibold tracking-tight">
+          <DialogTitle as="h3" className="display text-2xl font-semibold">
             {t('response.ok.title')}
           </DialogTitle>
           <div className="mt-2">
-            <p className="leading-relaxed text-ink/70 dark:text-white/70">
+            <p className="leading-relaxed text-ink/70">
               {t('response.ok.description')}
             </p>
           </div>
@@ -210,7 +222,7 @@ function OkModal({ open, onClose }: { open: boolean, onClose: () => void }) {
       <div className="mt-5 sm:mt-6">
         <button
           type="button"
-          className="inline-flex h-12 w-full items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-white transition hover:scale-[1.02] active:scale-95 dark:bg-white dark:text-ink"
+          className="inline-flex h-12 w-full items-center justify-center rounded-full bg-btn text-[15px] font-semibold text-btn-ink transition hover:scale-[1.02] active:scale-95"
           onClick={onClose}
         >
           {t('response.ok.button')}
@@ -230,11 +242,11 @@ function FailedModal({ open, onClose }: { open: boolean, onClose: () => void }) 
           <XMarkIcon className="h-7 w-7 stroke-2 text-red-600 dark:text-red-400" aria-hidden="true"/>
         </div>
         <div className="mt-3 text-center sm:mt-5">
-          <DialogTitle as="h3" className="text-xl font-semibold tracking-tight">
+          <DialogTitle as="h3" className="display text-2xl font-semibold">
             {t('response.failed.title')}
           </DialogTitle>
           <div className="mt-2">
-            <p className="leading-relaxed text-ink/70 dark:text-white/70">
+            <p className="leading-relaxed text-ink/70">
               {t('response.failed.description')}
             </p>
           </div>
@@ -243,7 +255,7 @@ function FailedModal({ open, onClose }: { open: boolean, onClose: () => void }) 
       <div className="mt-5 sm:mt-6">
         <button
           type="button"
-          className="inline-flex h-12 w-full items-center justify-center rounded-full bg-ink text-[15px] font-semibold text-white transition hover:scale-[1.02] active:scale-95 dark:bg-white dark:text-ink"
+          className="inline-flex h-12 w-full items-center justify-center rounded-full bg-btn text-[15px] font-semibold text-btn-ink transition hover:scale-[1.02] active:scale-95"
           onClick={onClose}
         >
           {t('response.failed.button')}

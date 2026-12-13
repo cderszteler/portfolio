@@ -30,7 +30,7 @@ export function Input({
   return (
     <>
       <input
-        className={clsx('glass-field text-[15px]', className)}
+        className={clsx('field text-[15px]', className)}
         data-invalid={displayError || undefined}
         aria-invalid={displayError || undefined}
         {...props}
@@ -61,7 +61,7 @@ export function Textarea({
   return (
     <>
       <textarea
-        className={clsx('glass-field text-[15px]', className)}
+        className={clsx('field text-[15px]', className)}
         data-invalid={displayError || undefined}
         aria-invalid={displayError || undefined}
         {...props}
@@ -82,7 +82,7 @@ export function Label({
 }: React.ComponentPropsWithoutRef<'label'>) {
   return (
     <label
-      className={clsx('block px-1 text-sm font-semibold text-ink/75 dark:text-white/75', className)}
+      className={clsx('block px-1 text-sm font-semibold text-ink/75', className)}
       {...props}
     >
       {children}

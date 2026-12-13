@@ -2,34 +2,47 @@
 
 import Link from "next/link";
 import {usePathname} from "next/navigation";
-import React, {useCallback, useLayoutEffect, useRef, useState} from "react";
+import React, {useEffect, useLayoutEffect, useRef, useState} from "react";
 import clsx from "clsx";
 import {Popover, PopoverButton, PopoverPanel} from "@headlessui/react";
-import {ArrowUpRightIcon, Bars2Icon, XMarkIcon} from '@heroicons/react/24/outline'
+import {Bars2Icon, XMarkIcon} from '@heroicons/react/24/outline'
 import {useTranslation} from "react-i18next";
 import {LiquidGlass} from "@/components/glass/LiquidGlass";
+import {type Section, sections} from "@/lib/sections";
 
-export const links = [
-  { key: 'about', href: '/about' },
-  { key: 'projects', href: '/projects' },
-  { key: 'contact', href: '/contact' },
-] as const
-
-/** Pathname without the locale prefix, plus a helper to build localized hrefs. */
-export function useLocalizedPath() {
+/**
+ * The section currently in view on the home page, or `contact` on the
+ * contact page. Sections count as active once they cross the upper third.
+ */
+function useActiveSection(): Section | null {
   const { i18n } = useTranslation()
   const pathname = usePathname() ?? '/'
-  const locale = i18n.language
-  const path = pathname.replace(new RegExp(`^/${locale}(?=/|$)`), '') || '/'
-  const href = useCallback((to: string) => `/${locale}${to === '/' ? '' : to}`, [locale])
-  return { locale, path, href }
+  const path = pathname.replace(new RegExp(`^/${i18n.language}(?=/|$)`), '') || '/'
+  const [active, setActive] = useState<Section | null>(null)
+
+  useEffect(() => {
+    if (path !== '/') return
+    const elements = sections
+      .map((id) => document.getElementById(id))
+      .filter((element): element is HTMLElement => !!element)
+    const visible = new Map<string, boolean>()
+    const observer = new IntersectionObserver((records) => {
+      records.forEach((record) => visible.set(record.target.id, record.isIntersecting))
+      setActive(sections.findLast((id) => visible.get(id)) ?? null)
+    }, { rootMargin: '-35% 0px -60% 0px' })
+    elements.forEach((element) => observer.observe(element))
+    return () => observer.disconnect()
+  }, [path])
+
+  if (path.startsWith('/contact')) return 'contact'
+  return path === '/' ? active : null
 }
 
 export function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) {
-  const { t } = useTranslation()
-  const { path, href } = useLocalizedPath()
+  const { t, i18n } = useTranslation()
+  const active = useActiveSection()
   const items = useRef<(HTMLAnchorElement | null)[]>([])
-  const activeIndex = links.findIndex((link) => path.startsWith(link.href))
+  const activeIndex = active ? sections.indexOf(active) : -1
   const [hovered, setHovered] = useState<number | null>(null)
   const [lens, setLens] = useState({ left: 0, width: 0, visible: false })
   const target = hovered ?? activeIndex
@@ -48,23 +61,21 @@ export function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) 
   return (
     <nav {...props}>
       <ul className="relative flex items-center text-[15px] font-medium" onMouseLeave={() => setHovered(null)}>
-        {links.map((link, index) => (
-          <li key={link.key}>
+        {sections.map((section, index) => (
+          <li key={section}>
             <Link
               ref={(element) => { items.current[index] = element }}
-              href={href(link.href)}
-              aria-current={index === activeIndex ? 'page' : undefined}
+              href={`/${i18n.language}#${section}`}
+              aria-current={index === activeIndex ? 'location' : undefined}
               onMouseEnter={() => setHovered(index)}
               onFocus={() => setHovered(index)}
               onBlur={() => setHovered(null)}
               className={clsx(
                 'relative block rounded-full px-4 py-2.5 outline-none transition-colors duration-300',
-                index === target
-                  ? 'text-ink dark:text-white'
-                  : 'text-ink/65 dark:text-white/65',
+                index === target ? 'text-ink' : 'text-ink/70',
               )}
             >
-              {t(`navigation.${link.key}`)}
+              {t(`navigation.${section}`)}
             </Link>
           </li>
         ))}
@@ -88,8 +99,8 @@ export function DesktopNavigation(props: React.ComponentPropsWithoutRef<'nav'>) 
 }
 
 export function MobileNavigation(props: React.ComponentPropsWithoutRef<typeof Popover>) {
-  const { t } = useTranslation()
-  const { path, href } = useLocalizedPath()
+  const { t, i18n } = useTranslation()
+  const active = useActiveSection()
 
   return (
     <Popover {...props}>
@@ -108,22 +119,19 @@ export function MobileNavigation(props: React.ComponentPropsWithoutRef<typeof Po
             radius={32}
             className="fixed inset-x-3 top-[4.75rem] origin-top p-3 transition duration-300 ease-out-expo data-closed:-translate-y-2 data-closed:scale-95 data-closed:opacity-0"
           >
-            <p className="px-4 pb-2 pt-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink/50 dark:text-white/50">
-              {t('navigation.title')}
-            </p>
             <ul>
-              {links.map((link) => (
-                <li key={link.key}>
+              {sections.map((section, index) => (
+                <li key={section}>
                   <PopoverButton
                     as={Link}
-                    href={href(link.href)}
+                    href={`/${i18n.language}#${section}`}
                     className={clsx(
-                      'flex items-center justify-between rounded-2xl px-4 py-3.5 text-2xl font-semibold tracking-tight outline-none transition-colors hover:bg-white/30 focus-visible:bg-white/30 dark:hover:bg-white/10 dark:focus-visible:bg-white/10',
-                      path.startsWith(link.href) ? 'text-ink dark:text-white' : 'text-ink/70 dark:text-white/70',
+                      'display flex items-baseline gap-3 rounded-2xl px-4 py-3 text-[1.9rem] font-semibold outline-none transition-colors hover:bg-ink/[0.06] focus-visible:bg-ink/[0.06]',
+                      active === section ? 'text-ink' : 'text-ink/75',
                     )}
                   >
-                    {t(`navigation.${link.key}`)}
-                    <ArrowUpRightIcon className="h-5 w-5 opacity-50"/>
+                    <span className="font-sans text-sm font-medium tabular-nums text-ink/40">0{index + 1}</span>
+                    {t(`navigation.${section}`)}
                   </PopoverButton>
                 </li>
               ))}

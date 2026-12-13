@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "default": "Christoph Derszteler - Softwareentwickler, Student und Musikenthusiast",
+    "default": "Christoph Derszteler - Softwareentwickler und Informatikstudent",
     "description": "Ich bin Christoph, Softwareentwickler und Student in Bonn. Früh entwickelte sich bereits mein Interesse am Programmieren, wobei ich seit der Oberstufe 2022 diese Leidenschaft - erst freiberuflich - professionell nachgehe. Im Jahr 2024 habe ich mein Studium der Informatik an der Universität Bonn angefangen."
   },
   "socials": {
@@ -8,17 +8,17 @@
     "linkedIn": "Folge mir auf LinkedIn"
   },
   "navigation": {
-    "title": "Navigation",
     "menu": "Menü",
-    "about": "Über mich",
+    "journey": "Werdegang",
     "projects": "Projekte",
+    "about": "Über mich",
     "contact": "Kontakt"
   },
-  "footer": "Alle Rechte vorbehalten.",
+  "footer": "Mit ♥ gemacht in Bonn.",
   "notFound": {
-    "title": "Seite nicht gefunden",
-    "description": "Entschuldigung, wir konnten die Seite, die Sie gesucht haben, nicht finden.",
-    "button": "Zur Startseite"
+    "title": "Dieser Weg führt ins Nichts.",
+    "description": "Sieht aus, als wärst du vom Weg abgekommen. Die gesuchte Seite gibt es nicht (mehr).",
+    "button": "Zurück zur Wiese"
   },
   "settings": {
     "title": "Einstellungen",

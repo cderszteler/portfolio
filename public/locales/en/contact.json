@@ -1,31 +1,32 @@
 {
   "metadata": {
-    "title": "Get in touch",
-    "description": "Let’s talk and discuss your newest ideas or concerns!"
+    "title": "Write me a message",
+    "description": "A question, an opportunity or just a hello: drop me a line and I’ll get back to you."
   },
+  "back": "Back to the homepage",
   "form": {
     "firstName": "First name",
     "lastName": "Last name",
     "email": "Email",
     "message": "Message",
-    "submit": "Let’s talk"
+    "submit": "Send message"
   },
   "error": {
     "firstName": "Please enter your first name.",
     "lastName": "Please enter your last name.",
     "email": "Please enter a valid email.",
     "message": "Please enter your message.",
-    "leaving": "Are you sure you want to leave this page? You have not not sent your message."
+    "leaving": "Are you sure you want to leave this page? You haven’t sent your message yet."
   },
   "response": {
     "ok": {
       "title": "Message sent",
-      "description": "Your message has been sent. I will contact you in a few work days at latest.",
-      "button": "Okay"
+      "description": "Thanks for writing! I’ll get back to you within a few days.",
+      "button": "Great"
     },
     "failed": {
       "title": "Message could not be sent",
-      "description": "Your message could not be sent. Please try again in a few minutes or contact me via email.",
+      "description": "Something went wrong. Please try again in a few minutes or write me an email instead.",
       "button": "Okay"
     }
   },
