@@ -53,8 +53,8 @@ export const entries: Entry[] = [
     end: '2024-06',
     precision: 'year',
     summary: {
-      en: 'German high-school degree, finished with the best possible grade.',
-      de: 'Allgemeine Hochschulreife mit der bestmöglichen Note.',
+      en: 'Two years after my first freelance project, I finished school in Troisdorf.',
+      de: 'Zwei Jahre nach meinem ersten Auftrag habe ich in Troisdorf mein Abitur gemacht.',
     },
     highlights: [
       { en: 'Final grade 1.0 (A+ GPA)', de: 'Abschlussnote 1,0' },
@@ -72,8 +72,8 @@ export const entries: Entry[] = [
     end: '2023-12',
     precision: 'year',
     summary: {
-      en: 'Project work for start-ups of up to 15 hours a week, alongside school.',
-      de: 'Projektarbeit für Start-ups mit bis zu 15 Stunden pro Woche, neben der Schule.',
+      en: 'I was 16 when I landed my first client. Alongside school, I spent up to 15 hours a week writing software for start-ups.',
+      de: 'Mit 16 hatte ich meinen ersten Kunden. Neben der Schule schrieb ich bis zu 15 Stunden pro Woche Software für Start-ups.',
     },
     highlights: [
       {
@@ -101,8 +101,8 @@ export const entries: Entry[] = [
     start: '2024-10',
     precision: 'year',
     summary: {
-      en: 'Studying computer science at the Rheinische Friedrich-Wilhelms-Universität.',
-      de: 'Informatikstudium an der Rheinischen Friedrich-Wilhelms-Universität.',
+      en: 'In autumn 2024, I started studying computer science in Bonn. I’d already been writing software for clients for two years.',
+      de: 'Im Herbst 2024 begann mein Informatikstudium in Bonn. Da hatte ich schon zwei Jahre lang für Kunden programmiert.',
     },
     highlights: [
       { en: 'Grade 1.0 so far (except for one module)', de: 'Bisher Note 1,0 (abseits eines Moduls)' },
@@ -146,8 +146,8 @@ export const entries: Entry[] = [
     end: '2026-08',
     precision: 'year',
     highlights: [
-      { en: 'Helped with day-to-day operations and organised events', de: 'Aushilfe im Tagesgeschäft und Organisation von Events' },
-      { en: 'Organised tasks as deputy chair of the council', de: 'Organisation von Aufgaben als stellvertretender Fachschaftsratsvorsitzender' },
+      { en: 'I joined the student council, helped run it day to day and organised events.', de: 'In der Fachschaft habe ich Veranstaltungen organisiert und im Tagesgeschäft mitgeholfen.' },
+      { en: 'As deputy chair, I coordinated the team’s work.', de: 'Als stellvertretender Vorsitzender des Fachschaftsrats habe ich die Aufgaben im Team koordiniert.' },
     ],
   },
   {
@@ -185,7 +185,7 @@ export const entries: Entry[] = [
     end: '2026-03',
     precision: 'year',
     highlights: [
-      { en: 'Taught a two-week preliminary maths course for first-year students', de: 'Einen zweiwöchigen Mathematik-Vorkurs für Studienanfänger tutoriert' },
+      { en: 'This time I was teaching. I spent two weeks helping first-year students prepare for the maths in their degree.', de: 'Diesmal stand ich selbst vor dem Kurs. Zwei Wochen lang habe ich Erstsemester auf die Mathematik im Studium vorbereitet.' },
     ],
   },
   {
@@ -198,8 +198,8 @@ export const entries: Entry[] = [
     start: '2026-09',
     end: '2026-12',
     summary: {
-      en: 'A semester at the second-best university in the UK.',
-      de: 'Ein Semester an der zweitbesten Universität Großbritanniens.',
+      en: 'From the Rhine to the Scottish coast. For my semester abroad, I traded Bonn for St Andrews.',
+      de: 'Vom Rhein an die schottische Küste. Für mein Auslandssemester ging es von Bonn nach St Andrews.',
     },
     highlights: [],
   },

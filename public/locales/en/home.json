@@ -17,8 +17,6 @@
   "journey": {
     "kicker": "Journey",
     "title": "My path so far",
-    "lead": "From my first freelance projects to a semester on the Scottish coast.",
-    "today": "Today",
     "present": "today",
     "ongoing": "Ongoing",
     "groups": {
@@ -28,23 +26,17 @@
       "honours": "Certificates & awards"
     },
     "tour": {
-      "title": "Prefer the scenic route?",
-      "lead": "Walk with me from Bonn to St Andrews. Each stop tells a little more of my story.",
-      "open": "Explore my interactive CV",
-      "heading": "The scenic route",
-      "close": "Close",
-      "go": "Take the first step",
-      "startTitle": "The trail starts here.",
-      "startLead": "Scroll to walk through my CV, or pick a stop on the trail below.",
-      "packed": "In my backpack",
-      "graduated": "Graduated",
-      "badges": "Earned along the way",
-      "finishTitle": "You made it!",
-      "finishLead": "That’s where I am today. Thanks for walking with me!",
-      "contact": "Say hello",
-      "jump": "Jump to",
+      "invite": "Fancy a flight over the Rhine?",
+      "open": "Explore my CV",
+      "title": "Over the Rhine",
       "next": "Next stop",
-      "previous": "Previous stop"
+      "previous": "Previous stop",
+      "drag": "Move the balloon",
+      "hint": "Drag the balloon to explore my story",
+      "jump": "Fly to",
+      "close": "Close flight",
+      "badges": "Awards",
+      "skills": "Skills & languages"
     }
   },
   "stats": {
@@ -59,8 +51,7 @@
     "lead": "Most of my work happens in private repositories, so here are a few public ones.",
     "abi": "Full-stack application with Spring Boot and Next.js to manage my school’s graduating year.",
     "birthday": "Daily notifications about upcoming birthdays from my Google contacts, written in Go.",
-    "more": "More on GitHub",
-    "moreLead": "Smaller experiments and everything else"
+    "more": "More on GitHub"
   },
   "about": {
     "kicker": "About",

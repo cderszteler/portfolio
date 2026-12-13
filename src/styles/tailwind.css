@@ -713,284 +713,374 @@
   }
 }
 
-/* The trailhead is the first page of the walk, cropped to a panorama. */
+/* CV overview and invitation */
 @layer components {
-  .trailhead {
-    background: var(--card);
-    outline-offset: 5px;
+  #journey { scroll-margin-top: .8rem; }
+  .cv-sheet {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 1.65rem 2.5rem;
   }
-  .trailhead-art {
-    background: url('/scene/trailhead.webp') 72% 57% / cover no-repeat;
+  .cv-sheet section { border-top: 1px solid var(--line); padding-top: 1rem; }
+  .cv-sheet li { margin-top: 1rem; line-height: 1.32; }
+  .cv-honours {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+    padding: 1rem 0;
+    border-block: 1px solid var(--line);
+    font-size: .875rem;
   }
-  [data-theme=dark] .trailhead-art { background-image: url('/scene/trailhead-night.webp'); }
-  .trailhead > .trailhead-art {
-    position: absolute;
-    inset: 0;
-    mask-image: linear-gradient(100deg, transparent 2%, #0001 24%, #0004 40%, black 62%);
-    transition: scale 1.2s var(--ease-out-expo);
-    transform-origin: 70% 65%;
-  }
-  .trailhead:is(:hover,:focus-visible) > .trailhead-art { scale: 1.055; }
-  @media (width < 640px) {
-    .trailhead { padding-bottom: min(59vw, 20rem); }
-    .trailhead > .trailhead-art {
-      top: auto;
-      height: min(75vw, 25rem);
-      mask-image: linear-gradient(transparent, black 34%);
-    }
-  }
-
-  .tour { --paper: color-mix(in srgb, var(--card) 92%, transparent); }
-  .tour button, .tour summary { cursor: pointer; }
-  .tour button:disabled { opacity: .38; cursor: default; }
-  .tour-scenery, .tour-painting {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .tour-painting {
-    background-position: 69% 60%;
-    background-size: cover;
-    opacity: 0;
-    transition: opacity .85s ease-in-out;
-  }
-  .tour-painting.is-current { opacity: 1; }
-
-  /* End the walk under the same moon that sets over the hero. */
-  .tour-scenery { container-type: size; }
-  .tour-moon {
-    position: absolute;
-    width: clamp(2.75rem, 8cqh, 5.5rem);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    top: 45%;
-    left: 68%;
-    --orbit-angle: -90deg;
-    translate: calc(-50% + var(--radius-x) * sin(var(--orbit-angle)))
-               calc(-50% - 21cqh * cos(var(--orbit-angle)));
-    transition: --orbit-angle 1.35s ease-in;
-  }
-  .is-current .tour-moon {
-    --orbit-angle: 0deg;
-    transition-timing-function: ease-out;
-  }
-
-  .tour-motes i {
-    position: absolute;
-    width: 4px;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: #fff8cf;
-    box-shadow: 0 0 10px 2px #ffeb9e;
-    animation: tour-mote linear infinite;
-  }
-  .tour-snow i {
-    width: 6px;
-    background: white;
-    box-shadow: 0 0 4px #fff9;
-    animation-name: tour-snow;
-  }
-
-  .tour-petals i:nth-child(odd), .tour-leaves i:nth-child(odd) {
-    width: .65rem;
-    height: .38rem;
-    border-radius: 90% 10%;
-    background: #ffcee2;
-    box-shadow: 0 1px 3px #ad522855;
-    animation-name: tour-fall;
-  }
-  .tour-leaves i:nth-child(odd) { background: #ed8a26; }
-  .tour-leaves i:nth-child(4n+1) { background: #f6c035; }
-
-  .tour-scroll {
+  .cv-honours > div { display: flex; align-items: center; gap: .45rem; }
+  .cv-honours details[open] { width: 100%; }
+  .flight-invite {
     position: relative;
-    height: 100%;
-    overflow: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
-    outline: none;
-    scroll-padding-block: 6rem 7rem;
-    mask-image: linear-gradient(transparent 3rem, black 5.5rem, black calc(100% - 6.5rem), transparent calc(100% - 4rem));
-  }
-  .tour-scroll > li {
     display: flex;
     align-items: center;
-    min-height: 100%;
-    padding: 6rem 5vw 7rem;
+    justify-content: center;
+    gap: 1.25rem;
+    margin: 1.8rem auto 0;
+    padding: .85rem 2rem .85rem 1rem;
+    border-radius: 1.6rem;
+    background: linear-gradient(110deg,var(--sky-soft),transparent 80%);
+    cursor: pointer;
+    text-align: left;
   }
+  .flight-emblem { width: 4.4rem; flex-shrink: 0; margin-block: -1rem; rotate: -9deg; transition: transform .6s var(--ease-spring); }
+  .flight-invite:hover .flight-emblem { transform: translateY(-.5rem) rotate(12deg); }
+  .flight-invite-copy { display: grid; gap: .35rem; }
+  .flight-invite-copy .display { font-size: clamp(1.3rem,2vw,1.7rem); line-height: 1.1; text-wrap: balance; }
+  .balloon { width: 100%; overflow: visible; filter: drop-shadow(0 6px 6px #4e201430); }
+  @media (width < 860px) {
+    .cv-sheet { grid-template-columns: 1fr; gap: 1.25rem; }
+    .cv-sheet li { margin-top: .8rem; }
+    .cv-honours { justify-content: flex-start; }
+    .flight-invite { padding-inline: .5rem; gap: .75rem; }
+    .flight-emblem { width: 3.75rem; }
+  }
+}
 
-  .tour-page, .tour-header > *, .tour-nav {
-    background: var(--paper);
-    border: 1px solid var(--glass-ring);
-    box-shadow: 0 10px 44px -10px #0b13274a, inset 0 1px 0 var(--glass-edge);
-    backdrop-filter: blur(18px) saturate(125%);
-  }
-  .tour-page {
-    width: min(36rem, 46vw);
+/* The passenger can follow the route in order or take the balloon by hand. */
+@layer components {
+  .flight-window {
+    position: relative;
+    isolation: isolate;
+    width: 90vw;
+    height: 90dvh;
+    overflow: hidden;
+    background: var(--sky-soft);
+    box-shadow: 0 2rem 5rem #00112655;
     border-radius: 2rem;
-    padding: clamp(1.6rem, 3.2vw, 3rem);
-    overflow-wrap: anywhere;
+    container: window / size;
   }
-  .tour-title {
-    margin-top: .9rem;
-    font-size: clamp(3rem, 5vw, 5.5rem);
-    line-height: .99;
-    font-weight: 600;
-    text-wrap: balance;
-  }
-  .tour-header {
+  .flight { height: 100%; display: flex; align-items: center; }
+  .flight button { cursor: pointer; }
+  .flight-close {
     position: absolute;
-    inset: 1.4rem 2rem auto;
-    display: flex;
-    align-items: center;
-    pointer-events: none;
-  }
-  .tour-header > * {
-    border-radius: 2rem;
-    font-size: 1.15rem;
-    padding: .5rem 1rem;
-    min-height: 2.9rem;
-  }
-  .tour-arrow {
+    z-index: 4;
+    right: 1.25rem;
+    top: 1.25rem;
     display: grid;
     place-items: center;
-    min-width: 2.75rem;
-    height: 2.75rem;
+    width: 2.8rem;
+    aspect-ratio: 1;
+    background: var(--card);
     border-radius: 50%;
-    padding: 0;
-    pointer-events: auto;
-    transition: transform .3s var(--ease-spring);
+    box-shadow: var(--shadow-soft);
+    transition: scale .3s var(--ease-spring);
   }
-  .tour-arrow:enabled:hover { transform: scale(1.1); }
+  .flight-close:hover { scale: 1.1; }
 
-  .tour-nav {
+  .flight-sky {
     position: absolute;
-    left: 50%;
+    inset: 0;
+    isolation: isolate;
+    overflow: hidden;
+    container-type: size;
+    --night: 0;
+    --dusk: 0;
+    --flight-x: 0%;
+    --flight-y: 54%;
+    user-select: none;
+  }
+  .flight-world, .flight-day, .flight-night, .flight-light, .flight-horizon, .flight-sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .flight-world {
+    inset-inline: -10%;
+    translate: var(--pan, 0) 0;
+  }
+  .flight-day, .flight-night {
+    background: url('/scene/day.webp') center / cover no-repeat;
+  }
+  .flight-night { background-image: url('/scene/night.webp'); opacity: var(--night); }
+  .flight-horizon {
+    background: linear-gradient(#783c85, #ff9263 35%, #ffbe64 53%, #a44040 67%, #432c6b);
+    mix-blend-mode: hard-light;
+    opacity: calc(var(--dusk) * .75);
+  }
+  .flight-light { clip-path: inset(0 0 48%); }
+  .flight-sun, .flight-moon {
+    position: absolute;
+    border-radius: 50%;
+    width: clamp(2.5rem, 7cqh, 5.5rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    transition: none;
+  }
+  .flight-sun {
+    top: var(--sun-y);
+    left: var(--sun-x);
+    background: #fffee2;
+    box-shadow: 0 0 12px 3px #fffcbf, 0 0 70px 25px #ffbd60a8;
+    opacity: calc(1 - var(--night));
+  }
+  .flight-moon {
+    top: var(--moon-y);
+    left: 72%;
+    background: radial-gradient(circle at 66% 69%,#ced4e9 0 7%,transparent 9%),radial-gradient(circle at 36% 35%,#fffdf3 30%,#e4edff 65%,#abc3e1);
+    box-shadow: 0 0 15px #ebf6ff, 0 0 50px 10px #9bbeff88;
+    opacity: var(--night);
+  }
+  .flight-birds {
+    position: absolute;
+    width: clamp(4rem, 9cqw, 9rem);
+    top: 24%;
+    left: 56%;
+    opacity: calc(.84 - var(--night));
+    animation: soaring 18s ease-in-out infinite alternate;
+  }
+  .flight-sparkles i {
+    position: absolute;
+    width: .25rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff7ac;
+    box-shadow: 0 0 9px 3px #ffcb58;
+    animation: spark 5s ease-in-out infinite;
+  }
+  .flight-course { position: absolute; inset: 0 10% 0 50%; }
+  .course-line {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    filter: drop-shadow(0 1px 2px #221621c4);
+  }
+  .flight-stop, .aerostat { position: absolute; touch-action: manipulation; }
+  .flight-stop {
+    display: grid;
+    place-items: center;
+    translate: -50% -50%;
+    width: clamp(1.9rem,4.7cqw,2.8rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+  }
+  .flight-dot {
+    width: .85rem;
+    height: .85rem;
+    border-radius: 50%;
+    border: 2px solid #fffbe7;
+    background: #27543e;
+    box-shadow: 0 1px 5px #37190888;
+    transition: scale .3s var(--ease-spring);
+  }
+  .flight-stop[aria-current] .flight-dot {
+    scale: 1.25;
+    background: #ef7728;
+    box-shadow: 0 0 0 4px #fff2c077, 0 0 16px 4px #ffce65;
+  }
+  .stop-label {
+    position: absolute;
+    top: 100%;
+    z-index: 2;
+    padding: .5rem .8rem;
+    border-radius: .8rem;
+    box-shadow: var(--shadow-soft);
+    width: max-content;
+    max-width: min(11rem,21cqw);
+    background: var(--card);
+    font-weight: 600;
+    font-size: .85rem;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .flight-stop:focus-visible .stop-label { opacity: 1; }
+  @media (hover:hover) {
+    .flight-stop:hover .flight-dot { scale: 1.45; }
+    .flight-stop:hover .stop-label { opacity: 1; }
+  }
+  .flight .aerostat {
+    z-index: 1;
+    top: var(--flight-y);
+    left: var(--flight-x);
+    translate: -50% calc(-100% - 1rem);
+    width: min(15.2cqw,20cqh);
+    touch-action: none;
+    cursor: grab;
+    -webkit-tap-highlight-color: transparent;
+    filter: drop-shadow(0 0 calc(18px * var(--night)) #ff8e3844);
+  }
+  .aerostat .balloon {
+    transform-origin: 50% 60%;
+    animation: balloon-drift 5.5s ease-in-out infinite alternate;
+  }
+  .aerostat:active { cursor: grabbing; }
+  .aerostat:active .balloon { animation-play-state: paused; }
+  .balloon-basket { transform-origin: 100px 205px; animation: basket-swing 4s infinite alternate ease-in-out; }
+  .burner { animation: burn 4s linear infinite; }
+  .aerostat:active .burner, .aerostat:hover .burner { animation: none; }
+  .flight-caption {
+    position: absolute;
+    bottom: 5%;
+    left: 70%;
     translate: -50% 0;
-    bottom: max(1.6rem, env(safe-area-inset-bottom));
-    width: min(44rem, 94%);
-    border-radius: 3rem;
-    padding: .45rem;
-    display: flex;
-    align-items: center;
-    gap: 2rem;
+    display: grid;
+    width: max-content;
+    max-width: 48%;
+    text-align: center;
+    line-height: 1.2;
+    color: #fffbee;
+    text-shadow: 0 1px 3px #080c0c, 0 2px 12px #111e15;
+    font-family: var(--font-hand);
+    font-size: clamp(1.75rem, 3.2cqw, 3.25rem);
   }
-  .tour-route {
-    position: relative;
-    flex: 1;
-    height: 3px;
-    background: radial-gradient(circle, var(--ink) 1px, transparent 1.5px) 0 0 / 7px 3px;
-  }
-  .tour-route::before {
+  .flight-caption small { font: 500 .95rem/1.5 var(--font-sans); }
+  .flight-sky::after {
     content: '';
     position: absolute;
-    inset: 0 auto 0 0;
-    width: var(--walked, 0%);
-    background: var(--leaf);
-  }
-  .tour-stop {
-    position: absolute;
-    top: 50%;
-    translate: -50% -50%;
-    display: grid;
-    place-items: center;
-    width: 2.55rem;
-    height: 2.55rem;
-    border-radius: 50%;
-    background: var(--card);
-    transition: scale .4s var(--ease-spring), box-shadow .4s ease;
-  }
-  .tour-stop[aria-current], .tour-stop:hover {
-    box-shadow: 0 0 0 2px var(--leaf), 0 4px 10px #0002;
-    scale: 1.1;
-  }
-  .tour-tip {
-    position: absolute;
-    bottom: calc(100% + 1.25rem);
-    width: max-content;
-    max-width: 13rem;
-    background: var(--card);
-    padding: .55rem 1rem;
-    border-radius: 1rem;
-    font-size: .85rem;
-    font-weight: 600;
+    inset: 63% 0 0;
+    background: linear-gradient(transparent,#102c246b 80%,#091c1770);
     pointer-events: none;
-    opacity: 0;
-    transition: opacity .25s;
+    z-index: -1;
   }
-  .tour-stop:focus-visible .tour-tip { opacity: 1; }
-  @media (hover: hover) {
-    .tour-stop:not([aria-current]):hover .tour-tip { opacity: 1; }
-  }
+  .flight-world { z-index: -2; }
 
-  @media (width < 900px) {
-    .tour-page { width: min(29rem, 58vw); }
-    .tour-stop { width: 2rem; height: 2rem; }
-    .tour-stop:nth-child(-n+3) .tour-tip { left: 0; }
-    .tour-stop:nth-last-child(-n+3) .tour-tip { right: 0; }
+  .journal {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin-left: 4%;
+    width: min(37%,32rem);
+    align-self: end;
+    max-height: 88%;
+    margin-bottom: 6cqh;
+    background: linear-gradient(120deg, var(--card) 74%,var(--bg-2));
+    color: var(--ink);
+    padding: clamp(1.25rem,2.55cqw,2.6rem);
+    border-radius: .45rem .85rem .85rem .45rem;
+    box-shadow: 0 2px 0 var(--line), 3px 5px var(--bg-2), 4px 6px var(--line), 7px 9px var(--card), 0 1.35rem 3.2rem #09150e45;
+    overflow-wrap: anywhere;
   }
-  @media (width < 700px), (aspect-ratio < 4/5) {
-    .tour-scenery { bottom: 49%; mask-image: linear-gradient(black 82%, transparent); }
-    .tour-header { inset: .8rem .75rem auto; }
-    .tour-header > * { font-size: 1rem; padding: .45rem .75rem; min-height: 2.6rem; }
-    .tour-header .tour-arrow { padding: 0; }
-    .tour-scroll {
-      --nav-space: calc(3.4rem + max(.85rem, env(safe-area-inset-bottom)));
-      mask-image: linear-gradient(transparent 3.6rem, black 5rem, black calc(100% - var(--nav-space) - 1.4rem), transparent calc(100% - var(--nav-space)));
-    }
-    .tour-scroll > li {
-      align-items: flex-start;
-      justify-content: center;
-      padding: 42dvh .75rem calc(var(--nav-space) + 2rem);
-    }
-    .tour-page { width: min(100%, 32rem); padding: 1.5rem; border-radius: 1.5rem; }
-    .tour-title { font-size: clamp(2.2rem, 8vw, 3rem); }
-    .tour-nav { gap: 1.1rem; padding: .22rem; bottom: max(.85rem, env(safe-area-inset-bottom)); }
-    .tour-stop { width: 10%; height: 2rem; background: transparent; }
-    .tour-stop svg { width: 90%; max-width: 1.4rem; background: var(--card); border-radius: 100%; }
-    .tour-stop[aria-current], .tour-stop:hover { scale: 1.2; box-shadow: none; }
-    .tour-stop[aria-current]::after {
-      content: '';
-      position: absolute;
-      inset: auto 20% 0;
-      height: 3px;
-      background: var(--leaf);
-      border-radius: 4px;
-    }
-    .tour-tip { max-width: 8rem; }
+  .journal-text {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-block: 1.15rem;
+    line-height: 1.5;
+    font-size: clamp(.92rem,1.18cqw,1.05rem);
   }
-  @media (width < 370px) {
-    .tour-header > * { font-size: .875rem; padding-inline: .55rem; }
-    .tour-page { padding: 1.2rem; }
-    .tour-nav { width: 97%; gap: .8rem; }
+  .journal-text:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+  .journal-text article { animation: page-in .4s var(--ease-out-expo); }
+  .journal-text h3 { font-size: clamp(1.75rem,3.1cqw,3.4rem); }
+  .journal-text .kicker { font-size: .71rem; letter-spacing: .09em; }
+  .journal-controls { display: flex; gap: .65rem; align-items: center; border-top: 1px dashed var(--line); padding-top: 1rem; }
+  .journal-controls > * {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 2rem;
+    height: 2.85rem;
+    gap: .65rem;
+    border: 1px solid var(--line);
+    transition: scale .3s var(--ease-spring);
   }
-  @media (prefers-reduced-motion: reduce) {
-    .tour-motes { display: none; }
-    .tour *, .tour *::before, .trailhead * { transition: none !important; animation: none !important; }
-  }
-}
+  .journal-controls button:first-child { width: 2.85rem; }
+  .journal-controls button:disabled { opacity: .3; cursor: default; }
+  .journal-controls .next-leg { background: var(--btn); color: var(--btn-ink); font-size: .94rem; font-weight: 600; padding: 0 1.5rem; }
+  .journal-controls > :not(:disabled):hover { scale: 1.04; }
 
-@keyframes tour-mote {
-  0%, 100% { opacity: 0; }
-  45% { opacity: .9; }
-  to { translate: -3rem -5rem; }
+  @container window (width < 990px) {
+    .journal { width: 41%; margin-left: 3%; }
+    .flight-course { left: 53%; right: 9%; }
+  }
+  @container window ((width < 740px) and (height > 480px)) or (aspect-ratio < 1/1) {
+    .flight { flex-direction: column; }
+    .flight-sky { position: relative; width: 100%; height: 44%; flex-shrink: 0; }
+    .flight-close { width: 2.4rem; top: .6rem; right: .6rem; }
+    .flight-course { inset: 0 11%; }
+    .stop-label { display: none; }
+    .flight-moon { left: 57%; }
+    .flight-sun, .flight-moon { width: clamp(1.65rem, 10cqw, 3rem); }
+    .flight-caption { bottom: 4%; left: 50%; max-width: 98%; font-size: 1.55rem; }
+    .flight-caption small { font-size: .75rem; }
+    .flight .aerostat { width: min(19cqw, 20cqh); }
+    .journal { align-self: stretch; flex: 1; min-height: 0; width: 100%; margin: 0; padding: .65rem 1.25rem 1rem; box-shadow: none; border-radius: 0; }
+    .journal-text { padding: .65rem 0; }
+    .journal-text h3 { font-size: 1.65rem; }
+    .journal > div:first-child { padding-bottom: .35rem; }
+    .journal-controls { padding-top: .65rem; }
+    .journal-controls .next-leg { font-size: .85rem; padding: 0 1rem; }
+  }
+  @container window (width < 360px) {
+    .journal-controls .next-leg { font-size: .8rem; padding: 0 .65rem; gap: .3rem; }
+    .journal { padding-inline: .9rem; }
+  }
+  @container window (height < 480px) {
+    .journal { padding: .75rem; }
+    .journal > div:first-child { display: none; }
+    .journal-text { padding-top: 0; }
+    .journal-controls { padding-top: .4rem; }
+    .journal-controls .next-leg { font-size: .82rem; padding: 0 .75rem; }
+    .flight-caption { bottom: 3%; font-size: 1.5rem; }
+    .flight-caption small { font-size: .75rem; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .balloon, .balloon *, .flight *, .flight *::after { animation: none !important; }
+    .flight-sparkles { display: none; }
+  }
 }
-@keyframes tour-fall {
-  from { opacity: 0; transform: translate(5vw, -24cqh) rotate(-45deg); }
-  20%, 75% { opacity: .95; }
-  45% { transform: translate(-5vw, 5cqh) rotate(160deg); }
-  to { opacity: 0; transform: translate(-2vw, 52cqh) rotate(390deg); }
+@keyframes soaring {
+  from { transform: translate(-85%, -24%) rotate(5deg); }
+  to { transform: translate(165%, 16%) rotate(-10deg); }
 }
-@keyframes tour-snow {
-  0% { opacity: 0; translate: 2rem -20vh; }
-  25%, 70% { opacity: .9; }
-  100% { opacity: 0; translate: -2rem 35vh; }
+@keyframes spark {
+  0%,100% { opacity: 0; transform: translateY(0); }
+  50% { opacity: .95; }
+  95% { opacity: 0; transform: translate(1rem,-3rem); }
+}
+@keyframes balloon-drift {
+  from { transform: rotate(-3deg) translateY(2%); }
+  to { transform: rotate(3deg) translateY(-3%); }
+}
+@keyframes basket-swing {
+  from { rotate: 4deg; }
+  to { rotate: -4deg; }
+}
+@keyframes burn {
+  0%,70%,100% { opacity: .1; }
+  76%,92% { opacity: .95; }
+}
+@keyframes page-in {
+  from { opacity: .1; translate: 0 8px; }
 }
 
 @layer components {
   .riverside {
-    background: linear-gradient(transparent, color-mix(in srgb, var(--sky-soft) 68%, var(--bg)) 55%, transparent 95%);
+    --river-sky: #a8d6fc;
+    background: linear-gradient(transparent, var(--river-sky) 48%, transparent 95%);
+  }
+  [data-theme=dark] .riverside { --river-sky: #142d60; }
+  .riverside .glass {
+    --g-a: .55;
+    --g-blur: 14px;
   }
   .river-art {
     pointer-events: none;
@@ -1003,9 +1093,24 @@
   .riverside .river-art {
     position: relative;
     z-index: -1;
-    height: clamp(18rem, 40vw, 48rem);
-    margin-top: -1.5rem;
-    mask-image: linear-gradient(transparent, black 40%, black 86%, transparent);
+    height: clamp(20rem, 42vw, 55rem);
+    margin-top: clamp(-11rem, -11vw, -4.5rem);
+    mask-image: linear-gradient(transparent, black 24%, black 86%, transparent);
+  }
+  [data-theme=dark] .riverside .river-art {
+    margin-top: clamp(-4rem, -3.2vw, -1rem);
+    mask-image: linear-gradient(transparent, black 16%, black 86%, transparent);
+  }
+  [data-theme=dark] .riverside {
+    background:
+      radial-gradient(ellipse at 50% 62%, #132d68, transparent 62%),
+      linear-gradient(transparent, #0e2350 52%, transparent 95%);
+  }
+  @media (width < 768px) {
+    .riverside .river-art {
+      height: clamp(16rem, 80vw, 20rem);
+      background-position: calc(73.5% + 16vw) bottom;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .riverside .river-art::before,

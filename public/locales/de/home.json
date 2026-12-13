@@ -17,8 +17,6 @@
   "journey": {
     "kicker": "Werdegang",
     "title": "Mein bisheriger Weg",
-    "lead": "Von meinen ersten Aufträgen als Freelancer bis zum Auslandssemester in Schottland.",
-    "today": "Heute",
     "present": "heute",
     "ongoing": "Laufend",
     "groups": {
@@ -28,23 +26,17 @@
       "honours": "Zertifikate & Auszeichnungen"
     },
     "tour": {
-      "title": "Lieber den Wanderweg?",
-      "lead": "Begleite mich von Bonn bis nach St Andrews. An jeder Station erzähle ich dir ein Stück meines Werdegangs.",
-      "open": "Wanderung starten",
-      "heading": "Der Wanderweg",
-      "close": "Schließen",
-      "go": "Zur ersten Station",
-      "startTitle": "Auf geht’s!",
-      "startLead": "Scrolle durch meinen Lebenslauf oder wähle eine Station auf dem Weg.",
-      "packed": "In meinem Rucksack",
-      "graduated": "Abgeschlossen",
-      "badges": "Unterwegs verdient",
-      "finishTitle": "Geschafft!",
-      "finishLead": "Hier stehe ich heute. Danke, dass du mitgelaufen bist!",
-      "contact": "Sag Hallo",
-      "jump": "Springe zu",
-      "next": "Nächste Station",
-      "previous": "Vorige Station"
+      "invite": "Lust auf eine Ballonfahrt über den Rhein?",
+      "open": "Lebenslauf erkunden",
+      "title": "Über dem Rhein",
+      "next": "Weiter",
+      "previous": "Zurück",
+      "drag": "Ballon bewegen",
+      "hint": "Zieh den Ballon zur nächsten Station",
+      "jump": "Fliege zu",
+      "close": "Fahrt beenden",
+      "badges": "Auszeichnungen",
+      "skills": "Kenntnisse & Sprachen"
     }
   },
   "stats": {
@@ -59,8 +51,7 @@
     "lead": "Der Großteil meiner Arbeit liegt in privaten Repositories, daher hier ein paar öffentliche.",
     "abi": "Fullstack-Anwendung mit Spring Boot und Next.js zur Verwaltung meines Abschlussjahrgangs.",
     "birthday": "Tägliche Benachrichtigungen über anstehende Geburtstage aus meinen Google-Kontakten, geschrieben in Go.",
-    "more": "Mehr auf GitHub",
-    "moreLead": "Kleinere Experimente und alles andere"
+    "more": "Mehr auf GitHub"
   },
   "about": {
     "kicker": "Über mich",

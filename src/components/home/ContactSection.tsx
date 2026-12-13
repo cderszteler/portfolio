@@ -10,7 +10,7 @@ const email = 'contact@derszteler.de'
 
 export function ContactSection({ t, locale }: { t: Translation, locale: string }) {
   return (
-    <section id="contact" className="riverside relative isolate mt-24 pt-3 sm:mt-32 sm:pt-6">
+    <section id="contact" className="riverside relative isolate mt-12 pt-14 sm:mt-16 sm:pt-20">
       <Container>
         <div className="relative text-center">
           <p className="kicker"><span className="h-2 w-2 rounded-full bg-sun"/>{t('contact.kicker')}</p>
@@ -31,13 +31,13 @@ export function ContactSection({ t, locale }: { t: Translation, locale: string }
               {t('contact.form')}
             </Button>
             <div className="flex flex-col items-center gap-3 sm:flex-row">
-              <span className="px-1 text-sm text-ink/55">{t('contact.elsewhere')}</span>
+              <span className="px-1 text-sm font-medium text-ink/80">{t('contact.elsewhere')}</span>
               <div className="flex gap-3">
-                <Button variant="soft" size="lg" className="max-sm:px-5" href="https://linkedin.com/in/cderszteler" external aria-label="LinkedIn">
+                <Button variant="glass" size="lg" className="max-sm:px-5" href="https://linkedin.com/in/cderszteler" external aria-label="LinkedIn">
                   <LinkedInIcon className="h-5 w-5 fill-current"/>
                   LinkedIn
                 </Button>
-                <Button variant="soft" size="lg" className="max-sm:px-5" href="https://github.com/cderszteler" external aria-label="GitHub">
+                <Button variant="glass" size="lg" className="max-sm:px-5" href="https://github.com/cderszteler" external aria-label="GitHub">
                   <GitHubIcon className="h-5 w-5"/>
                   GitHub
                 </Button>
