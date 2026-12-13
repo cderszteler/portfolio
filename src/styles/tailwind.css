@@ -226,20 +226,57 @@
     mask-image: linear-gradient(black calc(100% - 8rem), transparent),
       radial-gradient(ellipse 68% 10rem at 55% 100%, transparent, black);
     mask-composite: intersect;
+    --depth: 0;
     --dusk: 1.8s ease-in-out;
     --disk: clamp(3.25rem, 5.5vw, 6rem);
   }
 
   .scene-landscape, .scene-day, .scene-night, .scene-sky, .scene-toggle,
-  .scene-copy, .scene-drifters {
+  .scene-valley, .scene-foreground, .scene-copy, .scene-drifters {
     position: absolute;
     inset: 0;
     pointer-events: none;
   }
 
   .scene-landscape {
+    --day: url('/scene/day.webp');
+    --night: url('/scene/night.webp');
+    --meadow: url('/scene/meadow.svg');
+    --art-width: max(100%, 120cqh);
+    --art-height: 86%;
     inset: -5px -7px;
     transform: translate(calc(var(--mx, 0) * -5px), calc(var(--my, 0) * -3px));
+  }
+
+  /* The valley recedes while the near bank and its sign move as a single plane. */
+  .scene-valley, .scene-sky {
+    transform-origin: 50% 69%;
+    transform: translateY(calc(var(--depth) * 6%)) scale(calc(1 + var(--depth) * .12));
+  }
+  .scene-foreground {
+    transform-origin: 50% 90%;
+    transform: scale(calc(1 + var(--depth) * .3));
+  }
+  .scene-meadow {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    translate: -50% 0;
+    width: var(--art-width);
+    height: var(--art-height);
+    mask: var(--meadow) center / 100% 100% no-repeat;
+  }
+  .scene-meadow::before, .scene-meadow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--day) center / 100% 100% no-repeat;
+    transition: filter var(--dusk);
+  }
+  .scene-meadow::after {
+    background-image: var(--night);
+    opacity: 0;
+    transition: opacity var(--dusk);
   }
 
   /* Fade the top edge of each painting into a little more sky above it. */
@@ -254,8 +291,8 @@
     content: '';
     position: absolute;
     inset: auto 0 0;
-    height: 86%;
-    background: center bottom / max(100%, 120cqh) 100% no-repeat;
+    height: var(--art-height);
+    background: center bottom / var(--art-width) 100% no-repeat;
     mask-image: linear-gradient(transparent, black 16%);
   }
 
@@ -268,8 +305,8 @@
     mask-image: linear-gradient(black, transparent 84%);
   }
 
-  .scene-day::before { background-image: url('/scene/day.webp'); }
-  .scene-night::before { background-image: url('/scene/night.webp'); }
+  .scene-day::before { background-image: var(--day); }
+  .scene-night::before { background-image: var(--night); }
   .scene-day::after {
     content: '';
     position: absolute;
@@ -278,14 +315,17 @@
   }
 
   /* Warm the last sunlight before the night painting covers it. */
-  [data-theme=dark] .scene-day { filter: sepia(.75) saturate(1.7) hue-rotate(-27deg); }
-  [data-theme=dark] .scene-night { opacity: 1; }
+  [data-theme=dark] .scene-day, [data-theme=dark] .scene-meadow::before { filter: sepia(.75) saturate(1.7) hue-rotate(-27deg); }
+  [data-theme=dark] .scene-night, [data-theme=dark] .scene-meadow::after { opacity: 1; }
 
   /* Clip the orbit at the ridgeline. Both halves share a single apex. */
   .scene-sky {
     clip-path: polygon(0 0, 100% 0, 100% 48%, 92% 53%, 84% 59%, 76% 57%, 71% 60%, 66% 57%, 57% 60%, 0 60%);
   }
 
+  .scene-toggle {
+    translate: calc(var(--depth) * -9%) calc(var(--depth) * 24%);
+  }
   .scene-orb {
     position: absolute;
     width: var(--disk);
@@ -446,11 +486,16 @@
     width: clamp(5rem, 8vw, 10rem);
     left: 17%;
     top: 38%;
+    translate: calc(var(--depth) * var(--depth) * 58vw) calc(var(--depth) * 53cqh);
+    scale: calc(1 - var(--depth) * .68);
     animation: scene-glide 11s ease-in-out infinite alternate;
     transition: opacity var(--dusk);
   }
   [data-theme=dark] .scene-swallows { opacity: 0; }
-  .scene-drifters { transform: translateX(calc(var(--mx, 0) * -16px)); }
+  .scene-drifters {
+    transform: translateX(calc(var(--mx, 0) * -16px)) scale(calc(1 + var(--depth) * .45));
+    transform-origin: 50% 94%;
+  }
   .scene-drifters i { position: absolute; }
   .scene-petal {
     width: .55rem;
@@ -487,16 +532,12 @@
     100% { transform: translate(-24px, -33px); opacity: .12; }
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: scroll()) {
-      .hero-intro {
-        animation: scene-copy linear both;
-        animation-timeline: scroll(root);
-        animation-range: 0 55svh;
-      }
-    }
+  .scene-copy {
+    translate: 0 calc(var(--depth) * 20%);
+    opacity: calc(1.1 - var(--depth) * 2.75);
   }
-  @keyframes scene-copy { to { translate: 0 13svh; opacity: 0; } }
+
+  .scene-past-intro .hero-actions { visibility: hidden; }
 
   @container (width < 1100px) {
     .scene-swallows { left: 4%; top: 35%; }
@@ -510,14 +551,15 @@
   }
 
   @container (aspect-ratio < 0.92) {
-    .scene-day::before, .scene-night::before {
-      height: 122%;
-      background-size: max(100%, 61cqh) 100%;
-      mask-image: none;
+    .scene-landscape {
+      --art-width: max(100%, 61cqh);
+      --art-height: 122%;
+      --day: url('/scene/day-portrait.webp');
+      --night: url('/scene/night-portrait.webp');
+      --meadow: url('/scene/meadow-portrait.svg');
     }
-    .scene-day::before { background-image: url('/scene/day-portrait.webp'); }
+    .scene-day::before, .scene-night::before { mask-image: none; }
     .scene-night::after { content: none; }
-    .scene-night::before { background-image: url('/scene/night-portrait.webp'); }
     .scene-sky { clip-path: inset(0 0 34%); }
     .scene-orb {
       --radius-x: 16cqw;
@@ -525,7 +567,11 @@
       left: 81%;
       top: 71%;
     }
-    .scene-swallows { top: 14%; left: 11%; }
+    .scene-swallows {
+      top: 14%;
+      left: 11%;
+      translate: calc(var(--depth) * 60vw) calc(var(--depth) * -14cqh);
+    }
     .hero-intro { inset-block-start: 19%; height: 45%; }
     .hero-intro h1, .hero-intro:lang(de) h1 {
       font-size: min(14vw, 9cqh);
@@ -768,8 +814,8 @@
   .flight-window {
     position: relative;
     isolation: isolate;
-    width: 90vw;
-    height: 90dvh;
+    width: 95%;
+    height: 95dvh;
     overflow: hidden;
     background: var(--sky-soft);
     box-shadow: 0 2rem 5rem #00112655;
@@ -795,6 +841,7 @@
   .flight-close:hover { scale: 1.1; }
 
   .flight-sky {
+    touch-action: pan-x pinch-zoom;
     position: absolute;
     inset: 0;
     isolation: isolate;
@@ -1074,10 +1121,34 @@
 
 @layer components {
   .riverside {
-    --river-sky: #a8d6fc;
-    background: linear-gradient(transparent, var(--river-sky) 48%, transparent 95%);
+    --bank-height: clamp(20rem, 42vw, 55rem);
+    --sky-overlap: clamp(4.5rem, 11vw, 11rem);
+    --sky-paint: url('/scene/day.webp');
+    --sky-hue: #89c2fa;
+    --haze: #fff3dc88;
+    scroll-margin-top: 0;
+    background: linear-gradient(transparent, var(--sky-hue) 45%, transparent 95%);
   }
-  [data-theme=dark] .riverside { --river-sky: #142d60; }
+  /* Continue the sky behind the invitation. The two paintings overlap above
+     the horizon, independently of how many lines the contact copy takes. */
+  .riverside::before {
+    content: '';
+    position: absolute;
+    z-index: -2;
+    pointer-events: none;
+    inset: -5rem 0 calc(var(--bank-height) * .72) 0;
+    background:
+      radial-gradient(ellipse at 50% 25%, var(--haze), transparent 72%),
+      var(--sky-paint) left top / 120% 205% no-repeat;
+    transform: scaleX(-1);
+    mask-image: linear-gradient(transparent 8%, #000c 48%, transparent 70%);
+  }
+  [data-theme=dark] .riverside {
+    --sky-paint: url('/scene/night.webp');
+    --sky-hue: #0a2052;
+    --haze: #12234a99;
+    --sky-overlap: clamp(1rem, 3.2vw, 4rem);
+  }
   .riverside .glass {
     --g-a: .55;
     --g-blur: 14px;
@@ -1093,22 +1164,24 @@
   .riverside .river-art {
     position: relative;
     z-index: -1;
-    height: clamp(20rem, 42vw, 55rem);
-    margin-top: clamp(-11rem, -11vw, -4.5rem);
+    height: var(--bank-height);
+    margin-top: calc(-1 * var(--sky-overlap));
     mask-image: linear-gradient(transparent, black 24%, black 86%, transparent);
   }
   [data-theme=dark] .riverside .river-art {
-    margin-top: clamp(-4rem, -3.2vw, -1rem);
     mask-image: linear-gradient(transparent, black 16%, black 86%, transparent);
   }
-  [data-theme=dark] .riverside {
-    background:
-      radial-gradient(ellipse at 50% 62%, #132d68, transparent 62%),
-      linear-gradient(transparent, #0e2350 52%, transparent 95%);
-  }
   @media (width < 768px) {
+    .riverside { --bank-height: clamp(16rem, 80vw, 20rem); }
+    .riverside::before {
+      transform: none;
+      background-size: auto, auto 320%;
+      background-position: center, 12% 54%;
+      mask-image: linear-gradient(transparent, black 54%, transparent);
+      --sky-paint: url('/scene/day-portrait.webp');
+    }
+    [data-theme=dark] .riverside::before { --sky-paint: url('/scene/night-portrait.webp'); }
     .riverside .river-art {
-      height: clamp(16rem, 80vw, 20rem);
       background-position: calc(73.5% + 16vw) bottom;
     }
   }

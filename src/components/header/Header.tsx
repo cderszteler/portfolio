@@ -20,7 +20,7 @@ export function Header() {
   }, [])
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+    <header className="pointer-events-none sticky top-0 z-50 h-0">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-3 sm:px-6 sm:pt-5 lg:px-8">
         <a
           href={`/${i18n.language}#top`}

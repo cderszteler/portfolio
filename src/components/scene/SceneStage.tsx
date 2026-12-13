@@ -5,7 +5,7 @@ import {useTheme} from '@teispace/next-themes'
 
 /**
  * Hosts the landscape: eases the pointer position into `--mx`/`--my` for
- * parallax, pauses the scene's animations while it is off screen, and lets
+ * parallax, tracks the visible scroll distance in `--depth`, and lets
  * a click on the sun or moon switch between day and night.
  */
 export function SceneStage({ children, signpost, toDay, toNight }: {
@@ -21,12 +21,26 @@ export function SceneStage({ children, signpost, toDay, toNight }: {
     const stage = ref.current
     if (!stage) return
 
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateDepth = () => {
+      const { top, height } = stage.getBoundingClientRect()
+      const depth = reduced.matches ? 0 : Math.max(0, Math.min(1, -top / height))
+      stage.style.setProperty('--depth', depth.toFixed(4))
+      stage.classList.toggle('scene-past-intro', depth >= .4)
+    }
     const visibility = new IntersectionObserver(([entry]) => {
       stage.classList.toggle('scene-paused', !entry.isIntersecting)
+      if (entry.isIntersecting) {
+        updateDepth()
+        window.addEventListener('scroll', updateDepth, { passive: true })
+      } else {
+        window.removeEventListener('scroll', updateDepth)
+      }
     })
     visibility.observe(stage)
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    reduced.addEventListener('change', updateDepth)
+    window.addEventListener('resize', updateDepth)
     let target = [0, 0]
     let current = [0, 0]
     let frame = 0
@@ -53,6 +67,9 @@ export function SceneStage({ children, signpost, toDay, toNight }: {
     window.addEventListener('pointermove', onMove, { passive: true })
     return () => {
       visibility.disconnect()
+      reduced.removeEventListener('change', updateDepth)
+      window.removeEventListener('resize', updateDepth)
+      window.removeEventListener('scroll', updateDepth)
       window.removeEventListener('pointermove', onMove)
       cancelAnimationFrame(frame)
     }
@@ -61,8 +78,10 @@ export function SceneStage({ children, signpost, toDay, toNight }: {
   return (
     <div ref={ref} className="scene">
       <div className="scene-landscape">
-        <div className="scene-day" aria-hidden="true"/>
-        <div className="scene-night" aria-hidden="true"/>
+        <div className="scene-valley" aria-hidden="true">
+          <div className="scene-day"/>
+          <div className="scene-night"/>
+        </div>
         <div className="scene-sky">
           <button
             type="button"
@@ -75,7 +94,10 @@ export function SceneStage({ children, signpost, toDay, toNight }: {
             <span aria-hidden="true" className="scene-orb scene-moon"/>
           </button>
         </div>
-        {signpost}
+        <div className="scene-foreground">
+          <div className="scene-meadow" aria-hidden="true"/>
+          {signpost}
+        </div>
       </div>
       {children}
     </div>

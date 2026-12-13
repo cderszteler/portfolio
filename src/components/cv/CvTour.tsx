@@ -32,6 +32,8 @@ const visits = entries.map(entry => ({
   entry, date: entry.id === 'abitur' ? entry.end ?? entry.start : entry.start,
 })).sort((a, b) => a.date.localeCompare(b.date))
 
+const last = visits.length - 1
+
 type Visit = typeof visits[number]
 type Props = { locale: string, labels: TourLabels }
 
@@ -63,22 +65,89 @@ export function CvTour({ locale, labels }: Props) {
 function Journey({ locale, labels, close }: Props & { close: () => void }) {
   const [index, setIndex] = useState(0)
   const journal = useRef<HTMLDivElement>(null)
+  const flight = useRef<HTMLDivElement>(null)
+  const swipe = useRef<{ x: number, y: number, canReadUp: boolean, canReadDown: boolean } | null>(null)
   const stops = visits.map(({ entry, date }) => ({
     name: loc(entry.short, locale), year: date.slice(0, 4),
   }))
-  const last = visits.length - 1
   useEffect(() => {
     if (journal.current) journal.current.scrollTop = 0
   }, [index])
 
+  function step(direction: number) {
+    setIndex(current => Math.max(0, Math.min(last, current + Math.sign(direction))))
+  }
+
+  function canRead(target: EventTarget | null, direction: number) {
+    const text = journal.current
+    if (!text || !(target instanceof Node) || !text.contains(target)) return false
+    return direction < 0 ? text.scrollTop > 0 : text.scrollTop + text.clientHeight < text.scrollHeight - 1
+  }
+
+  useEffect(() => {
+    const panel = flight.current!
+    let time = 0
+    let distance = 0
+    let landed = false
+    let reading = false
+
+    function onWheel(event: WheelEvent) {
+      if (event.ctrlKey || event.metaKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return
+      const pixels = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1)
+      // Keep the inertial tail of each gesture with the chapter where it began.
+      if (event.timeStamp - time > 300 || distance * pixels <= 0) {
+        distance = 0
+        landed = false
+        reading = canRead(event.target, pixels)
+      }
+      time = event.timeStamp
+      distance += pixels
+      if (reading) return
+      event.preventDefault()
+      if (!landed && Math.abs(distance) >= 40) {
+        landed = true
+        step(pixels)
+      }
+    }
+
+    // Check the journal boundary before the browser performs its native scroll.
+    panel.addEventListener('wheel', onWheel, { passive: false })
+    return () => panel.removeEventListener('wheel', onWheel)
+  }, [])
+
+  function onTouchStart(event: React.TouchEvent) {
+    swipe.current = null
+    if (event.touches.length !== 1 || (event.target as Element).closest('.aerostat')) return
+    const { clientX: x, clientY: y } = event.touches[0]
+    swipe.current = { x, y, canReadUp: canRead(event.target, -1), canReadDown: canRead(event.target, 1) }
+  }
+
+  function onTouchEnd(event: React.TouchEvent) {
+    const start = swipe.current
+    swipe.current = null
+    if (!start) return
+    const { clientX, clientY } = event.changedTouches[0]
+    const dy = start.y - clientY
+    if (Math.abs(dy) < 45 || Math.abs(dy) <= Math.abs(start.x - clientX)) return
+    if (dy > 0 ? start.canReadDown : start.canReadUp) return
+    step(dy)
+  }
+
+  function onKeyDown(event: React.KeyboardEvent) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+    const forward = ['ArrowRight', 'ArrowDown', 'PageDown'].includes(event.key)
+    if (!forward && !['ArrowLeft', 'ArrowUp', 'PageUp'].includes(event.key)) return
+    const direction = forward ? 1 : -1
+    if (!['ArrowLeft', 'ArrowRight'].includes(event.key) && canRead(event.target, direction)) return
+    event.preventDefault()
+    step(direction)
+  }
+
   return (
-    <div className="flight" onKeyDown={event => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return
-      if (event.key === 'ArrowRight') setIndex(Math.min(index + 1, last))
-      if (event.key === 'ArrowLeft') setIndex(Math.max(index - 1, 0))
-    }}>
+    <div className="flight" ref={flight} onKeyDown={onKeyDown}
+      onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} onTouchCancel={() => { swipe.current = null }}>
       <DialogTitle className="sr-only">{labels.title}</DialogTitle>
-      <button className="flight-close" type="button" onClick={close} aria-label={labels.close}>
+      <button data-autofocus className="flight-close" type="button" onClick={close} aria-label={labels.close}>
         <XMarkIcon className="size-6" />
       </button>
       <Flight stops={stops} index={index} select={setIndex} labels={labels} />

@@ -10,7 +10,7 @@ const email = 'contact@derszteler.de'
 
 export function ContactSection({ t, locale }: { t: Translation, locale: string }) {
   return (
-    <section id="contact" className="riverside relative isolate mt-12 pt-14 sm:mt-16 sm:pt-20">
+    <section id="contact" className="riverside relative isolate mt-12 pt-24 sm:mt-16 sm:pt-32">
       <Container>
         <div className="relative text-center">
           <p className="kicker"><span className="h-2 w-2 rounded-full bg-sun"/>{t('contact.kicker')}</p>
