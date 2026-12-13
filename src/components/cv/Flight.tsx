@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { useTheme } from '@teispace/next-themes'
+import { Swallows } from '@/components/scene/Swallows'
 import { Balloon } from './Balloon'
 import type { TourLabels } from './CvTour'
 
@@ -86,12 +87,7 @@ export function Flight({ stops, index, select, labels }: Props) {
           <div className="flight-sun" />
           <div className="flight-moon" />
         </div>
-        <svg viewBox="0 0 120 65" className="flight-birds" fill="#374661">
-          {[0, 1, 2].map(i => (
-            <path key={i} transform={`translate(${i * 34 + 7} ${[6, 30, 15][i]}) rotate(-9) scale(${1 - i * .18})`}
-              d="M0 7Q10 2 18 10Q23 1 37 3 26 5 18 15 11 8 0 7Z" />
-          ))}
-        </svg>
+        <Swallows className="flight-birds"/>
         <div className="flight-sparkles">
           {Array.from({ length: 32 }, (_, i) => <i key={i} style={{
             top: (66 + i * 23 % 34) + '%', left: (i * 47 % 100) + '%', animationDelay: -i * .73 + 's',

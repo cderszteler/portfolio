@@ -1,5 +1,6 @@
 import React from "react";
 import {Scene} from "@/components/scene/Scene";
+import {Butterfly} from "@/components/scene/Butterfly";
 import {Button} from "@/components/Button";
 import {currently, loc} from "@/data/cv";
 import {Translation} from "@/app/i18n";
@@ -43,6 +44,7 @@ export function Hero({ t, locale }: { t: Translation, locale: string }) {
           </div>
         </div>
       </Scene>
+      <Butterfly/>
     </section>
   )
 }

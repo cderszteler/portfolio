@@ -15,6 +15,7 @@
     "toDay": "Zum Tag wechseln"
   },
   "journey": {
+    "wish": "Wünsch dir was!",
     "kicker": "Werdegang",
     "title": "Mein bisheriger Weg",
     "present": "heute",
@@ -27,7 +28,7 @@
     },
     "tour": {
       "invite": "Lust auf eine Ballonfahrt?",
-      "open": "CV erkunden",
+      "open": "Ballonfahrt starten",
       "title": "Über dem Rhein",
       "next": "Weiter",
       "previous": "Zurück",
@@ -35,8 +36,7 @@
       "hint": "Scrolle oder zieh den Ballon weiter",
       "jump": "Fliege zu",
       "close": "Fahrt beenden",
-      "badges": "Auszeichnungen",
-      "skills": "Kenntnisse & Sprachen"
+      "badges": "Auszeichnungen"
     }
   },
   "stats": {

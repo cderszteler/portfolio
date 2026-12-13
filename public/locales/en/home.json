@@ -15,6 +15,7 @@
     "toDay": "Switch to day"
   },
   "journey": {
+    "wish": "Make a wish!",
     "kicker": "Journey",
     "title": "My path so far",
     "present": "today",
@@ -27,7 +28,7 @@
     },
     "tour": {
       "invite": "Fancy a balloon ride?",
-      "open": "Explore my CV",
+      "open": "Take the scenic route",
       "title": "Over the Rhine",
       "next": "Next stop",
       "previous": "Previous stop",
@@ -35,8 +36,7 @@
       "hint": "Scroll or drag the balloon to explore",
       "jump": "Fly to",
       "close": "Close flight",
-      "badges": "Awards",
-      "skills": "Skills & languages"
+      "badges": "Awards"
     }
   },
   "stats": {

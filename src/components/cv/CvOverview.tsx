@@ -1,8 +1,8 @@
 import React from 'react'
-import { type Category, type Entry, entries, honours, isOngoing, loc, months, skills, languages } from '@/data/cv'
+import { type Category, type Entry, entries, honours, isOngoing, loc, months } from '@/data/cv'
 import { Seal } from '@/components/home/Seal'
 import { MiniBloom } from './Blooms'
-import { ChevronDownIcon } from '@heroicons/react/20/solid'
+import { ArrowUpRightIcon } from '@heroicons/react/20/solid'
 
 const order: Category[] = ['work', 'education', 'volunteering']
 
@@ -13,12 +13,13 @@ function years(entry: Entry, present: string) {
   return start === end ? start : `${start} – ${end}`
 }
 
-export function CvOverview({ locale, groups, present, honoursTitle, skillsTitle }: {
+export function CvOverview({ locale, groups, present, honoursTitle, jump, onVisit }: {
   locale: string
   groups: Record<Category, string>
   present: string
   honoursTitle: string
-  skillsTitle: string
+  jump: string
+  onVisit: (id: string) => void
 }) {
   return (
     <div className="cv-sheet">
@@ -33,7 +34,13 @@ export function CvOverview({ locale, groups, present, honoursTitle, skillsTitle 
               <li key={entry.id} className="relative">
                 <span className="cv-bud"><MiniBloom category={category}/></span>
                 <p className="text-[13px] font-medium tabular-nums text-ink/65">{years(entry, present)}</p>
-                <p className="mt-0.5 font-semibold leading-snug">{loc(entry.title, locale)}</p>
+                <button type="button" className="cv-stop mt-0.5 text-left font-semibold leading-snug"
+                  aria-haspopup="dialog" onClick={() => onVisit(entry.id)}>
+                  <span className="sr-only">{jump} </span>
+                  {loc(entry.title, locale)}
+                  <span className="sr-only"> · {loc(entry.org, locale)}</span>
+                  <ArrowUpRightIcon className="ml-1 inline size-3.5"/>
+                </button>
                 <p className="text-[15px] text-ink/70">{loc(entry.org, locale)}</p>
                 <p className="mt-1 text-[15px] leading-relaxed text-ink/75">
                   {loc(entry.overview ?? entry.summary ?? entry.highlights[0], locale)}
@@ -61,17 +68,6 @@ export function CvOverview({ locale, groups, present, honoursTitle, skillsTitle 
           ))}
         </ul>
       </section>
-      <details className="group col-span-full text-sm">
-        <summary className="mx-auto flex w-fit cursor-pointer items-center gap-2 rounded-full px-4 py-2 font-semibold text-leaf hover:bg-leaf-soft">
-          {skillsTitle}<ChevronDownIcon className="size-4 transition-transform group-open:rotate-180"/>
-        </summary>
-        <div className="mt-3 grid gap-3 rounded-3xl bg-bg-2 p-6 sm:grid-cols-2">
-          {skills.map(group => (
-            <p key={group.group.en}><strong>{loc(group.group, locale)}</strong> · {group.items.join(', ')}</p>
-          ))}
-          <p>{languages.map(item => loc(item.name, locale) + ' (' + loc(item.level, locale) + ')').join(', ')}</p>
-        </div>
-      </details>
     </div>
   )
 }

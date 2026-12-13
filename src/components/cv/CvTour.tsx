@@ -6,6 +6,7 @@ import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowRightIcon, XMarkIcon } from '@he
 import { type Category, entries, formatPeriod, honours, isOngoing, loc } from '@/data/cv'
 import { Seal } from '@/components/home/Seal'
 import { Balloon } from './Balloon'
+import { CvOverview } from './CvOverview'
 import { Flight } from './Flight'
 
 export type TourLabels = {
@@ -19,7 +20,7 @@ export type TourLabels = {
   badges: string
   jump: string
   close: string
-  skills: string
+  honoursTitle: string
   present: string
   ongoing: string
   download: string
@@ -37,29 +38,60 @@ const last = visits.length - 1
 type Visit = typeof visits[number]
 type Props = { locale: string, labels: TourLabels }
 
-export function CvTour({ locale, labels }: Props) {
-  const [open, setOpen] = useState(false)
+function FlightInvite({ labels, start }: { labels: TourLabels, start: () => void }) {
+  const dock = useRef<HTMLDivElement>(null)
+  const [phase, setPhase] = useState<'waiting' | 'greeting' | 'landed'>('waiting')
+  useEffect(() => {
+    const target = dock.current!
+    let timer: number
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      setPhase('greeting')
+      timer = window.setTimeout(() => setPhase('landed'), 5400)
+    }, { threshold: .5, rootMargin: `0px 0px -${Math.min(140, window.innerHeight * .18)}px` })
+    observer.observe(target)
+    return () => {
+      observer.disconnect()
+      clearTimeout(timer)
+    }
+  }, [])
+
   return (
-    <>
-      <button type="button" aria-haspopup="dialog" className="flight-invite group" onClick={() => setOpen(true)}>
+    <div className="flight-dock" ref={dock}>
+      <button type="button" aria-haspopup="dialog" className="flight-invite group"
+        data-phase={phase} onClick={() => { setPhase('landed'); start() }}>
         <span className="flight-emblem">
           <Balloon/>
-          <svg className="flight-loop" viewBox="0 0 68 75" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6 72C51 67 54 30 37 34S45 67 58 38Q64 22 39 7M53 8 38 6l5 14"/>
+          <svg className="flight-rays" aria-hidden="true" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round">
+            <path d="M8 17 10 5M20 22 35 8M27 33 40 30"/>
           </svg>
         </span>
         <span className="flight-invite-copy">
-          <span className="font-hand">{labels.invite}</span>
+          <span className="font-hand" aria-hidden="true">{labels.invite}</span>
           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-leaf">
             {labels.open}<ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-1" />
           </span>
         </span>
       </button>
-      <Dialog open={open} onClose={setOpen} className="relative z-[70]">
+    </div>
+  )
+}
+
+export function CvTour({ locale, labels }: Props) {
+  const [destination, setDestination] = useState<number | null>(null)
+  const close = () => setDestination(null)
+  return (
+    <>
+      <FlightInvite labels={labels} start={() => setDestination(0)}/>
+      <CvOverview locale={locale} present={labels.present} groups={labels.groups}
+        honoursTitle={labels.honoursTitle} jump={labels.jump}
+        onVisit={id => setDestination(visits.findIndex(({ entry }) => entry.id === id))}/>
+      <Dialog open={destination !== null} onClose={close} className="relative z-[70]">
         <DialogBackdrop transition className="fixed inset-0 bg-[#0b1722]/55 backdrop-blur-sm transition-opacity duration-300 data-closed:opacity-0" />
         <div className="fixed inset-0 grid place-items-center">
           <DialogPanel transition className="flight-window transition duration-300 ease-out-expo data-closed:scale-95 data-closed:opacity-0">
-            <Journey locale={locale} labels={labels} close={() => setOpen(false)} />
+            <Journey locale={locale} labels={labels} close={close} initialIndex={destination ?? 0} />
           </DialogPanel>
         </div>
       </Dialog>
@@ -67,8 +99,8 @@ export function CvTour({ locale, labels }: Props) {
   )
 }
 
-function Journey({ locale, labels, close }: Props & { close: () => void }) {
-  const [index, setIndex] = useState(0)
+function Journey({ locale, labels, close, initialIndex }: Props & { close: () => void, initialIndex: number }) {
+  const [index, setIndex] = useState(initialIndex)
   const journal = useRef<HTMLDivElement>(null)
   const flight = useRef<HTMLDivElement>(null)
   const swipe = useRef<{ x: number, y: number, canReadUp: boolean, canReadDown: boolean } | null>(null)

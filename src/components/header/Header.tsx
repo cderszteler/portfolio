@@ -21,11 +21,11 @@ export function Header() {
 
   return (
     <header className="pointer-events-none sticky top-0 z-50 h-0">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-3 sm:px-6 sm:pt-5 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 pt-3 max-[400px]:gap-2 max-[400px]:px-3 sm:px-6 sm:pt-5 lg:px-8">
         <a
           href={`/${i18n.language}#top`}
           aria-label="Christoph Derszteler"
-          className="group pointer-events-auto relative isolate flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 outline-offset-4"
+          className="group pointer-events-auto relative isolate flex items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 outline-offset-4 max-[400px]:gap-1 max-[400px]:pr-2"
         >
           <span
             aria-hidden="true"
@@ -35,7 +35,7 @@ export function Header() {
             )}
           />
           <Blossom className="h-9 w-9 transition-transform duration-700 ease-spring group-hover:rotate-[72deg] group-hover:scale-110"/>
-          <span className="display max-[355px]:hidden text-[1.55rem] font-semibold leading-none">Christoph</span>
+          <span className="display max-[355px]:hidden text-[1.55rem] max-[400px]:text-xl font-semibold leading-none">Christoph</span>
         </a>
         <LiquidGlass
           variant="regular"

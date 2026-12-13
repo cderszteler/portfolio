@@ -1,13 +1,13 @@
 import React from "react";
 import {Container} from "@/components/Container";
-import {CvOverview} from "@/components/cv/CvOverview";
+import {Wildflowers} from "@/components/scene/Wildflowers";
 import {CvTour, type TourLabels} from "@/components/cv/CvTour";
 import {SectionHeading} from "@/components/home/SectionHeading";
 import {CountUp} from "@/components/home/CountUp";
 import {currentMonth, languages, months} from "@/data/cv";
 import {Translation} from "@/app/i18n";
 
-const tourKeys = ['invite', 'open', 'title', 'next', 'previous', 'drag', 'hint', 'jump', 'close', 'badges', 'skills'] as const
+const tourKeys = ['invite', 'open', 'title', 'next', 'previous', 'drag', 'hint', 'jump', 'close', 'badges'] as const
 
 export function JourneySection({ t, locale }: { t: Translation, locale: string }) {
   const years = Math.floor((months(currentMonth()) - months('2022-01')) / 12)
@@ -23,6 +23,7 @@ export function JourneySection({ t, locale }: { t: Translation, locale: string }
     download: t('hero.cv'),
     downloadHref: t('hero.cvHref'),
     groups,
+    honoursTitle: t('journey.groups.honours'),
   }
 
   return (
@@ -31,10 +32,8 @@ export function JourneySection({ t, locale }: { t: Translation, locale: string }
       <Container className="relative">
         <div className="journey-map">
           <SectionHeading center kicker={t('journey.kicker')} title={t('journey.title')}/>
-          <div className="flight-dock">
-            <CvTour locale={locale} labels={tour}/>
-          </div>
-          <CvOverview locale={locale} present={tour.present} groups={groups} honoursTitle={t('journey.groups.honours')} skillsTitle={tour.skills}/>
+          <Wildflowers wish={t("journey.wish")}/>
+          <CvTour locale={locale} labels={tour}/>
         </div>
 
         <dl className="mt-7 grid grid-cols-2 gap-y-5 text-center sm:grid-cols-4">
