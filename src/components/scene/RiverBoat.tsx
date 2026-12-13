@@ -1,6 +1,5 @@
 'use client'
 
-import {sound} from './soundscape'
 import React, {useEffect, useRef} from 'react'
 
 // All distances are in the coordinates of the 1983px wide painting.
@@ -177,7 +176,7 @@ export function RiverBoat({label}: {label: string}) {
     <div className="river-window">
       <div className="river-paint">
         <canvas ref={surface} hidden aria-hidden="true"/>
-        <button type="button" className="river-boat" aria-label={label} onClick={() => { sound('boat'); play.current() }}/>
+        <button type="button" className="river-boat" aria-label={label} onClick={() => play.current()}/>
       </div>
     </div>
   )

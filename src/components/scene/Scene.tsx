@@ -3,7 +3,6 @@ import {rng} from './geometry'
 import {SceneStage} from './SceneStage'
 import {Swallows} from './Swallows'
 import {Blossoms} from './Blossoms'
-import {SkyPlay} from './SkyPlay'
 
 function Drifters() {
   const random = rng(123)
@@ -36,19 +35,16 @@ function Signpost({ signs }: { signs: Sign[] }) {
   )
 }
 
-export function Scene({ signs, toDay, toNight, kite, lamp, branches, children }: {
+export function Scene({ signs, toDay, toNight, branches, children }: {
   signs: Sign[]
   toDay: string
   toNight: string
-  kite: string
-  lamp: string
   branches: string
   children: React.ReactNode
 }) {
   return (
     <SceneStage toDay={toDay} toNight={toNight} foreground={<><Blossoms label={branches}/><Signpost signs={signs}/></>}>
       <Swallows className="scene-swallows"/>
-      <SkyPlay kite={kite} lamp={lamp}/>
       <div className="scene-copy">{children}</div>
       <Drifters/>
     </SceneStage>

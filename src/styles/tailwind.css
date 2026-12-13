@@ -528,6 +528,38 @@
   .scene-signpost:has(a:first-child:is(:hover,:focus-visible)) { rotate: -1deg; }
   .scene-signpost:has(a:last-child:is(:hover,:focus-visible)) { rotate: 3deg; }
 
+  .blossom-tree {
+    position: absolute;
+    pointer-events: auto;
+    right: 0;
+    top: 52%;
+    width: 16%;
+    height: 20%;
+    cursor: pointer;
+    border-radius: 50%;
+  }
+  .blossom-tree i {
+    pointer-events: none;
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: .78rem;
+    height: .52rem;
+    border-radius: 85% 12% 85% 30%;
+    background: radial-gradient(at 90% 0, #f77892, #ffc2c8 61%, #fff1ca);
+    box-shadow: 0 1px 2px #a2365b3d;
+    opacity: 0;
+  }
+  [data-theme=dark] .blossom-tree i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fffed6;
+    box-shadow: 0 0 5px 2px #ffee7e, 0 0 16px 6px #ff9e38a6;
+  }
+  @container (aspect-ratio < .92) {
+    .blossom-tree { top: 69%; width: 19%; height: 12%; }
+  }
+
   .scene-swallows, .flight-birds {
     position: absolute;
     pointer-events: none;
@@ -1554,29 +1586,26 @@
 
 @layer components {
   #projects, #about { position: relative; overflow-x: clip; }
-  .margin-robin, .margin-bonsai {
+  .margin-robin {
+    left: 0;
+    top: 44%;
     position: absolute;
     width: min(15rem, calc(50% - 34rem));
     transform-origin: 0 40%;
     filter: drop-shadow(0 3px 2px #5337221c);
   }
-  .margin-robin { left: 0; top: 44%; }
-  .margin-bonsai { right: 0; top: 20%; }
-  [data-theme=dark] :is(.margin-robin,.margin-bonsai) {
+  [data-theme=dark] .margin-robin {
     filter: brightness(.87) saturate(.8) drop-shadow(0 -1px 1px #9ab6e35c);
   }
   @media (width < 78rem) {
     .margin-robin { width: 4.2rem; top: 1rem; }
-    .margin-bonsai { width: 5.25rem; top: 0; }
   }
   @media (prefers-reduced-motion: no-preference) {
     .margin-robin .tail { transform-origin: 73px 108px; animation: tail-flick 6s ease-in-out infinite; }
     .robin-head { transform-origin: 109px 78px; animation: glance 8s ease-in-out infinite; }
     .robin-eye { transform-origin: 128px 57px; animation: blink 5s linear infinite; }
     .margin-robin[data-hop] .perched { animation: hop .94s linear; transform-origin: 98px 158px; }
-    .bonsai-crown { transform-origin: 50% 80%; animation: breathe 6s ease-in-out infinite alternate; }
   }
-  @keyframes breathe { to { rotate: 1.7deg; } }
   @keyframes blink {
     0%,48%,51%,100% { scale: 1 1; }
     49.5% { scale: 1 .06; }
@@ -1597,61 +1626,4 @@
     75% { transform: translate(2px,0); }
     81% { transform: scale(1.025,.94); animation-timing-function: ease-out; }
   }
-}
-
-@layer components {
-  .sound-bank {
-    position: absolute;
-    top: min(calc(100svh - 5.8rem), calc(100% - 9.8rem));
-    left: clamp(1rem, 2.7vw, 3rem);
-    height: 2.75rem;
-  }
-  .sound-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: .55rem;
-    height: 2.75rem;
-    min-width: 2.75rem;
-    padding-inline: 1.1rem;
-    cursor: pointer;
-    color: var(--ink);
-    font-size: .94rem;
-    font-weight: 600;
-    transition: scale .4s var(--ease-spring);
-  }
-  .sound-toggle .glass-layer { --g-a: .76; }
-  .sound-toggle:hover { scale: 1.06; }
-  .sound-toggle:active { scale: .95; }
-  .sound-toggle[data-away] {
-    position: fixed;
-    z-index: 10;
-    left: 1rem;
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    padding: 0;
-  }
-  .sound-toggle[data-away] > :last-child { display: none; }
-  .sound-meter {
-    height: 20px;
-    width: 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .sound-meter i {
-    width: 2px;
-    height: 90%;
-    background: currentColor;
-    border-radius: 8px;
-    animation: level .63s ease-in-out infinite alternate;
-  }
-  .sound-meter i:nth-child(2n) { height: 74%; animation-delay: -.35s; animation-duration: .48s; }
-  .sound-meter i:is(:first-child,:last-child) { height: 45%; animation-delay: -.26s; }
-  .sound-meter i:last-child { animation-duration: .32s; }
-  @keyframes level { to { scale: 1 .28; } }
-  @media (width < 40rem) {
-    .sound-toggle { padding: 0; }
-    .sound-toggle > :last-child { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) { .sound-meter i { animation: none; } }
 }

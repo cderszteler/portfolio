@@ -1,6 +1,5 @@
 'use client'
 
-import {sound} from './soundscape'
 import React, {useRef} from 'react'
 import {rng} from './geometry'
 
@@ -33,7 +32,6 @@ export function Wildflowers({wish}: {wish: string}) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const tufts = plant.current!.querySelectorAll<SVGGElement>('.seed')
     if (tufts[0].getAnimations().length) return
-    sound('seeds')
     tufts.forEach((tuft, i) => {
       const {drift, lift, angle, delay} = seeds[i]
       tuft.animate([

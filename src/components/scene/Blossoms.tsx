@@ -1,7 +1,6 @@
 'use client'
 
 import React, {useRef} from 'react'
-import {sound} from './soundscape'
 
 // A short brush through the branches shakes off a few petals. A tap
 // stirs the whole bough. At night the same gesture wakes fireflies.
@@ -14,7 +13,6 @@ export function Blossoms({label}: {label: string}) {
     if (!tap && (e.timeStamp - last.time < 150 || Math.hypot(e.clientX - last.x, e.clientY - last.y) < 34)) return
     previous.current = {x:e.clientX, y:e.clientY, time:e.timeStamp}
 
-    if (tap) sound('seeds')
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       if (tap) tree.animate([{background:'#ffe59652'}, {background:'transparent'}], 480)
       return
