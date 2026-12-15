@@ -14,7 +14,7 @@ const VEIN_PATH = 'M0 1C-.34 .74 -.42 .36 -.2 .12C-.08 .3 .08 .3 .2 .12C.42 .36 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 
 /**
- * The air above the river: cherry petals by day, fireflies by night.
+ * The air over the middle of the page: cherry petals by day, fireflies by night.
  * The pointer is the wind. Petals swerve from a quick hand, and fireflies
  * gather round a still one and scatter when it moves fast.
  */

@@ -5,9 +5,8 @@ import {JourneySection} from "@/components/home/JourneySection";
 import {ProjectsSection} from "@/components/home/ProjectsSection";
 import {AboutSection} from "@/components/home/AboutSection";
 import {ContactSection} from "@/components/home/ContactSection";
-import {River} from "@/components/river/River";
-import {Breeze} from "@/components/river/Breeze";
-import {Dapple, Evening} from "@/components/river/Dapple";
+import {Breeze} from "@/components/scene/Breeze";
+import {Dapple, Evening} from "@/components/scene/Dapple";
 
 const i18nNamespaces = ['home', 'index'];
 
@@ -22,7 +21,6 @@ export default async function Home({ params }:
     <>
       <Hero t={t} locale={locale}/>
       <div className="downstream">
-        <River/>
         <Dapple/>
         <Evening/>
         <Breeze/>
