@@ -7,13 +7,18 @@ import {type Boat, MAX_RIPPLES, Painter, type Ripple, type Theme} from './painte
 
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n))
 
-/** The boat follows your reading on a soft spring: it lags, glides and settles rather than snapping. */
-const SPRING = 6.5
-const DAMPING = 2 * .78 * Math.sqrt(SPRING)
-const TOP_SPEED = 620
+/**
+ * The boat drifts after your reading at the pace of the current: never faster
+ * than DRIFT px/s, gathering and losing speed over seconds rather than frames.
+ */
+const DRIFT = 38
+/** Seconds the boat takes to reach most of a new speed. */
+const INERTIA = 2.4
+/** How far ahead (px of course) the boat starts to slow down. */
+const EASE = 90
 
 async function textures(theme: Theme) {
-  const names = ['water', 'shallows', 'meadow', 'sprites'] as const
+  const names = ['water', 'shallows', 'sprites'] as const
   const images = await Promise.all(names.map(async (name) => {
     const image = new Image()
     image.decoding = 'async'
@@ -26,9 +31,9 @@ async function textures(theme: Theme) {
 
 /**
  * A brook painted from the same scenes as the hero and the riverside: it
- * rises from a spring below the hero, runs down the margin, crosses between
- * Projects and About and settles in a pond. The paper boat rides it as you
- * read, the water rings under the pointer and the flowers lean away from it.
+ * rises from a spring in the left margin and settles in a pond before the
+ * riverside. The paper boat drifts down it after you as you read, the water
+ * rings under the pointer and the flowers lean away from it.
  */
 export function River() {
   const host = useRef<HTMLDivElement>(null)
@@ -71,30 +76,42 @@ export function River() {
       top = NaN
     }
 
-    const targetV = (rootTop: number) => {
+    /** Distance along the course where it passes the height `y` (root coordinates). */
+    const along = (y: number) => {
       if (!layout) return 0
       const { c, v } = layout
       const end = c.pts.length - 1
-      if (reduced) return v[end]
-      const reading = innerHeight * .6 - rootTop
-      const y0 = c.pts[0][1]
-      return clamp((reading - y0) / (c.pts[end][1] - y0), 0, 1) * v[end]
+      let k = 0
+      while (k < end && c.pts[k][1] < y) k++
+      if (k === 0) return v[0]
+      const y0 = c.pts[k - 1][1]
+      const y1 = c.pts[k][1]
+      return v[k - 1] + (v[k] - v[k - 1]) * clamp((y - y0) / Math.max(1e-3, y1 - y0), 0, 1)
     }
 
     const steer = (dt: number, rootTop: number, now: number): Boat | null => {
       if (!layout) return null
       const { c, v, rw, pond } = layout
       const end = c.pts.length - 1
-      const target = targetV(rootTop)
+      // It heads for the line you are reading, a little below the middle of the window.
+      const target = reduced ? v[end] : along(innerHeight * .6 - rootTop)
       if (Number.isNaN(boat.v)) boat.v = target
-      // Far behind after a jump? Catch up out of sight, then glide the last stretch.
-      if (Math.abs(target - boat.v) > innerHeight * 1.4) {
-        boat.v = target - Math.sign(target - boat.v) * innerHeight * .45
-        boat.vel = 0
+      // Left far behind, out of sight? Slip in at the edge of the window and drift from there.
+      const here = locate(c, v, boat.v)
+      const boatY = at(c, here.i, here.u)[1] + rootTop
+      if (!reduced && Math.abs(target - boat.v) > innerHeight * .3) {
+        if (boatY < -60) {
+          boat.v = along(-rootTop - 30)
+          boat.vel = DRIFT * .5
+        } else if (boatY > innerHeight + 60) {
+          boat.v = along(innerHeight - rootTop + 30)
+          boat.vel = -DRIFT * .5
+        }
       }
       if (!reduced) {
-        boat.vel += (SPRING * (target - boat.v) - DAMPING * boat.vel) * dt
-        boat.vel = clamp(boat.vel, -TOP_SPEED, TOP_SPEED)
+        const gap = target - boat.v
+        const want = Math.sign(gap) * DRIFT * Math.min(1, Math.abs(gap) / EASE)
+        boat.vel += (want - boat.vel) * (1 - Math.exp(-dt / INERTIA))
         boat.v = clamp(boat.v + boat.vel * dt, 0, v[end])
       }
       const { i, u } = locate(c, v, boat.v)
@@ -106,15 +123,15 @@ export function River() {
       const calm = clamp(1 - Math.hypot((x - pond.x) / pond.rx, (y - pond.y) / pond.ry), 0, 1)
       x += Math.sin(clock * .23) * pond.rx * .32 * calm
       y += Math.sin(clock * .31 + 1) * pond.ry * .22 * calm
-      y += Math.sin(clock * 1.7) * 1.1
+      y += Math.sin(clock * 1.1) * 1
       // Lean into the turns and against the speed, on a spring of its own.
-      const lean = clamp(Math.sign(heading) * Math.min(1, Math.abs(heading) / 30) * boat.vel * .0007, -.18, .18)
-      const wantAngle = lean + Math.sin(clock * 1.25) * .035
-      boat.spin += ((wantAngle - boat.angle) * 40 - boat.spin * 9) * dt
+      const lean = clamp(Math.sign(heading) * Math.min(1, Math.abs(heading) / 30) * boat.vel / DRIFT * .06, -.08, .08)
+      const wantAngle = lean + Math.sin(clock * .8) * .03
+      boat.spin += ((wantAngle - boat.angle) * 6 - boat.spin * 4.5) * dt
       boat.angle += boat.spin * dt
-      if (!reduced && Math.abs(boat.vel) > 40 && now - boat.wake > 280) {
+      if (!reduced && Math.abs(boat.vel) > DRIFT * .4 && now - boat.wake > 1300) {
         boat.wake = now
-        ripples.push({ x, y: y + 2, t: clock, k: clamp(Math.abs(boat.vel) / 700, .12, .5) })
+        ripples.push({ x, y: y + 2, t: clock, k: .14 })
       }
       return { x, y, angle: boat.angle, w: rw * 1.05 }
     }
@@ -233,7 +250,7 @@ export function River() {
       if (!wet(layout, x, y)) return
       ripples.push({ x, y, t: clock, k: 1 }, { x, y, t: clock + .15, k: .7 }, { x, y, t: clock + .3, k: .45 })
       // A splash rocks the boat.
-      boat.spin += (Math.random() - .5) * 2.5
+      boat.spin += (Math.random() - .5) * .8
     }
     const onScroll = () => { if (reduced) requestAnimationFrame(draw) }
     // If the GPU drops the context, start over once it is back.

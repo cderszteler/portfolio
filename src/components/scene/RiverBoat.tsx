@@ -1,6 +1,7 @@
 'use client'
 
 import React, {useEffect, useRef} from 'react'
+import {rng} from './geometry'
 
 // All distances are in the coordinates of the 1983px wide painting.
 // The origin is where the keel meets the water. The night print has a
@@ -15,6 +16,81 @@ function sampleAt(data: Uint8ClampedArray, stride: number, j: number, fx: number
 }
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x))
+
+// Petals blow off the cherry tree on the right by day; fireflies rise from both banks at night.
+const random = rng(311)
+const drifters = Array.from({length: 26}, (_, i) => {
+  const petal = i < 12
+  const left = i % 2 === 0
+  return {
+    petal,
+    left: (petal ? 72 + random() * 26 : left ? random() * 24 : 76 + random() * 24) + '%',
+    top: (petal ? 4 + random() * 40 : 52 + random() * 42) + '%',
+    duration: (petal ? 10 : 4) + random() * 5 + 's',
+    delay: -random() * 14 + 's',
+  }
+})
+
+/**
+ * Moves the riverside like the hero: as it scrolls into view the near banks
+ * draw back to the sides and the far shore rises into place (`--approach`
+ * runs from 1 to 0), and the planes shift against each other with the pointer.
+ */
+function useDepth(view: React.RefObject<HTMLDivElement | null>) {
+  useEffect(() => {
+    const pane = view.current
+    const stage = pane?.closest<HTMLElement>('.riverside')
+    if (!pane || !stage) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    const approach = () => {
+      const {top, height} = pane.getBoundingClientRect()
+      const seen = reduced.matches ? 1 : clamp((innerHeight - top) / (height * .92))
+      stage.style.setProperty('--approach', (1 - seen).toFixed(4))
+    }
+    let target = [0, 0]
+    let current = [0, 0]
+    let frame = 0
+    const tick = () => {
+      current = current.map((value, i) => value + (target[i] - value) * .06)
+      stage.style.setProperty('--mx', current[0].toFixed(4))
+      stage.style.setProperty('--my', current[1].toFixed(4))
+      const settled = current.every((value, i) => Math.abs(target[i] - value) < .0015)
+      frame = settled ? 0 : requestAnimationFrame(tick)
+    }
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || reduced.matches) return
+      const rect = pane.getBoundingClientRect()
+      target = [
+        Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - .5) * 2)),
+        Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - .5) * 2)),
+      ]
+      if (!frame) frame = requestAnimationFrame(tick)
+    }
+    const visibility = new IntersectionObserver(([entry]) => {
+      stage.classList.toggle('river-paused', !entry.isIntersecting)
+      if (entry.isIntersecting) {
+        approach()
+        addEventListener('scroll', approach, {passive: true})
+        addEventListener('pointermove', onMove, {passive: true})
+      } else {
+        removeEventListener('scroll', approach)
+        removeEventListener('pointermove', onMove)
+      }
+    })
+    visibility.observe(pane)
+    approach()
+    reduced.addEventListener('change', approach)
+    addEventListener('resize', approach)
+    return () => {
+      visibility.disconnect()
+      reduced.removeEventListener('change', approach)
+      removeEventListener('resize', approach)
+      removeEventListener('scroll', approach)
+      removeEventListener('pointermove', onMove)
+      cancelAnimationFrame(frame)
+    }
+  }, [view])
+}
 
 function wake(canvas: HTMLCanvasElement, image: HTMLImageElement, rings: HTMLImageElement, night: boolean) {
   const scale = Math.min(1.5, Math.max(1, canvas.clientWidth * window.devicePixelRatio / 800))
@@ -117,7 +193,9 @@ function wake(canvas: HTMLCanvasElement, image: HTMLImageElement, rings: HTMLIma
 
 export function RiverBoat({label}: {label: string}) {
   const surface = useRef<HTMLCanvasElement>(null)
+  const view = useRef<HTMLDivElement>(null)
   const play = useRef<() => void>(() => {})
+  useDepth(view)
 
   useEffect(() => {
     const canvas = surface.current!
@@ -173,10 +251,17 @@ export function RiverBoat({label}: {label: string}) {
   }, [])
 
   return (
-    <div className="river-window">
-      <div className="river-paint">
+    <div className="river-window" ref={view}>
+      <div className="river-paint river-far">
         <canvas ref={surface} hidden aria-hidden="true"/>
         <button type="button" className="river-boat" aria-label={label} onClick={() => play.current()}/>
+      </div>
+      <div className="river-paint river-near river-near-left" aria-hidden="true"/>
+      <div className="river-paint river-near river-near-right" aria-hidden="true"/>
+      <div className="river-drifters" aria-hidden="true">
+        {drifters.map(({petal, left, top, duration, delay}, i) => (
+          <i key={i} className={petal ? 'scene-petal' : 'scene-fly'} style={{left, top, animationDuration: duration, animationDelay: delay}}/>
+        ))}
       </div>
     </div>
   )

@@ -54,73 +54,45 @@ export function footprint(d: Decor): Rect {
 }
 
 /**
- * Lays the brook out in the margins of `root` (the wrapper around Journey,
- * Projects and About): it rises from a spring below the hero, runs down the
- * right margin, crosses the page between Projects and About, and comes to
- * rest in a pond in the left margin, before the riverside. Null when the
- * margins are too narrow for it.
+ * Lays the brook out in the left margin of `root` (the wrapper around
+ * Journey, Projects and About): it rises from a spring below the wildflowers,
+ * runs down past the robin and comes to rest in a pond before the riverside.
+ * Null when the margin is too narrow for it.
  */
 export function measure(root: HTMLElement): Layout | null {
   const sheet = offset(root.querySelector('.journey-map'), root)
-  const about = root.querySelector<HTMLElement>('#about')
-  const aboutBox = offset(about, root)
-  const more = offset(root.querySelector('.projects-more'), root)
-  if (!sheet || !aboutBox || !more || !about) return null
+  if (!sheet) return null
   const w = root.clientWidth
   const h = root.offsetHeight
   const left = sheet.x
   const right = sheet.x + sheet.w
-  const margin = Math.min(left, w - right)
-  if (margin < 96) return null
+  if (left < 96) return null
 
-  const rw = clamp(margin * .34, 30, 60)
-  const bw = clamp(margin * .17, 18, 36)
-  const xR = right + (w - right) / 2
+  const rw = clamp(left * .25, 26, 44)
+  const bw = clamp(left * .13, 14, 26)
   const xL = left / 2
-  const ampR = Math.max(0, (w - right - rw) / 2 - bw - 6)
-  const ampL = Math.max(0, (left - rw) / 2 - bw - 6)
+  const amp = Math.max(0, (left - rw) / 2 - bw - 8)
   const random = rng(Math.round(w) * 7 + 3)
 
-  // Rise below the balloon invitation, which reaches into the right margin.
-  const dock = offset(root.querySelector('.flight-dock'), root)
-  const sourceY = Math.max(sheet.y - 30, dock ? dock.y + dock.h + rw * 1.2 : 0)
-  const source: Basin = { x: xR + ampR * .25, y: sourceY, rx: rw * .95, ry: rw * .72 }
+  // Rise just below the wildflowers, which stand in the margin beside the heading.
+  const flowers = offset(root.querySelector('.wildflowers'), root)
+  const robin = offset(root.querySelector('.margin-robin'), root)
+  const sourceY = Math.max(sheet.y + 40, flowers ? flowers.y + flowers.h + rw * .6 : 0)
+  const source: Basin = { x: xL - amp * .2, y: sourceY, rx: rw * .95, ry: rw * .72 }
 
-  // Cross in the open strip between the GitHub link and About.
-  const aboutTop = aboutBox.y + parseFloat(getComputedStyle(about).paddingTop)
-  const laneY = Math.round((more.y + more.h + aboutTop) / 2)
-
-  const pondRx = clamp(margin * .4, 46, 86)
+  const pondRx = clamp(left * .36, 44, 78)
   const pond: Basin = { x: xL, y: h - 70 - pondRx * .72, rx: pondRx, ry: pondRx * .72 }
 
   const pts: Pt[] = [[source.x, source.y]]
   let y = source.y
-  let side = random() < .5 ? 1 : -1
-  const bendY = laneY - 150
-  while (y + 300 < bendY) {
-    y += 220 + random() * 90
+  let side = 1
+  const lastY = pond.y - pond.ry - 110
+  while (y + 300 < lastY) {
+    y += 230 + random() * 110
     side = -side
-    pts.push([xR + side * ampR * (.55 + random() * .45), y])
+    pts.push([xL + side * amp * (.5 + random() * .5), y])
   }
-  pts.push([xR, bendY])
-  pts.push([xR - 10, laneY - 64])
-  const east = right + 4
-  const west = left - 4
-  pts.push([east, laneY])
-  const stretches = Math.max(2, Math.round((east - west) / 260))
-  for (let k = 1; k < stretches; k++) pts.push([east - (east - west) * k / stretches, laneY + (k % 2 ? 4 : -4)])
-  pts.push([west, laneY])
-  pts.push([xL + 10, laneY + 64])
-  y = laneY + 170
-  pts.push([xL, y])
-  side = 1
-  const lastY = pond.y - pond.ry - 120
-  while (y + 280 < lastY) {
-    y += 220 + random() * 90
-    side = -side
-    pts.push([xL + side * ampL * (.55 + random() * .45), y])
-  }
-  pts.push([xL - ampL * .2, lastY])
+  pts.push([xL - amp * .2, lastY])
   pts.push([pond.x, pond.y])
 
   const c = course(spline(pts, 6))
@@ -133,13 +105,10 @@ export function measure(root: HTMLElement): Layout | null {
     v.push(v[i - 1] + Math.abs(dy) + SIDEWAYS * Math.abs(dx))
   }
 
-  // Keep the flowers and stones off the cards, the text and the links.
-  const blocked: Rect[] = [
-    { x: left + 2, y: -1e4, w: right - left - 4, h: laneY - rw / 2 - bw * 1.6 + 1e4 },
-    { x: left + 2, y: laneY + rw / 2 + bw * 1.6, w: right - left - 4, h: 1e5 },
-    more,
-  ]
-  if (dock) blocked.push(dock)
+  // Keep the flowers and stones off the content, the wildflowers and the robin.
+  const blocked: Rect[] = [{ x: left + 2, y: -1e4, w: right - left - 4, h: 1e5 }]
+  if (flowers) blocked.push(flowers)
+  if (robin) blocked.push(robin)
   const decor: Decor[] = []
   const fits = (d: Decor, pad = 2) => {
     const box = footprint(d)
@@ -169,13 +138,13 @@ export function measure(root: HTMLElement): Layout | null {
       if (fits(d, -2)) decor.push(d)
     }
   }
-  ring(source, [-160, -115, -62, -18, 200], [-140, -40, 180, 0])
-  ring(pond, [195, 150, 35, -10, 95], [170, 10, 120, 60, 220, -40])
+  ring(source, [-150, -30, 160], [-90])
+  ring(pond, [195, 150, 30, -15], [170, 10, 110])
 
   // Along the banks: flowers mostly, a stone at the water's edge now and then.
   const near = (x: number, y: number, b: Basin, pad: number) =>
     Math.hypot((x - b.x) / (b.rx + pad), (y - b.y) / (b.ry + pad)) < 1
-  let s = 70
+  let s = 160
   const total = c.len[c.len.length - 1]
   let i = 0
   while (s < total - 60) {
@@ -185,7 +154,7 @@ export function measure(root: HTMLElement): Layout | null {
     const sideways = random() < .5 ? 1 : -1
     const ox = nx * sideways
     const oy = ny * sideways
-    const stone = random() < .3
+    const stone = random() < .45
     const sprite = stone ? pick(rocks) : pick(clumps)
     const width = stone ? rockWidth(sprite) : clumpWidth()
     const tall = width * SPRITES[sprite].h / SPRITES[sprite].w * SPRITES[sprite].anchor
@@ -195,7 +164,7 @@ export function measure(root: HTMLElement): Layout | null {
       : half[i] + bw * .35 + Math.max(0, oy) * tall * .8 + Math.abs(ox) * width * .36
     const d = { sprite, x: x + ox * reach, y: y + oy * reach, w: width, sway: stone ? 0 : 1, phase: random() * 6 }
     if (!near(d.x, d.y, source, bw * 2) && !near(d.x, d.y, pond, bw * 2) && fits(d)) decor.push(d)
-    s += 90 + random() * 110
+    s += 260 + random() * 200
   }
   // Paint from the back: what stands lower on the page overlaps what stands higher.
   decor.sort((a, b) => a.y - b.y)

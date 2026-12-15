@@ -19,12 +19,12 @@ export type Frame = {
 }
 
 export type Theme = 'day' | 'night'
-type Images = { water: TexImageSource, shallows: TexImageSource, meadow: TexImageSource, sprites: TexImageSource }
+type Images = { water: TexImageSource, shallows: TexImageSource, sprites: TexImageSource }
 
 export const MAX_RIPPLES = 16
 
 /** World pixels per repeat of each texture. */
-const TILE = { water: 300, shallows: 150, meadow: 340 }
+const TILE = { water: 300, shallows: 150 }
 /** How fast the water runs, in px/s. */
 const FLOW = 24
 
@@ -84,10 +84,11 @@ void main() {
   // A slow wobble, so the paint looks wet rather than slid along.
   push += (vec2(fbm(v_world * .03 + u_time * .21), fbm(v_world * .03 - u_time * .17 + 9.)) - .5) * 5.;
 
+  // The painting's strokes lie along the current, as streaks do on running water.
   vec2 surface = running
-    ? vec2(v_data.x, v_data.y - u_time * ${FLOW}.)
+    ? vec2(v_data.y - u_time * ${FLOW}., v_data.x)
     : v_world + vec2(sin(u_time * .11) * 9., u_time * 2.5);
-  vec2 uv = (surface + push) / ${TILE.water}.;
+  vec2 uv = (surface + push) / (running ? vec2(${TILE.water * 1.5}., ${TILE.water}.) : vec2(${TILE.water}.));
   vec3 deep = mix(texture(u_waterDay, uv).rgb, texture(u_waterNight, uv).rgb, u_night);
 
   // The pebbles stay put while the surface runs over them, bent by it.
@@ -97,9 +98,11 @@ void main() {
   vec3 shallow = mix(texture(u_shallowsDay, suv).rgb, texture(u_shallowsNight, suv).rgb, u_night);
 
   float n = fbm(v_world * .045);
-  float shore = smoothstep(running ? .34 : .2, .93, edge + (n - .5) * .34);
-  vec3 col = mix(deep, mix(shallow, deep, .16), shore * .92);
-  col *= 1. - smoothstep(.8, 1., edge) * .3;
+  float shore = smoothstep(running ? .5 : .3, .96, edge + (n - .5) * .3);
+  vec3 col = mix(deep, mix(shallow, deep, .35), shore * .6);
+  col *= 1. - smoothstep(.86, 1., edge) * .12;
+  // A touch paler by day, to sit on the paper like the hero's river does.
+  col = mix(col, vec3(.8, .87, .92), .16 * (1. - u_night));
   col += crest * mix(vec3(1., .96, .86), vec3(.72, .84, 1.), u_night) * .5;
 
   // Glints like the ones on the river in the painting: a bright point with a cross of light.
@@ -120,28 +123,36 @@ void main() {
   o = vec4(col * alpha, alpha);
 }`
 
-// a_data: (0 at the water .. 1 at the far edge, 0, 0, 0)
+// a_data: (0 at the water .. 1 at the far edge, px along the bank, px from the water, 0)
+// The banks are a loose wash of meadow green, deepest at the water and
+// feathering out into the paper the way the hero's meadow does; the painted
+// flowers and stones standing on it carry the detail.
 const MEADOW = /* glsl */ `#version 300 es
 precision highp float;
 in vec2 v_world;
 in vec4 v_data;
-uniform sampler2D u_meadowDay, u_meadowNight;
-uniform float u_night;
+uniform float u_night, u_time;
 out vec4 o;
 ${NOISE}
 void main() {
   float t = v_data.x;
-  vec2 uv = v_world / ${TILE.meadow}.;
-  vec3 col = mix(texture(u_meadowDay, uv).rgb, texture(u_meadowNight, uv).rgb, u_night);
-  float n = fbm(v_world * .03);
-  float fine = fbm(v_world * .13 + 5.);
-  // Fade out into the paper in loose, uneven strokes, like the hero does.
-  float outer = 1. - smoothstep(.18, .98, t + (n - .5) * .7 + (fine - .5) * .34);
-  outer *= outer;
-  // Grass hangs over the water a little, raggedly.
-  float inner = smoothstep(0., .14, t + (fine - .5) * .2);
-  col *= mix(.74, 1., smoothstep(.04, .42, t));
-  float a = outer * inner;
+  float s = v_data.y;
+  float d = v_data.z;
+  float wash = fbm(vec2(s * .018, d * .03) + 3.);
+  float dab = noise(vec2(s * .09, d * .11)) * .6 + noise(vec2(s * .23 + 7., d * .26)) * .4;
+  float k = clamp(wash * .7 + dab * .45 + t * .25 - .3, 0., 1.);
+  vec3 day = mix(mix(vec3(.47, .6, .3), vec3(.66, .74, .37), smoothstep(0., .55, k)), vec3(.86, .85, .55), smoothstep(.55, 1., k));
+  vec3 night = mix(mix(vec3(.05, .12, .16), vec3(.1, .2, .25), smoothstep(0., .55, k)), vec3(.2, .32, .37), smoothstep(.55, 1., k));
+  vec3 col = mix(day, night, u_night);
+  col *= mix(.82, 1., smoothstep(0., .3, t));
+
+  // Feather out unevenly; the pigment gathers a little at the edge of the wash, as watercolour does.
+  float reach = .62 + (wash - .5) * .7 + (dab - .5) * .18;
+  float body = 1. - smoothstep(reach - .45, reach, t);
+  float rim = exp(-pow((t - reach + .08) / .07, 2.)) * .18;
+  float inner = smoothstep(0., .1, t + (dab - .5) * .12);
+  float a = clamp(body * .78 + rim * body, 0., 1.) * inner;
+  col *= 1. - rim * .6;
   o = vec4(col * a, a);
 }`
 
@@ -325,9 +336,9 @@ export class Painter {
         if (inBasin(source, x, y) < .82 || inBasin(pond, x, y) < .82) continue
         const [nx, ny] = c.nrm[i]
         const inner = half[i] - overlap
-        const outer = half[i] + bw * (1.55 + Math.sin(c.len[i] * .013 + side) * .3)
-        meadow.push(x + nx * side * inner, y + ny * side * inner, 0, 0, 0, 0)
-        meadow.push(x + nx * side * outer, y + ny * side * outer, 1, 0, 0, 0)
+        const outer = half[i] + bw * (1.7 + Math.sin(c.len[i] * .013 + side) * .3)
+        meadow.push(x + nx * side * inner, y + ny * side * inner, 0, c.len[i], 0, 0)
+        meadow.push(x + nx * side * outer, y + ny * side * outer, 1, c.len[i], outer - inner, 0)
         count += 2
       }
       meadowRanges.push({ first: start, count, mode: gl.TRIANGLE_STRIP })
@@ -342,9 +353,10 @@ export class Painter {
         const r = 1 + Math.sin(a * 3 + basin.x) * .04
         const cx = Math.cos(a)
         const cy = Math.sin(a)
-        const reach = bw * (1.75 + Math.sin(a * 2 + basin.y) * .3)
-        meadow.push(basin.x + cx * (basin.rx * r - overlap), basin.y + cy * (basin.ry * r - overlap), 0, 0, 0, 0)
-        meadow.push(basin.x + cx * (basin.rx * r + reach), basin.y + cy * (basin.ry * r + reach), 1, 0, 0, 0)
+        const reach = bw * (1.85 + Math.sin(a * 2 + basin.y) * .3)
+        const along = a * (basin.rx + basin.ry) / 2
+        meadow.push(basin.x + cx * (basin.rx * r - overlap), basin.y + cy * (basin.ry * r - overlap), 0, along, 0, 0)
+        meadow.push(basin.x + cx * (basin.rx * r + reach), basin.y + cy * (basin.ry * r + reach), 1, along, reach + overlap, 0)
       }
       meadowRanges.push({ first: start, count: (steps + 1) * 2, mode: gl.TRIANGLE_STRIP })
     }
@@ -459,7 +471,8 @@ export class Painter {
     const m = this.meadow
     gl.useProgram(m.program)
     gl.uniform4f(m.uniforms.u_view, ...view)
-    this.bind(m, [['u_meadow', 'meadow']], frame.night)
+    gl.uniform1f(m.uniforms.u_time, frame.time)
+    this.bind(m, [], frame.night)
     gl.bindVertexArray(this.vaos[1])
     for (const r of this.meadowRanges) gl.drawArrays(r.mode, r.first, r.count)
 

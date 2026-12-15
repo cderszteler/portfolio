@@ -25,7 +25,7 @@ const seeds = Array.from({length: 54}, (_, i) => ({
   delay: random() * 480,
 }))
 
-export function Wildflowers({wish}: {wish: string}) {
+export function Wildflowers({label}: {label: string}) {
   const plant = useRef<HTMLButtonElement>(null)
 
   function scatter() {
@@ -45,8 +45,7 @@ export function Wildflowers({wish}: {wish: string}) {
   }
 
   return (
-    <button className="wildflowers" ref={plant} type="button" onClick={scatter} aria-label={wish}>
-      <span className="font-hand">{wish}</span>
+    <button className="wildflowers" ref={plant} type="button" onClick={scatter} aria-label={label}>
       <svg viewBox="0 0 200 416" overflow="visible" aria-hidden="true">
         <defs>
           <linearGradient id="leaf-green" x2="1" y2=".15">

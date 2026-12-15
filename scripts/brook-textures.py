@@ -6,8 +6,9 @@ brook in the page margins is painted in the same hand as the scenes.
 
 Writes public/scene/brook/*.webp and src/components/river/atlas.ts.
 
-* water, shallows, meadow: seamless strips stitched from patches of the
-  paintings (image quilting), running along x so they can flow.
+* water, shallows: seamless tiles stitched from patches of the paintings
+  (image quilting). The water's brushstrokes run along x, which the shader
+  lays along the current. The grass on the banks is painted in the shader.
 * sprites: mossy rocks, flower clumps and the paper boat, for day and night.
   The night painting is the same scene by moonlight, so each sprite is cut
   from both at the same place and shares one alpha mask.
@@ -344,12 +345,6 @@ def main():
   sd, sn = quilt(shallows, 512, 512, patch=110, overlap=30)
   save(sd, 'shallows-day.webp')
   save(sn, 'shallows-night.webp')
-
-  # Meadow: the hillside grass with its small flowers, either side of the path.
-  meadow = [[flatten(crop(HERO_DAY, b), 20, .4), flatten(crop(HERO_NIGHT, b), 20, .4)] for b in [(430, 800, 900, 941), (1150, 772, 1520, 870)]]
-  md, mn = quilt(meadow, 512, 512, patch=72, overlap=22)
-  save(md, 'meadow-day.webp')
-  save(mn, 'meadow-night.webp')
 
   sprites = build_sprites()
   scales = {s[0]: .34 for s in sprites}

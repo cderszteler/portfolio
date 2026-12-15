@@ -32,7 +32,7 @@ export function JourneySection({ t, locale }: { t: Translation, locale: string }
       <Container className="relative">
         <div className="journey-map">
           <SectionHeading center kicker={t('journey.kicker')} title={t('journey.title')}/>
-          <Wildflowers wish={t("journey.wish")}/>
+          <Wildflowers label={t("journey.dandelion")}/>
           <CvTour locale={locale} labels={tour}/>
         </div>
 

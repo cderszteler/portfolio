@@ -1381,6 +1381,36 @@
     touch-action: manipulation;
   }
   .river-boat:focus-visible { outline: 2px dashed #fff9de; outline-offset: 4px; }
+  /* The near banks are planes of their own, cut from the same painting by a
+     mask. They only ever grow from their outer corners, so each always covers
+     its own copy in the painting behind it. */
+  .river-far, .river-near { will-change: transform; }
+  .river-far {
+    transform: translate(calc(var(--mx, 0) * -3px), calc(var(--approach, 0) * 5cqh + var(--my, 0) * -1.5px));
+  }
+  .river-near {
+    pointer-events: none;
+    mask: url('/scene/river-near-left.webp') 0 0 / 100% 100% no-repeat;
+    transform-origin: 0 100%;
+    transform: translate(calc(var(--mx, 0) * -9px), calc(var(--my, 0) * -4px)) scale(calc(1.012 + var(--approach, 0) * .09));
+  }
+  .river-near-right {
+    mask-image: url('/scene/river-near-right.webp');
+    transform-origin: 100% 100%;
+  }
+  /* The night painting is the same scene, lower down in a square frame. */
+  [data-theme=dark] .river-near { mask-size: 100% 39.99%; mask-position: 0 97.69%; }
+  .river-drifters {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transform: translate(calc(var(--mx, 0) * -14px), calc(var(--approach, 0) * -10cqh));
+  }
+  .river-drifters i { position: absolute; }
+  .river-paused .river-drifters i { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) {
+    .river-drifters { display: none; }
+  }
   @media (width < 768px) {
     .riverside { --bank-height: clamp(16rem, 80vw, 20rem); }
     .riverside::before {
@@ -1500,25 +1530,14 @@
     cursor: pointer;
     color: #967d5f;
     z-index: 1;
+    border-radius: 1rem;
   }
+  .wildflowers:focus-visible { outline: 2px dashed currentColor; outline-offset: 4px; }
   @media (width >= 78rem) {
     .wildflowers { display: block; }
   }
   [data-theme=dark] .wildflowers { color: #faecd7; }
   [data-theme=dark] .wildflowers svg { filter: saturate(.74) brightness(.95); }
-  .wildflowers span {
-    position: absolute;
-    bottom: 100%;
-    left: 10%;
-    font-size: clamp(1.1rem, 1.5vw, 1.55rem);
-    white-space: nowrap;
-    color: var(--ink);
-    rotate: -10deg;
-    scale: .8;
-    opacity: 0;
-    transition: opacity .4s, scale .45s var(--ease-spring);
-  }
-  .wildflowers:is(:hover,:focus-visible) span { opacity: 1; scale: 1; }
   .wildflowers svg { pointer-events: none; }
   .stems { transform-origin: 0 90%; transition: rotate .8s var(--ease-spring); }
   .wildflowers:hover .stems { rotate: 3deg; }
@@ -1531,7 +1550,6 @@
       top: -1.25rem;
       left: -1.1rem;
     }
-    .wildflowers span { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .wildflowers { display: none; }
@@ -1638,11 +1656,6 @@
     will-change: transform;
   }
   .brook canvas[data-ready] { opacity: 1; }
-
-  /* Room for the brook to cross between Projects and About. */
-  @media (width >= 78rem) {
-    .downstream #about { padding-top: 13rem; }
-  }
 }
 
 /* The air and light above the river: petals or fireflies, leaf shadows or moonlight. */
